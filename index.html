@@ -3,31 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahgoub Abdelkarim | Chief Accountant &amp; CMA</title>
-<meta name="description" content="Mahgoub Abdelkarim — Chief Accountant, CMA. Financial reporting, budgeting, cost control and BI-driven analysis.">
+<title>Mahgoub Abdelkarim | Assistant Finance Manager &amp; CMA</title>
+<meta name="description" content="Mahgoub Abdelkarim — Assistant Finance Manager, CMA. Financial reporting, budgeting, cost control and BI-driven analysis.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --paper:#E7ECE1;         /* ledger-green paper */
-    --paper-deep:#D9E2D2;    /* slightly deeper paper for cards */
-    --rule:#9FB59C;          /* faint green ruling lines */
-    --rule-strong:#6E8A6C;   /* sage green accent */
-    --ink:#17262A;           /* deep ink navy-teal, main text */
-    --ink-soft:#3C4E4F;      /* softer ink for body copy */
-    --margin-red:#A23B32;    /* ledger margin rule, brick red */
-    --brass:#A8863A;         /* certification brass/gold */
-    --brass-deep:#8A6B2A;
-    --panel-dark:#12201F;    /* dark ink panel background */
-    --panel-dark-2:#1B2C2A;
-    --cream-on-dark:#EDE7D6;
-    --radius:2px;
-    --serif: "Source Serif 4", "Georgia", serif;
-    --sans: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
-    --sans-ar: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
-    --mono: "IBM Plex Mono", monospace;
+    --bg:#0A0712;
+    --bg-2:#120C1E;
+    --card:#161026;
+    --card-soft:#1B1430;
+    --border:rgba(168,130,255,0.16);
+    --border-strong:rgba(168,130,255,0.32);
+    --purple:#8B5CF6;
+    --purple-2:#A855F7;
+    --purple-light:#C4A6FF;
+    --purple-deep:#5B21B6;
+    --text:#F4F1FA;
+    --text-soft:#B7AFCB;
+    --text-faint:#847C9C;
+    --radius:14px;
+    --sans: "Inter", "IBM Plex Sans Arabic", sans-serif;
+    --sans-ar: "IBM Plex Sans Arabic", "Inter", sans-serif;
+    --display: "Poppins", "IBM Plex Sans Arabic", sans-serif;
+    --display-ar: "IBM Plex Sans Arabic", "Poppins", sans-serif;
+    --grad: linear-gradient(135deg, #8B5CF6, #7C3AED);
   }
 
   *{box-sizing:border-box;}
@@ -36,11 +38,12 @@
 
   body{
     margin:0;
-    background:var(--paper);
-    color:var(--ink);
+    background:var(--bg);
+    color:var(--text);
     font-family:var(--sans);
-    line-height:1.6;
+    line-height:1.65;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -49,295 +52,326 @@
 
   a{color:inherit;}
   img{max-width:100%; display:block;}
-  .ltr-nums{direction:ltr; unicode-bidi:isolate; font-family:var(--mono);}
+  .ltr-nums{direction:ltr; unicode-bidi:isolate;}
 
-  /* ---------- ledger ruling background ---------- */
-  .ruled{
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 37px,
-      var(--rule) 37px,
-      var(--rule) 38px
-    );
-    position:relative;
-  }
-  .margin-rule{
-    position:absolute; top:0; bottom:0; left:64px;
-    width:1.5px; background:var(--margin-red); opacity:0.55;
-  }
-  html[dir="rtl"] .margin-rule{ left:auto; right:64px; }
-  @media (max-width:720px){
-    .margin-rule{ left:28px; }
-    html[dir="rtl"] .margin-rule{ right:28px; left:auto; }
-  }
+  h1,h2,h3{ font-family:var(--display); font-weight:700; color:var(--text); margin:0; }
+  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3{ font-family:var(--display-ar); font-weight:800; }
 
-  .wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+  .accent{ color:var(--purple-light); background:linear-gradient(135deg,var(--purple-light),var(--purple-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:2;}
   @media (max-width:720px){ .wrap{padding:0 20px;} }
 
   .eyebrow{
-    font-family:var(--mono); text-transform:uppercase; letter-spacing:.14em;
-    font-size:12px; color:var(--rule-strong); font-weight:600;
+    font-family:var(--sans); text-transform:uppercase; letter-spacing:.14em;
+    font-size:12.5px; color:var(--purple-light); font-weight:700;
   }
-  html[dir="rtl"] .eyebrow{ letter-spacing:0; }
+  html[dir="rtl"] .eyebrow{ font-family:var(--sans-ar); letter-spacing:0; }
 
-  h1,h2,h3{ font-family:var(--serif); font-weight:600; color:var(--ink); margin:0; }
-  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3{ font-family:var(--sans-ar); font-weight:700; }
+  section{ padding:96px 0; position:relative; }
+  @media (max-width:720px){ section{ padding:60px 0; } }
 
-  section{ padding:88px 0; }
-  @media (max-width:720px){ section{ padding:56px 0; } }
+  .section-head{ margin-bottom:46px; text-align:center; }
+  .section-head h2{ font-size:clamp(28px,4vw,40px); margin-top:8px; }
+  .section-head .eyebrow{ display:block; }
 
-  .section-head{ margin-bottom:44px; }
-  .section-head h2{ font-size:clamp(28px,4vw,38px); margin-top:6px; }
-  .section-head .divider{ width:64px; height:2px; background:var(--margin-red); margin-top:16px; }
+  /* ---------- particle network background ---------- */
+  #particleCanvas{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:0.55; }
+  .bg-glow{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 600px 400px at 15% 8%, rgba(139,92,246,0.14), transparent 60%),
+      radial-gradient(ellipse 500px 400px at 88% 24%, rgba(168,85,247,0.10), transparent 60%);
+  }
 
   /* ---------- header / nav ---------- */
   header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(231,236,225,0.92); backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--rule);
+    position:sticky; top:0; z-index:100;
+    background:rgba(10,7,18,0.75); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
   }
-  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 32px; max-width:1100px; margin:0 auto; }
-  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--mono); font-weight:600; letter-spacing:.04em; }
-  .brand .mono-mark{
-    width:34px; height:34px; border-radius:50%; border:1.5px solid var(--ink);
-    display:flex; align-items:center; justify-content:center; font-size:13px;
-  }
-  .navlinks{ display:flex; gap:26px; list-style:none; margin:0; padding:0; font-size:14px; }
-  .navlinks a{ text-decoration:none; color:var(--ink-soft); position:relative; padding-bottom:2px; }
-  .navlinks a:hover{ color:var(--ink); }
-  .navlinks a::after{
-    content:""; position:absolute; left:0; right:0; bottom:-3px; height:1px; background:var(--margin-red);
-    transform:scaleX(0); transition:transform .2s ease;
-  }
-  .navlinks a:hover::after{ transform:scaleX(1); }
-  .navactions{ display:flex; align-items:center; gap:14px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1180px; margin:0 auto; }
+  .brand{ font-family:var(--display); font-weight:700; font-size:19px; letter-spacing:.01em; }
+  html[dir="rtl"] .brand{ font-family:var(--display-ar); }
+  .brand .hi{ color:var(--purple-light); }
+  .navlinks{ display:flex; gap:30px; list-style:none; margin:0; padding:0; font-size:14.5px; font-weight:500; }
+  .navlinks a{ text-decoration:none; color:var(--text-soft); transition:color .2s ease; }
+  .navlinks a:hover{ color:var(--text); }
+  .navactions{ display:flex; align-items:center; gap:12px; }
   .lang-btn{
-    font-family:var(--mono); font-size:12px; border:1px solid var(--ink); background:transparent;
-    padding:7px 12px; border-radius:var(--radius); cursor:pointer; color:var(--ink); letter-spacing:.05em;
+    font-family:var(--sans); font-size:13px; font-weight:600; border:1px solid var(--border-strong); background:var(--card);
+    padding:9px 16px; border-radius:999px; cursor:pointer; color:var(--text); letter-spacing:.02em;
   }
-  .lang-btn:hover{ background:var(--ink); color:var(--paper); }
-  .burger{ display:none; background:none; border:none; cursor:pointer; }
-  @media (max-width:820px){
-    .navlinks{ display:none; }
-    .burger{ display:block; }
+  html[dir="rtl"] .lang-btn{ font-family:var(--sans-ar); }
+  .lang-btn:hover{ border-color:var(--purple); background:var(--card-soft); }
+  @media (max-width:860px){ .navlinks{ display:none; } }
+
+  /* ---------- floating social rail ---------- */
+  .social-rail{
+    position:fixed; left:22px; top:50%; transform:translateY(-50%); z-index:60;
+    display:flex; flex-direction:column; gap:14px;
   }
+  html[dir="rtl"] .social-rail{ left:auto; right:22px; }
+  @media (max-width:720px){ .social-rail{ display:none; } }
+  .social-rail a{
+    width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:#fff; text-decoration:none; font-size:17px; box-shadow:0 4px 14px rgba(0,0,0,0.35);
+    transition:transform .2s ease;
+  }
+  .social-rail a:hover{ transform:translateY(-3px) scale(1.06); }
+  .social-rail a.li{ background:#0A66C2; }
+  .social-rail a.mail{ background:#6B7280; }
+  .social-rail a.wa{ background:#25D366; }
+  .social-rail a.tel{ background:var(--purple); }
+
+  /* scroll-to-top */
+  .scroll-top{
+    position:fixed; left:22px; bottom:22px; z-index:60; width:46px; height:46px; border-radius:50%;
+    background:var(--grad); color:#fff; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    font-size:18px; box-shadow:0 8px 22px rgba(139,92,246,0.45); opacity:0; pointer-events:none; transition:opacity .25s ease, transform .2s ease;
+  }
+  html[dir="rtl"] .scroll-top{ left:auto; right:22px; }
+  .scroll-top.show{ opacity:1; pointer-events:auto; }
+  .scroll-top:hover{ transform:translateY(-3px); }
 
   /* ---------- hero ---------- */
-  .hero{ padding-top:72px; padding-bottom:60px; overflow:hidden; }
-  .hero-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:48px; align-items:center; }
-  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
-  .hero h1{ font-size:clamp(38px,6vw,64px); line-height:1.05; margin-top:14px; }
-  .hero .role{
-    font-family:var(--mono); font-size:14px; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--rule-strong); margin-top:18px; font-weight:600;
+  .hero{ padding-top:84px; padding-bottom:60px; }
+  .hero-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:50px; align-items:center; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } .hero-grid > *:last-child{ order:-1; } }
+  .hero .hello{ font-size:19px; color:var(--text-soft); font-weight:500; }
+  .hero h1{ font-size:clamp(38px,6vw,58px); line-height:1.08; margin-top:10px; }
+  .hero .role-line{
+    font-family:var(--display); font-size:clamp(19px,2.6vw,25px); font-weight:600;
+    margin-top:18px; min-height:1.4em;
   }
-  html[dir="rtl"] .hero .role{ letter-spacing:.02em; }
-  .hero p.lede{ margin-top:20px; max-width:52ch; color:var(--ink-soft); font-size:17px; }
-  .hero-ctas{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  html[dir="rtl"] .hero .role-line{ font-family:var(--display-ar); font-weight:700; }
+  .type-cursor{ display:inline-block; width:2.5px; height:0.95em; vertical-align:-0.12em; background:var(--purple-light); margin-inline-start:2px; animation:blink 0.9s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero p.lede{ margin-top:18px; max-width:52ch; color:var(--text-soft); font-size:16.5px; }
+
+  .hero-icons{ display:flex; gap:12px; margin-top:26px; }
+  .hero-icons a{
+    width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:var(--card); border:1px solid var(--border); color:var(--purple-light); text-decoration:none; font-size:15px;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .hero-icons a:hover{ background:var(--card-soft); border-color:var(--purple); }
+
+  .hero-ctas{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
   .btn{
-    display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:var(--radius);
-    font-size:14px; font-weight:600; text-decoration:none; cursor:pointer; border:1.5px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px; padding:13px 26px; border-radius:999px;
+    font-size:14.5px; font-weight:600; text-decoration:none; cursor:pointer; border:1px solid transparent;
     font-family:var(--sans);
   }
   html[dir="rtl"] .btn{ font-family:var(--sans-ar); }
-  .btn-solid{ background:var(--ink); color:var(--paper); }
-  .btn-solid:hover{ background:var(--panel-dark-2); }
-  .btn-ghost{ background:transparent; color:var(--ink); }
-  .btn-ghost:hover{ background:var(--paper-deep); }
+  .btn-solid{ background:var(--grad); color:#fff; box-shadow:0 10px 26px rgba(139,92,246,0.35); }
+  .btn-solid:hover{ filter:brightness(1.08); }
+  .btn-ghost{ background:transparent; color:var(--text); border-color:var(--border-strong); }
+  .btn-ghost:hover{ background:var(--card); }
 
-  .hero-links{ display:flex; gap:18px; margin-top:26px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; }
-  .hero-links a{ text-decoration:none; border-bottom:1px solid var(--rule-strong); padding-bottom:2px; }
+  /* avatar */
+  .avatar-wrap{ display:flex; justify-content:center; align-items:center; position:relative; }
+  .avatar-ring{
+    width:300px; height:300px; border-radius:50%; position:relative;
+    background:conic-gradient(from 180deg, var(--purple), var(--purple-2), var(--purple-light), var(--purple));
+    padding:5px;
+    animation:glow-pulse 3.5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse{
+    0%, 100%{ box-shadow:0 0 55px rgba(139,92,246,0.4); }
+    50%{ box-shadow:0 0 85px rgba(139,92,246,0.65); }
+  }
+  .avatar-inner{
+    width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--bg-2);
+    border:4px solid #0A0712;
+  }
+  .avatar-inner img{
+    width:100%; height:100%; object-fit:cover; object-position:center top;
+    image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges;
+    transform:translateZ(0); backface-visibility:hidden;
+  }
+  .avatar-badge{
+    position:absolute; bottom:6px; inset-inline-end:0; background:var(--card); border:1px solid var(--border-strong);
+    padding:8px 16px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--purple-light);
+    box-shadow:0 8px 20px rgba(0,0,0,0.4); display:flex; align-items:center; gap:6px;
+  }
+  @media (max-width:900px){ .avatar-ring{ width:220px; height:220px; } }
 
-  /* stamp signature element */
-  .stamp-wrap{ display:flex; justify-content:center; align-items:center; }
-  .stamp{
-    width:220px; height:220px; position:relative; transform:rotate(-9deg);
+  /* ledger tally strip -> stat cards */
+  .stats-grid{ margin-top:70px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  @media (max-width:720px){ .stats-grid{ grid-template-columns:repeat(2,1fr); } }
+  .stat-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px 18px; text-align:center; transition:transform .25s ease, border-color .25s ease;
   }
-  .stamp svg{ width:100%; height:100%; }
-  .stamp-text-path{ font-family:var(--mono); }
+  .stat-card:hover{ transform:translateY(-4px); border-color:var(--border-strong); }
+  .stat-icon{ font-size:26px; margin-bottom:10px; }
+  .stat-num{ font-family:var(--display); font-size:30px; font-weight:700; color:var(--text); }
+  .stat-label{ font-size:12.5px; color:var(--text-soft); margin-top:6px; }
 
-  /* ledger tally strip */
-  .tally{
-    margin-top:64px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
-    display:grid; grid-template-columns:repeat(4,1fr);
+  /* ---------- about ---------- */
+  .quote{
+    text-align:center; font-family:var(--display); font-size:clamp(19px,2.6vw,25px); font-weight:600; font-style:italic;
+    color:var(--purple-light); max-width:800px; margin:0 auto 50px; line-height:1.55;
   }
-  @media (max-width:720px){ .tally{ grid-template-columns:repeat(2,1fr); } }
-  .tally-item{
-    padding:22px 18px; border-left:1px solid var(--rule); text-align:center;
-  }
-  .tally-item:first-child{ border-left:none; }
-  html[dir="rtl"] .tally-item{ border-left:none; border-right:1px solid var(--rule); }
-  html[dir="rtl"] .tally-item:first-child{ border-right:none; }
-  @media (max-width:720px){
-    .tally-item{ border-left:1px solid var(--rule); border-bottom:1px solid var(--rule); }
-    .tally-item:nth-child(2n){ border-left:none; }
-    html[dir="rtl"] .tally-item:nth-child(2n){ border-right:none; }
-  }
-  .tally-num{ font-family:var(--mono); font-size:34px; font-weight:600; color:var(--ink); }
-  .tally-label{ font-size:12px; color:var(--ink-soft); margin-top:6px; text-transform:uppercase; letter-spacing:.06em; }
-  html[dir="rtl"] .tally-label{ letter-spacing:0; }
+  html[dir="rtl"] .quote{ font-family:var(--display-ar); font-style:normal; }
 
-  /* ---------- about (ledger-entry two column) ---------- */
-  .about-entry{
-    display:grid; grid-template-columns:2fr 1fr; gap:48px; background:var(--paper-deep);
-    border:1px solid var(--rule); padding:36px; border-radius:var(--radius);
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:30px;
   }
-  @media (max-width:820px){ .about-entry{ grid-template-columns:1fr; } }
-  .about-entry blockquote{
-    font-family:var(--serif); font-size:20px; font-style:italic; color:var(--ink); margin:0 0 18px;
-    border-inline-start:3px solid var(--margin-red); padding-inline-start:16px;
+  .about-card .icon-badge{
+    width:40px; height:40px; border-radius:10px; background:rgba(139,92,246,0.15); color:var(--purple-light);
+    display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:14px;
   }
-  html[dir="rtl"] .about-entry blockquote{ font-family:var(--sans-ar); font-style:normal; font-weight:600; }
-  .about-entry p{ color:var(--ink-soft); margin:0 0 14px; }
-  .figures dl{ margin:0; }
-  .figures dt{ font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--rule-strong); letter-spacing:.08em; margin-top:16px;}
-  .figures dt:first-child{ margin-top:0; }
-  .figures dd{ margin:4px 0 0; font-size:15px; font-weight:500; }
+  .about-card h3{ font-size:19px; }
+  .about-card p{ color:var(--text-soft); margin-top:12px; font-size:15px; }
+  .about-card .hl{ color:var(--purple-light); font-weight:600; }
 
-  /* ---------- services ---------- */
-  .services-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  /* ---------- clickable cards ---------- */
+  .service-card, .project-card{ cursor:pointer; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .service-card:hover, .project-card:hover{ transform:translateY(-5px); border-color:var(--border-strong); box-shadow:0 16px 36px rgba(0,0,0,0.35); }
+  .card-hint{ font-family:var(--sans); font-size:12.5px; color:var(--purple-light); margin-top:16px; font-weight:600; }
+  html[dir="rtl"] .card-hint{ font-family:var(--sans-ar); }
+
+  .services-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
   @media (max-width:900px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:520px){ .services-grid{ grid-template-columns:1fr; } }
-  .service-card{ background:var(--paper); padding:30px 24px; }
-  .service-num{ font-family:var(--mono); color:var(--rule-strong); font-size:13px; }
-  .service-card h3{ font-size:18px; margin-top:14px; }
-  .service-card p{ font-size:14px; color:var(--ink-soft); margin-top:10px; }
+  .service-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:28px 24px; }
+  .service-num{
+    width:38px; height:38px; border-radius:10px; background:rgba(139,92,246,0.15); color:var(--purple-light);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-family:var(--display); font-size:14px;
+  }
+  .service-card h3{ font-size:17.5px; margin-top:16px; }
+  .service-card p{ font-size:14px; color:var(--text-soft); margin-top:10px; }
 
   /* ---------- skills ---------- */
-  .skill-groups{ display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+  .skill-groups{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
   @media (max-width:720px){ .skill-groups{ grid-template-columns:1fr; } }
-  .skill-group h3{ font-size:15px; font-family:var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--rule-strong); font-weight:600; margin-bottom:16px;}
+  .skill-group{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:28px; }
+  .skill-group h3{ font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--purple-light); font-weight:700; margin-bottom:18px;}
   html[dir="rtl"] .skill-group h3{ font-family:var(--sans-ar); letter-spacing:0; }
   .chips{ display:flex; flex-wrap:wrap; gap:10px; }
   .chip{
-    font-family:var(--mono); font-size:13px; padding:8px 14px; border:1px solid var(--ink);
-    border-radius:20px; color:var(--ink);
+    font-size:13px; font-weight:500; padding:8px 15px; border:1px solid var(--border-strong);
+    border-radius:999px; color:var(--text); background:rgba(139,92,246,0.08);
   }
-  html[dir="rtl"] .chip{ font-family:var(--sans-ar); }
 
   /* ---------- projects ---------- */
-  .projects-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .projects-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
   @media (max-width:820px){ .projects-grid{ grid-template-columns:1fr; } }
-  .project-card{ background:var(--paper-deep); border:1px solid var(--rule); border-radius:var(--radius); overflow:hidden; }
-  .project-thumb{ aspect-ratio:16/10; overflow:hidden; background:#0e1a19; }
+  .project-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .project-thumb{ aspect-ratio:16/10; overflow:hidden; background:#0e0a18; }
   .project-thumb img{ width:100%; height:100%; object-fit:cover; }
-  .project-body{ padding:22px; }
+  .project-body{ padding:24px; }
   .project-body h3{ font-size:19px; }
-  .project-body p{ font-size:14px; color:var(--ink-soft); margin:10px 0 14px; }
+  .project-body p{ font-size:14px; color:var(--text-soft); margin:10px 0 14px; }
   .project-tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .tag{ font-family:var(--mono); font-size:11px; padding:4px 9px; background:var(--paper); border:1px solid var(--rule); border-radius:12px; color:var(--ink-soft); }
+  .tag{ font-size:11.5px; font-weight:600; padding:4px 10px; background:rgba(139,92,246,0.1); border:1px solid var(--border); border-radius:12px; color:var(--purple-light); }
 
   /* ---------- certificates ---------- */
-  .certs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .certs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
   @media (max-width:900px){ .certs-grid{ grid-template-columns:1fr 1fr; } }
   @media (max-width:600px){ .certs-grid{ grid-template-columns:1fr; } }
   .cert-card{
-    border:1px solid var(--rule); padding:22px; background:var(--paper);
-    display:flex; flex-direction:column; gap:8px; border-inline-start:3px solid var(--brass);
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--card);
+    display:flex; flex-direction:column; overflow:hidden;
   }
-  .cert-issuer{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--brass-deep); }
-  .cert-card h3{ font-size:16px; line-height:1.35; }
-  .cert-date{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:auto; }
-  .cert-link{ font-size:12px; font-family:var(--mono); text-decoration:underline; }
+  .cert-card .cert-thumb{ aspect-ratio:16/10.5; overflow:hidden; background:#0e0a18; }
+  .cert-card .cert-thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; }
+  .cert-card .cert-inner{ padding:20px 22px 22px; display:flex; flex-direction:column; gap:7px; flex:1; }
+  .cert-issuer{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--purple-light); font-weight:700; }
+  .cert-card h3{ font-size:15.5px; line-height:1.35; }
+  .cert-date{ font-size:12px; color:var(--text-faint); margin-top:auto; }
+  .cert-link{ font-size:12px; text-decoration:underline; color:var(--purple-light); }
 
   /* ---------- experience timeline ---------- */
-  .timeline{ position:relative; padding-inline-start:28px; border-inline-start:1.5px solid var(--rule-strong); }
-  .tl-item{ position:relative; padding-bottom:38px; }
+  .timeline{ position:relative; padding-inline-start:30px; border-inline-start:2px solid var(--border-strong); max-width:820px; margin:0 auto; }
+  .tl-item{ position:relative; padding-bottom:40px; }
   .tl-item:last-child{ padding-bottom:0; }
   .tl-dot{
-    position:absolute; inset-inline-start:-33.5px; top:4px; width:11px; height:11px; border-radius:50%;
-    background:var(--paper); border:2px solid var(--margin-red);
+    position:absolute; inset-inline-start:-38px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--grad); box-shadow:0 0 0 4px rgba(139,92,246,0.18);
   }
-  .tl-period{ font-family:var(--mono); font-size:12px; color:var(--rule-strong); }
+  .tl-period{ font-size:12.5px; color:var(--purple-light); font-weight:700; }
   .tl-item h3{ font-size:18px; margin-top:4px; }
-  .tl-item .tl-org{ font-size:14px; color:var(--ink-soft); font-weight:500; margin-top:2px; }
-  .tl-item ul{ margin:12px 0 0; padding-inline-start:18px; color:var(--ink-soft); font-size:14px; }
-  .tl-item li{ margin-top:6px; }
+  .tl-item .tl-org{ font-size:14px; color:var(--text-soft); font-weight:500; margin-top:2px; }
+  .tl-item ul{ margin:12px 0 0; padding-inline-start:18px; color:var(--text-soft); font-size:14px; }
+  .tl-item li{ margin-top:7px; }
 
-  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:40px; }
+  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:44px; max-width:820px; margin-inline:auto; }
   @media (max-width:700px){ .edu-grid{ grid-template-columns:1fr; } }
-  .edu-card{ border:1px solid var(--rule); padding:20px; background:var(--paper-deep); }
+  .edu-card{ border:1px solid var(--border); border-radius:var(--radius); padding:22px; background:var(--card); }
   .edu-card .tl-period{ margin-bottom:4px; }
 
-  /* ---------- contact (dark ink panel) ---------- */
-  .contact-panel{ background:var(--panel-dark); color:var(--cream-on-dark); border-radius:var(--radius); }
-  .contact-panel .eyebrow{ color:#8FAE8A; }
-  .contact-panel h2{ color:var(--cream-on-dark); }
-  .contact-inner{ padding:64px 48px; display:grid; grid-template-columns:1.3fr 1fr; gap:40px; }
+  /* ---------- contact ---------- */
+  .contact-panel{
+    background:linear-gradient(145deg, var(--card), var(--bg-2)); border:1px solid var(--border-strong);
+    border-radius:20px; overflow:hidden; position:relative;
+  }
+  .contact-inner{ padding:64px 48px; display:grid; grid-template-columns:1.3fr 1fr; gap:40px; position:relative; z-index:1; }
   @media (max-width:820px){ .contact-inner{ grid-template-columns:1fr; padding:48px 26px; } }
-  .contact-inner p{ color:#C9D3C4; max-width:48ch; }
-  .contact-list{ list-style:none; margin:26px 0 0; padding:0; font-family:var(--mono); font-size:14px; }
-  .contact-list li{ padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.12); }
-  .contact-list a{ text-decoration:none; color:var(--cream-on-dark); }
-  .contact-list a:hover{ color:#D9C27E; }
-  .contact-panel .btn-solid{ background:var(--brass); border-color:var(--brass); color:#1B140A; }
-  .contact-panel .btn-solid:hover{ background:#C7A252; }
+  .contact-inner p{ color:var(--text-soft); max-width:48ch; }
+  .contact-list{ list-style:none; margin:26px 0 0; padding:0; font-size:14.5px; }
+  .contact-list li{ padding:12px 0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+  .contact-list a{ text-decoration:none; color:var(--text); }
+  .contact-list a:hover{ color:var(--purple-light); }
 
-  footer{ padding:30px 0; text-align:center; font-family:var(--mono); font-size:12px; color:var(--ink-soft); }
+  footer{ padding:30px 0; text-align:center; font-size:12.5px; color:var(--text-faint); position:relative; z-index:2; }
 
-  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
   .reveal.is-visible{ opacity:1; transform:none; }
-
-  /* ---------- typewriter role ---------- */
-  .type-role{ display:inline-block; min-height:1.3em; }
-  .type-cursor{ display:inline-block; width:2px; height:0.95em; vertical-align:-0.12em; background:var(--margin-red); margin-inline-start:2px; animation:blink 0.9s steps(1) infinite; }
-  @keyframes blink{ 50%{ opacity:0; } }
-
-  /* ---------- clickable cards ---------- */
-  .service-card, .project-card{ cursor:pointer; transition:transform .25s ease, box-shadow .25s ease; }
-  .service-card:hover, .project-card:hover{ transform:translateY(-4px); box-shadow:0 10px 24px rgba(23,38,42,0.10); position:relative; z-index:1; }
-  .card-hint{ font-family:var(--mono); font-size:11px; color:var(--rule-strong); margin-top:14px; text-transform:uppercase; letter-spacing:.06em; }
-  html[dir="rtl"] .card-hint{ letter-spacing:0; }
-  .project-body .card-hint{ margin-top:12px; }
-
-  /* ---------- certificates with image ---------- */
-  .cert-card{ border-inline-start:3px solid var(--brass); padding:0; overflow:hidden; }
-  .cert-card .cert-thumb{ aspect-ratio:16/10.5; overflow:hidden; background:#0e1a19; }
-  .cert-card .cert-thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; }
-  .cert-card .cert-inner{ padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .cert-card{ display:flex; flex-direction:column; }
 
   /* ---------- modal ---------- */
   .modal-overlay{
-    position:fixed; inset:0; background:rgba(15,22,20,0.72); backdrop-filter:blur(2px);
+    position:fixed; inset:0; background:rgba(5,3,10,0.78); backdrop-filter:blur(4px);
     display:none; align-items:center; justify-content:center; z-index:200; padding:24px;
   }
   .modal-overlay.is-open{ display:flex; }
   .modal-box{
-    background:var(--paper); max-width:640px; width:100%; max-height:85vh; overflow-y:auto;
-    border-radius:var(--radius); position:relative; border:1px solid var(--rule);
-    box-shadow:0 24px 60px rgba(0,0,0,0.35);
+    background:var(--bg-2); max-width:640px; width:100%; max-height:85vh; overflow-y:auto;
+    border-radius:18px; position:relative; border:1px solid var(--border-strong);
+    box-shadow:0 30px 70px rgba(0,0,0,0.6);
   }
-  .modal-box .margin-rule{ display:none; }
-  .modal-head{ background:var(--panel-dark); color:var(--cream-on-dark); padding:26px 30px; }
-  .modal-head .eyebrow{ color:#8FAE8A; }
-  .modal-head h3{ color:var(--cream-on-dark); font-size:24px; margin-top:8px; }
-  .modal-body{ padding:26px 30px 32px; }
-  .modal-body img{ width:100%; border-radius:var(--radius); margin-bottom:20px; border:1px solid var(--rule); }
+  .modal-head{ background:var(--card); padding:28px 32px; border-bottom:1px solid var(--border); }
+  .modal-head .eyebrow{ color:var(--purple-light); }
+  .modal-head h3{ font-size:23px; margin-top:8px; }
+  .modal-body{ padding:28px 32px 34px; }
+  .modal-body img{ width:100%; border-radius:12px; margin-bottom:22px; border:1px solid var(--border); }
   .modal-section{ margin-top:18px; }
   .modal-section:first-child{ margin-top:0; }
-  .modal-section .m-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--rule-strong); font-weight:600; }
+  .modal-section .m-label{ font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--purple-light); font-weight:700; }
   html[dir="rtl"] .modal-section .m-label{ letter-spacing:0; }
-  .modal-section p{ margin:6px 0 0; color:var(--ink-soft); font-size:14.5px; }
+  .modal-section p{ margin:7px 0 0; color:var(--text-soft); font-size:14.5px; }
   .modal-close{
-    position:absolute; top:18px; inset-inline-end:20px; width:34px; height:34px; border-radius:50%;
-    background:rgba(237,231,214,0.14); border:1px solid rgba(237,231,214,0.4); color:var(--cream-on-dark);
+    position:absolute; top:20px; inset-inline-end:22px; width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,0.08); border:1px solid var(--border-strong); color:var(--text);
     font-size:18px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;
   }
-  .modal-close:hover{ background:rgba(237,231,214,0.26); }
+  .modal-close:hover{ background:rgba(255,255,255,0.15); }
   body.modal-locked{ overflow:hidden; }
 </style>
 </head>
 <body>
 
+<canvas id="particleCanvas"></canvas>
+<div class="bg-glow"></div>
+
+<div class="social-rail">
+  <a class="li" href="https://www.linkedin.com/in/mahgoub-othman/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  <a class="mail" href="mailto:Mahgobk@yahoo.com" aria-label="Email">✉</a>
+  <a class="wa" href="https://wa.me/966569970068" target="_blank" rel="noopener" aria-label="WhatsApp">☏</a>
+  <a class="tel" href="tel:+966569970068" aria-label="Call">📞</a>
+</div>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
 <header>
   <div class="nav">
-    <div class="brand">
-      <span class="mono-mark">MA</span>
-      <span data-en="MAHGOUB ABDELKARIM" data-ar="محجوب عبدالكريم">MAHGOUB ABDELKARIM</span>
-    </div>
+    <div class="brand"><span class="hi">Mahgoub</span> Abdelkarim</div>
     <ul class="navlinks">
+      <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
       <li><a href="#about" data-en="About" data-ar="نبذة">About</a></li>
       <li><a href="#services" data-en="Services" data-ar="خدماتي">Services</a></li>
       <li><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a></li>
@@ -353,80 +387,65 @@
 </header>
 
 <!-- ================= HERO ================= -->
-<section class="hero ruled" id="home">
-  <div class="margin-rule"></div>
+<section class="hero" id="home">
   <div class="wrap">
     <div class="hero-grid">
       <div class="reveal is-visible">
-        <div class="eyebrow" data-en="CHIEF ACCOUNTANT · CMA · RIYADH, KSA" data-ar="محاسب أول · CMA · الرياض، السعودية">CHIEF ACCOUNTANT · CMA · RIYADH, KSA</div>
+        <div class="hello" data-en="Hello, I'm" data-ar="أهلاً، أنا">Hello, I'm</div>
         <h1 data-en="Mahgoub Abdelkarim" data-ar="محجوب عبدالكريم">Mahgoub Abdelkarim</h1>
-        <div class="role">
+        <div class="role-line">
           <span data-en="I'm a" data-ar="أنا">I'm a</span>
-          <span class="type-role" id="typeRole"></span><span class="type-cursor" id="typeCursor">&nbsp;</span>
+          <span class="accent" id="typeRole"></span><span class="type-cursor" id="typeCursor">&nbsp;</span>
         </div>
-        <p class="lede" data-en="Ten-plus years closing the books, controlling costs, and turning financial data into decisions leadership can act on — backed by a CMA and a growing toolkit in Power BI and analytics." data-ar="أكثر من عشر سنوات في إقفال الحسابات، ضبط التكاليف، وتحويل البيانات المالية إلى قرارات تدعم الإدارة — بخلفية CMA وأدوات تحليل بيانات مثل Power BI.">Ten-plus years closing the books, controlling costs, and turning financial data into decisions leadership can act on — backed by a CMA and a growing toolkit in Power BI and analytics.</p>
+        <p class="lede" data-en="Assistant Finance Manager at a 6-company group across Saudi Arabia, the UAE and Lebanon, and Chief Accountant at its Saudi company Lafeef — 13 years turning financial data into decisions leadership can act on, backed by a CMA." data-ar="مساعد مدير مالي في مجموعة من 6 شركات بين السعودية والإمارات ولبنان، ومحاسب أول في شركتها السعودية لفيف — 13 عاماً من تحويل البيانات المالية إلى قرارات تدعم الإدارة، بشهادة CMA.">Assistant Finance Manager at a 6-company group across Saudi Arabia, the UAE and Lebanon, and Chief Accountant at its Saudi company Lafeef — 13 years turning financial data into decisions leadership can act on, backed by a CMA.</p>
+
+        <div class="hero-icons">
+          <a href="https://www.linkedin.com/in/mahgoub-othman/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a href="mailto:Mahgobk@yahoo.com" aria-label="Email">✉</a>
+          <a href="https://wa.me/966569970068" target="_blank" rel="noopener" aria-label="WhatsApp">☏</a>
+          <a href="tel:+966569970068" aria-label="Call">📞</a>
+        </div>
 
         <div class="hero-ctas">
-          <a class="btn btn-solid" href="docs/CV_Mahgoub_Abdelkarim.pdf" download>
+          <a class="btn btn-solid" id="cvDownload" href="docs/CV_Mahgoub_Abdelkarim_EN.pdf" download>
             <span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span>
           </a>
           <a class="btn btn-ghost" href="#contact">
             <span data-en="Get in touch" data-ar="تواصل معي">Get in touch</span>
           </a>
         </div>
-
-        <div class="hero-links">
-          <a href="mailto:Mahgobk@yahoo.com">Mahgobk@yahoo.com</a>
-          <a href="https://www.linkedin.com/in/mahgoub-othman/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="tel:+966569970068" class="ltr-nums">+966 56 997 0068</a>
-        </div>
       </div>
 
-      <div class="stamp-wrap reveal is-visible">
-        <div class="stamp">
-          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <path id="circlePath" d="M 110,110 m -85,0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0" />
-              <filter id="rough">
-                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4"/>
-              </filter>
-            </defs>
-            <g filter="url(#rough)" stroke="#A8863A" fill="none">
-              <circle cx="110" cy="110" r="98" stroke-width="2"/>
-              <circle cx="110" cy="110" r="86" stroke-width="1.5"/>
-              <circle cx="110" cy="110" r="40" stroke-width="1.5"/>
-              <path d="M92,110 l12,14 l26,-30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <g filter="url(#rough)" fill="#A8863A">
-              <text font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" letter-spacing="3.5">
-                <textPath href="#circlePath" startOffset="2%">CERTIFIED MANAGEMENT ACCOUNTANT</textPath>
-              </text>
-              <text font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" letter-spacing="6">
-                <textPath href="#circlePath" startOffset="53%">CMA · EST. 2026 ·</textPath>
-              </text>
-            </g>
-          </svg>
+      <div class="avatar-wrap reveal is-visible">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img src="assets/headshot.jpg" alt="Mahgoub Abdelkarim">
+          </div>
         </div>
+        <div class="avatar-badge">★ <span data-en="CMA Certified" data-ar="حاصل على CMA">CMA Certified</span></div>
       </div>
     </div>
 
-    <div class="tally reveal">
-      <div class="tally-item">
-        <div class="tally-num"><span class="counter" data-target="10">0</span>+</div>
-        <div class="tally-label" data-en="Years in accounting" data-ar="سنوات في المحاسبة">Years in accounting</div>
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-num"><span class="counter" data-target="13">0</span>+</div>
+        <div class="stat-label" data-en="Years' Experience" data-ar="سنوات خبرة">Years' Experience</div>
       </div>
-      <div class="tally-item">
-        <div class="tally-num"><span class="counter" data-target="6">0</span></div>
-        <div class="tally-label" data-en="Companies served" data-ar="شركات تم العمل بها">Companies served</div>
+      <div class="stat-card">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-num"><span class="counter" data-target="6">0</span></div>
+        <div class="stat-label" data-en="Group Companies in 3 Countries" data-ar="شركات في المجموعة عبر 3 دول">Group Companies in 3 Countries</div>
       </div>
-      <div class="tally-item">
-        <div class="tally-num"><span class="counter" data-target="7">0</span></div>
-        <div class="tally-label" data-en="Certifications earned" data-ar="شهادات مهنية">Certifications earned</div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-num ltr-nums">SAR 500M</div>
+        <div class="stat-label" data-en="Annual Budget" data-ar="الموازنة السنوية">Annual Budget</div>
       </div>
-      <div class="tally-item">
-        <div class="tally-num"><span class="counter" data-target="4">0</span></div>
-        <div class="tally-label" data-en="BI dashboards built" data-ar="لوحات تحكم Power BI">BI dashboards built</div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-num ltr-nums">20 → 5</div>
+        <div class="stat-label" data-en="Days: Monthly Close" data-ar="أيام: الإقفال الشهري">Days: Monthly Close</div>
       </div>
     </div>
   </div>
@@ -436,28 +455,22 @@
 <section id="about">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow" data-en="01 — ABOUT" data-ar="نبذة عني">01 — ABOUT</div>
-      <h2 data-en="Ledger discipline, business judgment" data-ar="دقة الأرقام، وحكمة القرار">Ledger discipline, business judgment</h2>
-      <div class="divider"></div>
+      <span class="eyebrow" data-en="ABOUT ME" data-ar="نبذة عني">ABOUT ME</span>
+      <h2 data-en="About <span class='accent'>Me</span>" data-ar="نبذة <span class='accent'>عني</span>">About <span class="accent">Me</span></h2>
     </div>
 
-    <div class="about-entry reveal">
-      <div>
-        <blockquote data-en="“Every closed period should tell management something they didn’t know before.”" data-ar="«كل إقفال مالي لازم يقول للإدارة حاجة جديدة ما كانتش تعرفها.»">“Every closed period should tell management something they didn’t know before.”</blockquote>
-        <p data-en="I'm a Chief Accountant with over ten years across manufacturing, rentals, and services in Sudan and Saudi Arabia — running full-cycle accounting, IFRS reporting, budgeting, and cash flow, and coordinating audits along the way." data-ar="أنا محاسب أول بخبرة تتجاوز عشر سنوات في قطاعات الصناعة، التأجير، والخدمات بين السودان والسعودية — أدير دورة محاسبية كاملة، تقارير وفق معايير IFRS، الموازنات، والتدفقات النقدية، وأنسّق مع مراجعي الحسابات.">I'm a Chief Accountant with over ten years across manufacturing, rentals, and services in Sudan and Saudi Arabia — running full-cycle accounting, IFRS reporting, budgeting, and cash flow, and coordinating audits along the way.</p>
-        <p data-en="Holding a CMA and hands-on with Power BI, SQL, and Excel automation, I'm now moving from closing the books to shaping the reporting and control functions that guide them — as an Accounts Manager or Assistant Financial Manager." data-ar="بحيازتي شهادة CMA وخبرة عملية في Power BI و SQL وأتمتة الإكسيل، أتجه الآن من إقفال الحسابات إلى تصميم أنظمة التقارير والرقابة التي توجهها — في دور مدير حسابات أو مساعد مدير مالي.">Holding a CMA and hands-on with Power BI, SQL, and Excel automation, I'm now moving from closing the books to shaping the reporting and control functions that guide them — as an Accounts Manager or Assistant Financial Manager.</p>
+    <p class="quote reveal" data-en="&quot;Every closed period should tell management something they didn't know before.&quot;" data-ar="«كل إقفال مالي لازم يقول للإدارة حاجة جديدة ما كانتش تعرفها.»">"Every closed period should tell management something they didn't know before."</p>
+
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <div class="icon-badge">👤</div>
+        <h3 data-en="Who I Am" data-ar="من أنا">Who I Am</h3>
+        <p data-en="I'm a finance professional with 13 years across manufacturing, trading, and services in Sudan and Saudi Arabia. I'm Assistant Finance Manager at Designlab Experience — a group of six companies across Saudi Arabia, the UAE, and Lebanon — and Chief Accountant at its Saudi company, Lafeef. I hold a full CMA and lead a team of 5." data-ar="محترف مالي بخبرة 13 عاماً في قطاعات الصناعة والتجارة والخدمات بين السودان والسعودية. أعمل مساعد مدير مالي في مجموعة Designlab Experience — وهي مجموعة من 6 شركات بين السعودية والإمارات ولبنان — ومحاسب أول في شركتها السعودية لفيف. حاصل على شهادة CMA كاملة وأقود فريقاً من 5 أفراد.">I'm a finance professional with 13 years across manufacturing, trading, and services in Sudan and Saudi Arabia. I'm Assistant Finance Manager at Designlab Experience — a group of six companies across Saudi Arabia, the UAE, and Lebanon — and Chief Accountant at its Saudi company, Lafeef. I hold a full CMA and lead a team of 5.</p>
       </div>
-      <div class="figures">
-        <dl>
-          <dt data-en="Based in" data-ar="مقيم في">Based in</dt>
-          <dd data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</dd>
-          <dt data-en="Nationality" data-ar="الجنسية">Nationality</dt>
-          <dd data-en="Sudanese" data-ar="سوداني">Sudanese</dd>
-          <dt data-en="Credential" data-ar="الشهادة المهنية">Credential</dt>
-          <dd>CMA — Parts 1 &amp; 2</dd>
-          <dt data-en="Compliance focus" data-ar="التركيز التنظيمي">Compliance focus</dt>
-          <dd data-en="IFRS · Saudi VAT · ZATCA" data-ar="IFRS · ضريبة القيمة المضافة · هيئة الزكاة والضريبة">IFRS · Saudi VAT · ZATCA</dd>
-        </dl>
+      <div class="about-card">
+        <div class="icon-badge">💻</div>
+        <h3 data-en="What I Do" data-ar="ماذا أفعل">What I Do</h3>
+        <p data-en="I manage group-level budgeting, financial reporting, and compliance — from a <span class='hl'>SAR 500M</span> annual budget to a <span class='hl'>SAR 50M+</span> monthly cash-flow plan — while running full-cycle accounting at Lafeef with <span class='hl'>Power BI, Excel automation,</span> and <span class='hl'>SQL</span>-driven reporting that cut our monthly close from 20 days to 5." data-ar="أدير الموازنات والتقارير المالية والالتزام على مستوى المجموعة — من موازنة سنوية بقيمة <span class='hl'>500 مليون ريال</span> إلى خطة تدفق نقدي شهرية تتجاوز <span class='hl'>50 مليون ريال</span> — مع إدارة الدورة المحاسبية الكاملة في لفيف عبر تقارير مبنية على <span class='hl'>Power BI وأتمتة Excel وSQL</span> ساهمت في تقليص الإقفال الشهري من 20 يوماً إلى 5.">I manage group-level budgeting, financial reporting, and compliance — from a <span class="hl">SAR 500M</span> annual budget to a <span class="hl">SAR 50M+</span> monthly cash-flow plan — while running full-cycle accounting at Lafeef with <span class="hl">Power BI, Excel automation,</span> and <span class="hl">SQL</span>-driven reporting that cut our monthly close from 20 days to 5.</p>
       </div>
     </div>
   </div>
@@ -467,34 +480,33 @@
 <section id="services">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow" data-en="02 — WHAT I DO" data-ar="ما اقدمه">02 — WHAT I DO</div>
-      <h2 data-en="Where I add the most value" data-ar="أبرز خدماتي">Where I add the most value</h2>
-      <div class="divider"></div>
+      <span class="eyebrow" data-en="WHAT I DO" data-ar="ما اقدمه">WHAT I DO</span>
+      <h2 data-en="Where I Add <span class='accent'>Value</span>" data-ar="أبرز <span class='accent'>خدماتي</span>">Where I Add <span class="accent">Value</span></h2>
     </div>
 
     <div class="services-grid reveal">
       <div class="service-card" data-modal="service-1">
         <div class="service-num">01</div>
-        <h3 data-en="Financial Reporting &amp; IFRS" data-ar="التقارير المالية ومعايير IFRS">Financial Reporting &amp; IFRS</h3>
-        <p data-en="Full-cycle GL, AP/AR, and month-end close, with statements prepared to IFRS standard." data-ar="دورة محاسبية كاملة (الأستاذ العام، الدائنون والمدينون)، وإقفال شهري، وقوائم مالية وفق IFRS.">Full-cycle GL, AP/AR, and month-end close, with statements prepared to IFRS standard.</p>
+        <h3 data-en="Group Budgeting &amp; Reporting" data-ar="موازنات وتقارير المجموعة">Group Budgeting &amp; Reporting</h3>
+        <p data-en="Annual and monthly budgets, financial statements, and IFRS-compliant reporting across a multi-company group." data-ar="موازنات سنوية وشهرية، وقوائم مالية، وتقارير متوافقة مع IFRS عبر مجموعة متعددة الشركات.">Annual and monthly budgets, financial statements, and IFRS-compliant reporting across a multi-company group.</p>
         <div class="card-hint" data-en="Click for details ›" data-ar="اضغط للتفاصيل ›">Click for details ›</div>
       </div>
       <div class="service-card" data-modal="service-2">
         <div class="service-num">02</div>
-        <h3 data-en="Budgeting &amp; Cost Control" data-ar="الموازنات وضبط التكاليف">Budgeting &amp; Cost Control</h3>
-        <p data-en="Budgets, forecasts, and cost-management workflows that keep spend accountable." data-ar="إعداد الموازنات والتنبؤات المالية وأنظمة ضبط التكاليف لضمان الانضباط في الإنفاق.">Budgets, forecasts, and cost-management workflows that keep spend accountable.</p>
+        <h3 data-en="Cost Control &amp; Cash Flow" data-ar="ضبط التكاليف والتدفقات النقدية">Cost Control &amp; Cash Flow</h3>
+        <p data-en="Cost management, cash flow forecasting, and variance tracking that keep spend accountable group-wide." data-ar="ضبط التكاليف، التنبؤ بالتدفقات النقدية، ومتابعة الانحرافات لضمان الانضباط على مستوى المجموعة.">Cost management, cash flow forecasting, and variance tracking that keep spend accountable group-wide.</p>
         <div class="card-hint" data-en="Click for details ›" data-ar="اضغط للتفاصيل ›">Click for details ›</div>
       </div>
       <div class="service-card" data-modal="service-3">
         <div class="service-num">03</div>
-        <h3 data-en="Cash Flow &amp; Internal Controls" data-ar="التدفقات النقدية والرقابة الداخلية">Cash Flow &amp; Internal Controls</h3>
-        <p data-en="Cash flow forecasting, bank reconciliation, and controls that hold up to audit." data-ar="التنبؤ بالتدفقات النقدية، التسويات البنكية، وأنظمة رقابة تصمد أمام المراجعة.">Cash flow forecasting, bank reconciliation, and controls that hold up to audit.</p>
+        <h3 data-en="Compliance &amp; Audit Coordination" data-ar="الالتزام وتنسيق المراجعة">Compliance &amp; Audit Coordination</h3>
+        <p data-en="VAT/ZATCA compliance, internal controls, and coordination with external auditors across the group." data-ar="الالتزام بضريبة القيمة المضافة وهيئة الزكاة، الرقابة الداخلية، والتنسيق مع مراجعي الحسابات الخارجيين.">VAT/ZATCA compliance, internal controls, and coordination with external auditors across the group.</p>
         <div class="card-hint" data-en="Click for details ›" data-ar="اضغط للتفاصيل ›">Click for details ›</div>
       </div>
       <div class="service-card" data-modal="service-4">
         <div class="service-num">04</div>
         <h3 data-en="BI Dashboards &amp; Automation" data-ar="لوحات تحكم Power BI والأتمتة">BI Dashboards &amp; Automation</h3>
-        <p data-en="Power BI dashboards and Excel/Power Query automation that turn raw ledgers into KPIs." data-ar="لوحات تحكم Power BI وأتمتة عبر Excel وPower Query لتحويل البيانات الخام إلى مؤشرات أداء.">Power BI dashboards and Excel/Power Query automation that turn raw ledgers into KPIs.</p>
+        <p data-en="Power BI dashboards and Excel/Power Query automation that turn raw ledgers into real-time KPIs." data-ar="لوحات تحكم Power BI وأتمتة عبر Excel وPower Query لتحويل البيانات الخام إلى مؤشرات أداء فورية.">Power BI dashboards and Excel/Power Query automation that turn raw ledgers into real-time KPIs.</p>
         <div class="card-hint" data-en="Click for details ›" data-ar="اضغط للتفاصيل ›">Click for details ›</div>
       </div>
     </div>
@@ -505,9 +517,8 @@
 <section id="skills">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow" data-en="03 — SKILLS" data-ar="أهم مهاراتي">03 — SKILLS</div>
-      <h2 data-en="Finance fundamentals, analytics fluency" data-ar="أساسيات مالية، وطلاقة تحليلية">Finance fundamentals, analytics fluency</h2>
-      <div class="divider"></div>
+      <span class="eyebrow" data-en="SKILLS" data-ar="أهم مهاراتي">SKILLS</span>
+      <h2 data-en="Finance Fundamentals, <span class='accent'>Analytics Fluency</span>" data-ar="أساسيات مالية، <span class='accent'>وطلاقة تحليلية</span>">Finance Fundamentals, <span class="accent">Analytics Fluency</span></h2>
     </div>
 
     <div class="skill-groups reveal">
@@ -515,12 +526,13 @@
         <h3 data-en="Finance &amp; Accounting" data-ar="المالية والمحاسبة">Finance &amp; Accounting</h3>
         <div class="chips">
           <span class="chip" data-en="Financial Reporting (IFRS)" data-ar="التقارير المالية (IFRS)">Financial Reporting (IFRS)</span>
-          <span class="chip" data-en="Budgeting &amp; Forecasting" data-ar="الموازنات والتنبؤ">Budgeting &amp; Forecasting</span>
+          <span class="chip" data-en="Group Budgeting &amp; Forecasting" data-ar="موازنات وتنبؤ على مستوى المجموعة">Group Budgeting &amp; Forecasting</span>
           <span class="chip" data-en="Cost Accounting &amp; Control" data-ar="محاسبة التكاليف وضبطها">Cost Accounting &amp; Control</span>
           <span class="chip" data-en="Cash Flow Management" data-ar="إدارة التدفقات النقدية">Cash Flow Management</span>
           <span class="chip" data-en="Internal Controls &amp; Audit Support" data-ar="الرقابة الداخلية ودعم المراجعة">Internal Controls &amp; Audit Support</span>
           <span class="chip" data-en="AP / AR Management" data-ar="إدارة الدائنين والمدينين">AP / AR Management</span>
           <span class="chip" data-en="Saudi VAT &amp; ZATCA" data-ar="ضريبة القيمة المضافة وهيئة الزكاة">Saudi VAT &amp; ZATCA</span>
+          <span class="chip" data-en="Team Leadership" data-ar="قيادة الفريق">Team Leadership</span>
         </div>
       </div>
       <div class="skill-group">
@@ -533,6 +545,7 @@
           <span class="chip">Tableau</span>
           <span class="chip">NetSuite</span>
           <span class="chip">SAP FI/CO (basic)</span>
+          <span class="chip">AI for Finance</span>
         </div>
       </div>
     </div>
@@ -543,9 +556,8 @@
 <section id="projects">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow" data-en="04 — PROJECTS" data-ar="أهم مشاريعي">04 — PROJECTS</div>
-      <h2 data-en="Analytics practice, built in Power BI" data-ar="مشاريع تحليلية بواسطة Power BI">Analytics practice, built in Power BI</h2>
-      <div class="divider"></div>
+      <span class="eyebrow" data-en="PROJECTS" data-ar="أهم مشاريعي">PROJECTS</span>
+      <h2 data-en="Analytics Practice, Built in <span class='accent'>Power BI</span>" data-ar="مشاريع تحليلية بواسطة <span class='accent'>Power BI</span>">Analytics Practice, Built in <span class="accent">Power BI</span></h2>
     </div>
 
     <div class="projects-grid reveal">
@@ -553,9 +565,9 @@
         <div class="project-thumb"><img src="assets/project-churn.jpeg" alt="Telecom churn dashboard"></div>
         <div class="project-body">
           <h3 data-en="Telecom Churn Strategy Dashboard" data-ar="لوحة تحكم تحليل تسرب عملاء الاتصالات">Telecom Churn Strategy Dashboard</h3>
-          <p data-en="Power BI dashboard tracing $21.37M in revenue at risk across 7,043 customers, breaking churn down by offer, contract, and payment method to flag where retention effort pays off." data-ar="لوحة Power BI لتتبع 21.37 مليون دولار من الإيرادات المعرّضة للخطر بين 7,043 عميل، مع تحليل أسباب التسرب حسب العرض والعقد وطريقة الدفع.">Power BI dashboard tracing $21.37M in revenue at risk across 7,043 customers, breaking churn down by offer, contract, and payment method to flag where retention effort pays off.</p>
+          <p data-en="Power BI dashboard tracing $21.37M in revenue at risk across 7,043 customers, breaking churn down by offer, contract, and payment method." data-ar="لوحة Power BI لتتبع 21.37 مليون دولار من الإيرادات المعرّضة للخطر بين 7,043 عميل.">Power BI dashboard tracing $21.37M in revenue at risk across 7,043 customers, breaking churn down by offer, contract, and payment method.</p>
           <div class="project-tags">
-            <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Data Modeling</span>
+            <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span>
           </div>
           <div class="card-hint" data-en="View case study ›" data-ar="عرض دراسة الحالة ›">View case study ›</div>
         </div>
@@ -565,9 +577,9 @@
         <div class="project-thumb"><img src="assets/project-billionaires.jpeg" alt="Global billionaires dashboard"></div>
         <div class="project-body">
           <h3 data-en="Global Billionaires Analytics" data-ar="تحليل أثرياء العالم">Global Billionaires Analytics</h3>
-          <p data-en="Profiles over 2,600 of the world's wealthiest people by country, age, gender, and industry — surfacing the youngest, oldest, and richest across regions including the Arab world." data-ar="تحليل لأكثر من 2,600 من أثرياء العالم حسب الدولة والعمر والجنس والقطاع، مع إبراز الأصغر والأكبر سناً والأغنى في مناطق منها الوطن العربي.">Profiles over 2,600 of the world's wealthiest people by country, age, gender, and industry — surfacing the youngest, oldest, and richest across regions including the Arab world.</p>
+          <p data-en="Profiles over 2,600 of the world's wealthiest people by country, age, gender, and industry." data-ar="تحليل لأكثر من 2,600 من أثرياء العالم حسب الدولة والعمر والجنس والقطاع.">Profiles over 2,600 of the world's wealthiest people by country, age, gender, and industry.</p>
           <div class="project-tags">
-            <span class="tag">Power BI</span><span class="tag">Data Cleaning</span><span class="tag">Dashboard Design</span>
+            <span class="tag">Power BI</span><span class="tag">Data Cleaning</span>
           </div>
           <div class="card-hint" data-en="View case study ›" data-ar="عرض دراسة الحالة ›">View case study ›</div>
         </div>
@@ -577,9 +589,9 @@
         <div class="project-thumb"><img src="assets/project-nobel.jpeg" alt="Nobel Prize dashboard"></div>
         <div class="project-body">
           <h3 data-en="Nobel Laureates Dashboard" data-ar="لوحة تحكم جوائز نوبل">Nobel Laureates Dashboard</h3>
-          <p data-en="Breaks down 923 Nobel awards across 6 categories by gender, age group, and country of birth, spanning 119 years of laureates." data-ar="تحليل 923 جائزة نوبل عبر 6 مجالات حسب الجنس والفئة العمرية وبلد الميلاد على مدى 119 عاماً.">Breaks down 923 Nobel awards across 6 categories by gender, age group, and country of birth, spanning 119 years of laureates.</p>
+          <p data-en="Breaks down 923 Nobel awards across 6 categories by gender, age group, and country of birth." data-ar="تحليل 923 جائزة نوبل عبر 6 مجالات حسب الجنس والفئة العمرية وبلد الميلاد.">Breaks down 923 Nobel awards across 6 categories by gender, age group, and country of birth.</p>
           <div class="project-tags">
-            <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data Visualization</span>
+            <span class="tag">Power BI</span><span class="tag">DAX</span>
           </div>
           <div class="card-hint" data-en="View case study ›" data-ar="عرض دراسة الحالة ›">View case study ›</div>
         </div>
@@ -589,9 +601,9 @@
         <div class="project-thumb"><img src="assets/project-pokemon.jpeg" alt="Pokemon stats dashboard"></div>
         <div class="project-body">
           <h3 data-en="Pokémon Stats &amp; Team Optimizer" data-ar="لوحة تحكم إحصائيات بوكيمون">Pokémon Stats &amp; Team Optimizer</h3>
-          <p data-en="Exploratory dashboard over 801 Pokémon — comparing attack/defense, generation, and type mix to assemble a stat-optimal dream team." data-ar="لوحة استكشافية لـ 801 بوكيمون، بمقارنة الهجوم والدفاع والجيل والنوع لتكوين فريق أحلام مثالي إحصائياً.">Exploratory dashboard over 801 Pokémon — comparing attack/defense, generation, and type mix to assemble a stat-optimal dream team.</p>
+          <p data-en="Exploratory dashboard over 801 Pokémon comparing attack/defense, generation, and type mix." data-ar="لوحة استكشافية لـ 801 بوكيمون، بمقارنة الهجوم والدفاع والجيل والنوع.">Exploratory dashboard over 801 Pokémon comparing attack/defense, generation, and type mix.</p>
           <div class="project-tags">
-            <span class="tag">Power BI</span><span class="tag">EDA</span><span class="tag">Dashboard Design</span>
+            <span class="tag">Power BI</span><span class="tag">EDA</span>
           </div>
           <div class="card-hint" data-en="View case study ›" data-ar="عرض دراسة الحالة ›">View case study ›</div>
         </div>
@@ -604,9 +616,8 @@
 <section id="certificates">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow" data-en="05 — CERTIFICATES" data-ar="الشهادات">05 — CERTIFICATES</div>
-      <h2 data-en="Certificates &amp; professional development" data-ar="الشهادات والتطوير المهني">Certificates &amp; professional development</h2>
-      <div class="divider"></div>
+      <span class="eyebrow" data-en="CERTIFICATES" data-ar="الشهادات">CERTIFICATES</span>
+      <h2 data-en="Certificates &amp; <span class='accent'>Professional Development</span>" data-ar="الشهادات <span class='accent'>والتطوير المهني</span>">Certificates &amp; <span class="accent">Professional Development</span></h2>
     </div>
 
     <div class="certs-grid reveal">
@@ -614,8 +625,8 @@
         <div class="cert-thumb"><img src="assets/cert-cma.jpg" alt="CMA certificate"></div>
         <div class="cert-inner">
           <div class="cert-issuer">IMA / ICMA</div>
-          <h3 data-en="Certified Management Accountant (CMA) — Parts 1 &amp; 2" data-ar="محاسب إداري معتمد (CMA) — الجزء الأول والثاني">Certified Management Accountant (CMA) — Parts 1 &amp; 2</h3>
-          <div class="cert-date ltr-nums">Oct 2025 · Jun 2026</div>
+          <h3 data-en="Certified Management Accountant (CMA) — Full Certification" data-ar="محاسب إداري معتمد (CMA) — شهادة كاملة">Certified Management Accountant (CMA) — Full Certification</h3>
+          <div class="cert-date ltr-nums">2026</div>
         </div>
       </div>
       <div class="cert-card">
@@ -623,15 +634,15 @@
         <div class="cert-inner">
           <div class="cert-issuer">Corporate Finance Institute</div>
           <h3 data-en="AI for Finance Specialization" data-ar="تخصص الذكاء الاصطناعي في المالية">AI for Finance Specialization</h3>
-          <div class="cert-date ltr-nums">Jan 2026</div>
+          <div class="cert-date ltr-nums">2026</div>
         </div>
       </div>
       <div class="cert-card">
         <div class="cert-thumb"><img src="assets/cert-google.jpeg" alt="Google Prepare Data for Exploration certificate"></div>
         <div class="cert-inner">
           <div class="cert-issuer">Google · Coursera</div>
-          <h3 data-en="Prepare Data for Exploration" data-ar="تجهيز البيانات للاستكشاف">Prepare Data for Exploration</h3>
-          <div class="cert-date ltr-nums">Jun 2022</div>
+          <h3 data-en="Google Data Analytics (SQL, Tableau, R)" data-ar="تحليل البيانات من جوجل (SQL, Tableau, R)">Google Data Analytics (SQL, Tableau, R)</h3>
+          <div class="cert-date ltr-nums">2022</div>
           <a class="cert-link" href="https://coursera.org/verify/33298352UEXL" target="_blank" rel="noopener" data-en="View certificate" data-ar="عرض الشهادة">View certificate</a>
         </div>
       </div>
@@ -639,13 +650,6 @@
         <div class="cert-inner">
           <div class="cert-issuer">Corporate Finance Institute</div>
           <h3 data-en="Financial Modeling &amp; Valuation Analyst (FMVA)" data-ar="محلل النمذجة المالية والتقييم (FMVA)">Financial Modeling &amp; Valuation Analyst (FMVA)</h3>
-          <div class="cert-date ltr-nums">2022</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-inner">
-          <div class="cert-issuer">Google</div>
-          <h3 data-en="Google Data Analytics" data-ar="تحليل البيانات من جوجل">Google Data Analytics</h3>
           <div class="cert-date ltr-nums">2022</div>
         </div>
       </div>
@@ -674,26 +678,37 @@
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
-<section id="experience" class="ruled">
-  <div class="margin-rule"></div>
+<section id="experience">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow" data-en="06 — EXPERIENCE" data-ar="الخبرات">06 — EXPERIENCE</div>
-      <h2 data-en="Experience &amp; education" data-ar="الخبرات والتعليم">Experience &amp; education</h2>
-      <div class="divider"></div>
+      <span class="eyebrow" data-en="EXPERIENCE" data-ar="الخبرات">EXPERIENCE</span>
+      <h2 data-en="Experience &amp; <span class='accent'>Education</span>" data-ar="الخبرات <span class='accent'>والتعليم</span>">Experience &amp; <span class="accent">Education</span></h2>
     </div>
 
     <div class="timeline reveal">
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-period ltr-nums" data-en-suffix=" — Present" data-ar-suffix=" — حتى الآن">Apr 2023</div>
-        <h3 data-en="Chief Accountant" data-ar="محاسب أول">Chief Accountant</h3>
-        <div class="tl-org" data-en="Lafeef Events &amp; Furniture Rentals, KSA" data-ar="شركة لفيف لتأجير الأثاث والفعاليات، السعودية">Lafeef Events &amp; Furniture Rentals, KSA</div>
+        <div class="tl-period ltr-nums" data-en="Apr 2023 — Present" data-ar="أبريل 2023 — حتى الآن">Apr 2023 — Present</div>
+        <h3 data-en="Assistant Finance Manager" data-ar="مساعد مدير مالي">Assistant Finance Manager</h3>
+        <div class="tl-org" data-en="Designlab Experience (Innovation Makers for Entertainment), KSA — a group of 6 companies in Saudi Arabia, the UAE and Lebanon" data-ar="Designlab Experience، السعودية — مجموعة من 6 شركات بين السعودية والإمارات ولبنان">Designlab Experience (Innovation Makers for Entertainment), KSA — a group of 6 companies in Saudi Arabia, the UAE and Lebanon</div>
         <ul>
-          <li data-en="Lead full-cycle accounting: GL, AP, AR, and month-end close" data-ar="إدارة الدورة المحاسبية الكاملة: الأستاذ العام، الدائنون، المدينون، والإقفال الشهري">Lead full-cycle accounting: GL, AP, AR, and month-end close</li>
-          <li data-en="Prepare IFRS-compliant financial statements" data-ar="إعداد قوائم مالية متوافقة مع معايير IFRS">Prepare IFRS-compliant financial statements</li>
-          <li data-en="Manage budgeting and cash flow forecasting; ensure VAT/ZATCA compliance" data-ar="إدارة الموازنات والتنبؤ بالتدفقات النقدية، وضمان الامتثال لضريبة القيمة المضافة وهيئة الزكاة">Manage budgeting and cash flow forecasting; ensure VAT/ZATCA compliance</li>
-          <li data-en="Coordinate with external auditors" data-ar="التنسيق مع مراجعي الحسابات الخارجيين">Coordinate with external auditors</li>
+          <li data-en="Prepare the six-company group's budgets, including an annual budget of SAR 500M, with monthly variance tracking against actuals" data-ar="إعداد موازنات مجموعة الشركات الست، بما فيها موازنة سنوية بقيمة 500 مليون ريال، مع متابعة الانحرافات شهرياً مقابل الأرقام الفعلية">Prepare the six-company group's budgets, including an annual budget of SAR 500M, with monthly variance tracking against actuals</li>
+          <li data-en="Oversee the monthly group cash flow budget, exceeding SAR 50M" data-ar="الإشراف على موازنة التدفق النقدي الشهرية للمجموعة، التي تتجاوز 50 مليون ريال">Oversee the monthly group cash flow budget, exceeding SAR 50M</li>
+          <li data-en="Oversee VAT compliance and coordinate with external auditors" data-ar="الإشراف على الالتزام بضريبة القيمة المضافة والتنسيق مع مراجعي الحسابات الخارجيين">Oversee VAT compliance and coordinate with external auditors</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period ltr-nums" data-en="Apr 2023 — Present" data-ar="أبريل 2023 — حتى الآن">Apr 2023 — Present</div>
+        <h3 data-en="Chief Accountant" data-ar="محاسب أول">Chief Accountant</h3>
+        <div class="tl-org" data-en="Lafeef Furniture Rentals (Designlab Experience Group), KSA" data-ar="شركة لفيف لتأجير الأثاث (مجموعة Designlab Experience)، السعودية">Lafeef Furniture Rentals (Designlab Experience Group), KSA</div>
+        <ul>
+          <li data-en="Lead full-cycle accounting: general ledger, accounts payable, accounts receivable and financial closing" data-ar="قيادة الدورة المحاسبية الكاملة: الأستاذ العام، الدائنون، المدينون، والإقفال المالي">Lead full-cycle accounting: general ledger, accounts payable, accounts receivable and financial closing</li>
+          <li data-en="Manage 250+ suppliers, 700+ customers and 8+ bank accounts across payables, receivables and monthly reconciliations" data-ar="إدارة أكثر من 250 مورداً و700 عميل و8 حسابات بنكية عبر الدائنين والمدينين والتسويات الشهرية">Manage 250+ suppliers, 700+ customers and 8+ bank accounts across payables, receivables and monthly reconciliations</li>
+          <li data-en="Prepare IFRS-compliant financial statements and management reports; manage budgeting and cash flow forecasting" data-ar="إعداد قوائم مالية وتقارير إدارية متوافقة مع IFRS؛ إدارة الموازنات والتنبؤ بالتدفقات النقدية">Prepare IFRS-compliant financial statements and management reports; manage budgeting and cash flow forecasting</li>
+          <li data-en="Ensure Saudi VAT/ZATCA compliance and coordinate with external auditors on audit reporting" data-ar="ضمان الالتزام بضريبة القيمة المضافة وهيئة الزكاة، والتنسيق مع مراجعي الحسابات حول تقارير المراجعة">Ensure Saudi VAT/ZATCA compliance and coordinate with external auditors on audit reporting</li>
+          <li data-en="Reduced monthly financial close from 20 days to 5, and cut payment errors by 20%" data-ar="تقليص الإقفال المالي الشهري من 20 يوماً إلى 5، وتقليل أخطاء الدفع بنسبة 20%">Reduced monthly financial close from 20 days to 5, and cut payment errors by 20%</li>
         </ul>
       </div>
 
@@ -703,33 +718,36 @@
         <h3 data-en="Financial Planner" data-ar="مخطط مالي">Financial Planner</h3>
         <div class="tl-org" data-en="Al-Hayat Carpet Factory Co. L.L.C., KSA" data-ar="شركة الحياة لمصنع السجاد، السعودية">Al-Hayat Carpet Factory Co. L.L.C., KSA</div>
         <ul>
-          <li data-en="Prepared Statement of Financial Position and Income Statement" data-ar="إعداد قائمة المركز المالي وقائمة الدخل">Prepared Statement of Financial Position and Income Statement</li>
-          <li data-en="Prepared Cash Flow and Changes in Equity statements with subsidiary notes" data-ar="إعداد قائمة التدفقات النقدية وقائمة التغيرات في حقوق الملكية مع الإيضاحات">Prepared Cash Flow and Changes in Equity statements with subsidiary notes</li>
-          <li data-en="Ran monthly, quarterly, and yearly period-closing and account projections" data-ar="تنفيذ الإقفال الدوري والتنبؤات المالية شهرياً وربعياً وسنوياً">Ran monthly, quarterly, and yearly period-closing and account projections</li>
+          <li data-en="Prepared the Statement of Financial Position, Income Statement, Cash Flows, Changes in Equity and notes to the accounts" data-ar="إعداد قائمة المركز المالي وقائمة الدخل والتدفقات النقدية والتغيرات في حقوق الملكية والإيضاحات">Prepared the Statement of Financial Position, Income Statement, Cash Flows, Changes in Equity and notes to the accounts</li>
+          <li data-en="Supported a group of two factories (yarn, carpet weaving) and a distribution company with 26+ branches in KSA" data-ar="دعم مجموعة من مصنعين (غزل ونسيج سجاد) وشركة توزيع بأكثر من 26 فرعاً داخل المملكة">Supported a group of two factories (yarn, carpet weaving) and a distribution company with 26+ branches in KSA</li>
+          <li data-en="Supervised reconciliations across 5 banks; managed 500+ customers and 150+ suppliers (50+ international)" data-ar="الإشراف على التسويات عبر 5 بنوك؛ إدارة أكثر من 500 عميل و150 مورداً (منهم أكثر من 50 مورداً دولياً)">Supervised reconciliations across 5 banks; managed 500+ customers and 150+ suppliers (50+ international)</li>
         </ul>
       </div>
 
       <div class="tl-item">
         <div class="tl-dot"></div>
         <div class="tl-period ltr-nums">Aug 2020 — Mar 2021</div>
-        <h3 data-en="Financial Planner — Costing Control" data-ar="مخطط مالي — ضبط التكاليف">Financial Planner — Costing Control</h3>
-        <div class="tl-org" data-en="Arab Poultry Breeders Co. (Ommat), Sudan" data-ar="الشركة العربية لتربية الدواجن (أوما)، السودان">Arab Poultry Breeders Co. (Ommat), Sudan</div>
+        <h3 data-en="Head of Financial Planning &amp; Costing" data-ar="رئيس قسم التخطيط المالي والتكاليف">Head of Financial Planning &amp; Costing</h3>
+        <div class="tl-org" data-en="Arab Poultry Breeders Company (Ommat), Sudan" data-ar="الشركة العربية لتربية الدواجن (أوما)، السودان">Arab Poultry Breeders Company (Ommat), Sudan</div>
         <ul>
-          <li data-en="Prepared core financial statements and subsidiary notes" data-ar="إعداد القوائم المالية الأساسية والإيضاحات المرفقة">Prepared core financial statements and subsidiary notes</li>
-          <li data-en="Delivered periodic account and cash flow projections" data-ar="إعداد تنبؤات دورية للحسابات والتدفقات النقدية">Delivered periodic account and cash flow projections</li>
+          <li data-en="Led the financial planning and costing department of a company with six business sectors" data-ar="قيادة قسم التخطيط المالي والتكاليف لشركة تضم 6 قطاعات أعمال">Led the financial planning and costing department of a company with six business sectors</li>
+          <li data-en="Prepared the annual budgets for all six sectors and tracked variances monthly" data-ar="إعداد الموازنات السنوية لجميع القطاعات الستة ومتابعة الانحرافات شهرياً">Prepared the annual budgets for all six sectors and tracked variances monthly</li>
+          <li data-en="Provided weekly and monthly selling-price recommendations based on updated cost data" data-ar="تقديم توصيات أسعار البيع أسبوعياً وشهرياً بناءً على بيانات التكلفة المحدثة">Provided weekly and monthly selling-price recommendations based on updated cost data</li>
+          <li data-en="Reconciled intercompany balances and monitored cash flows for USD 100M+ capital expansions; coordinated with an external audit firm on financial controls for a KSA-headquartered group" data-ar="تسوية الأرصدة بين الشركات ومتابعة التدفقات النقدية لتوسعات رأسمالية تتجاوز 100 مليون دولار، بالتنسيق مع مكتب مراجعة خارجي لضوابط مجموعة مقرها السعودية">Reconciled intercompany balances and monitored cash flows for USD 100M+ capital expansions; coordinated with an external audit firm on financial controls for a KSA-headquartered group</li>
         </ul>
       </div>
 
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-period ltr-nums" data-en="Feb 2019 — Jul 2020 · Chief · Jun 2017 — Jan 2019 · Senior" data-ar="فبراير 2019 — يوليو 2020 · أول · يونيو 2017 — يناير 2019 · أقدم">Feb 2019 — Jul 2020 · Chief · Jun 2017 — Jan 2019 · Senior</div>
-        <h3 data-en="Chief / Senior Accountant" data-ar="محاسب أول / أقدم">Chief / Senior Accountant</h3>
+        <div class="tl-period ltr-nums" data-en="Jun 2017 — Jul 2020" data-ar="يونيو 2017 — يوليو 2020">Jun 2017 — Jul 2020</div>
+        <h3 data-en="Chief Accountant (2019–20) / Senior Accountant (2017–19)" data-ar="محاسب أول (2019–20) / محاسب أقدم (2017–19)">Chief Accountant (2019–20) / Senior Accountant (2017–19)</h3>
         <div class="tl-org" data-en="Al-Amjad Steel Factory, Sudan" data-ar="مصنع الأمجاد للحديد والصلب، السودان">Al-Amjad Steel Factory, Sudan</div>
         <ul>
-          <li data-en="Managed the full purchases/AP and sales/receivables cycle independently" data-ar="إدارة دورة المشتريات والدائنين والمبيعات والمدينين بشكل مستقل">Managed the full purchases/AP and sales/receivables cycle independently</li>
-          <li data-en="Supervised daily bank reconciliation and petty cash" data-ar="الإشراف على التسوية البنكية اليومية والعهدة النثرية">Supervised daily bank reconciliation and petty cash</li>
-          <li data-en="Set accounting controls, policies and procedures; guided clerical staff" data-ar="وضع ضوابط وسياسات محاسبية، والإشراف على الموظفين الإداريين">Set accounting controls, policies and procedures; guided clerical staff</li>
-          <li data-en="Checked payroll, leave settlements, gratuity, and final settlements" data-ar="مراجعة الرواتب وتسويات الإجازات ومكافأة نهاية الخدمة">Checked payroll, leave settlements, gratuity, and final settlements</li>
+          <li data-en="Managed accounting for a steel manufacturer with USD 20M+ in revenue, 100+ suppliers and 200+ employees" data-ar="إدارة محاسبة مصنع حديد وصلب بإيرادات تتجاوز 20 مليون دولار، وأكثر من 100 مورد و200 موظف">Managed accounting for a steel manufacturer with USD 20M+ in revenue, 100+ suppliers and 200+ employees</li>
+          <li data-en="Handled letters of guarantee totaling USD 3 million; developed accounting policies and internal controls" data-ar="إدارة خطابات ضمان بقيمة إجمالية 3 ملايين دولار؛ وضع سياسات محاسبية وضوابط داخلية">Handled letters of guarantee totaling USD 3 million; developed accounting policies and internal controls</li>
+          <li data-en="Supervised clerical staff, daily bank reconciliations, bank clearings and petty cash disbursements" data-ar="الإشراف على الموظفين الإداريين والتسويات البنكية اليومية والعهدة النثرية">Supervised clerical staff, daily bank reconciliations, bank clearings and petty cash disbursements</li>
+          <li data-en="Independently managed purchases-to-payables and sales-to-receivables cycles, including aging and irregularity analysis" data-ar="إدارة مستقلة لدورتي المشتريات والمدفوعات والمبيعات والتحصيلات، بما يشمل تحليل أعمار الديون والمخالفات">Independently managed purchases-to-payables and sales-to-receivables cycles, including aging and irregularity analysis</li>
+          <li data-en="Reviewed payroll, leave settlements, gratuity, increments, promotions and final settlements" data-ar="مراجعة الرواتب وتسويات الإجازات ومكافأة نهاية الخدمة والعلاوات والترقيات والتسويات النهائية">Reviewed payroll, leave settlements, gratuity, increments, promotions and final settlements</li>
         </ul>
       </div>
 
@@ -739,8 +757,8 @@
         <h3 data-en="Senior Accountant" data-ar="محاسب أقدم">Senior Accountant</h3>
         <div class="tl-org" data-en="MC-NIMIR Pharmacy, Sudan" data-ar="صيدلية مسيمير، السودان">MC-NIMIR Pharmacy, Sudan</div>
         <ul>
-          <li data-en="Independently managed purchases/AP and sales/receivables cycles" data-ar="إدارة دورة المشتريات والمبيعات والدائنين والمدينين بشكل مستقل">Independently managed purchases/AP and sales/receivables cycles</li>
-          <li data-en="Analyzed AP/AR aging, sales trends, and irregularities" data-ar="تحليل أعمار الديون واتجاهات المبيعات والمخالفات">Analyzed AP/AR aging, sales trends, and irregularities</li>
+          <li data-en="Independently managed the full purchases/payables and sales/receivables cycles, including aging, trends and irregularity analysis" data-ar="إدارة مستقلة لدورتي المشتريات والمدفوعات والمبيعات والتحصيلات الكاملتين، مع تحليل أعمار الديون والاتجاهات والمخالفات">Independently managed the full purchases/payables and sales/receivables cycles, including aging, trends and irregularity analysis</li>
+          <li data-en="Managed receivables and collections for 25+ pharmacy branches and 10+ insurance companies, with USD 10M+ in collections" data-ar="إدارة التحصيلات لأكثر من 25 فرعاً للصيدلية و10 شركات تأمين، بتحصيلات تتجاوز 10 ملايين دولار">Managed receivables and collections for 25+ pharmacy branches and 10+ insurance companies, with USD 10M+ in collections</li>
         </ul>
       </div>
 
@@ -777,18 +795,18 @@
     <div class="contact-panel reveal">
       <div class="contact-inner">
         <div>
-          <div class="eyebrow" data-en="07 — CONTACT" data-ar="تواصل">07 — CONTACT</div>
-          <h2 data-en="Let's talk numbers" data-ar="لنتحدث عن الأرقام">Let's talk numbers</h2>
+          <span class="eyebrow" data-en="CONTACT" data-ar="تواصل">CONTACT</span>
+          <h2 style="margin-top:8px;" data-en="Let's Talk <span class='accent'>Numbers</span>" data-ar="لنتحدث عن <span class='accent'>الأرقام</span>">Let's Talk <span class="accent">Numbers</span></h2>
           <p data-en="Open to Accounts Manager and Assistant Financial Manager roles in Riyadh and across the GCC — and always glad to discuss financial reporting, budgeting, or BI dashboards." data-ar="متاح لأدوار مدير حسابات أو مساعد مدير مالي في الرياض ودول الخليج — ويسعدني دائماً نقاش التقارير المالية أو الموازنات أو لوحات تحكم Power BI.">Open to Accounts Manager and Assistant Financial Manager roles in Riyadh and across the GCC — and always glad to discuss financial reporting, budgeting, or BI dashboards.</p>
           <a class="btn btn-solid" href="mailto:Mahgobk@yahoo.com" style="margin-top:26px;">
             <span data-en="Send an email" data-ar="أرسل إيميل">Send an email</span>
           </a>
         </div>
         <ul class="contact-list">
-          <li><a href="mailto:Mahgobk@yahoo.com">Mahgobk@yahoo.com</a></li>
-          <li><a href="tel:+966569970068" class="ltr-nums">+966 56 997 0068</a></li>
-          <li><a href="https://www.linkedin.com/in/mahgoub-othman/" target="_blank" rel="noopener">linkedin.com/in/mahgoub-othman</a></li>
-          <li><span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</span></li>
+          <li>✉ <a href="mailto:Mahgobk@yahoo.com">Mahgobk@yahoo.com</a></li>
+          <li>📞 <a href="tel:+966569970068" class="ltr-nums">+966 56 997 0068</a></li>
+          <li>in <a href="https://www.linkedin.com/in/mahgoub-othman/" target="_blank" rel="noopener">linkedin.com/in/mahgoub-othman</a></li>
+          <li>📍 <span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</span></li>
         </ul>
       </div>
     </div>
@@ -808,6 +826,69 @@
 </div>
 
 <script>
+  // ---------- particle network background ----------
+  (function(){
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles;
+    const COUNT = 60;
+
+    function resize(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = Math.max(window.innerHeight, document.body.scrollHeight);
+    }
+    function init(){
+      particles = Array.from({length: COUNT}, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.6 + 0.6
+      }));
+    }
+    function step(){
+      ctx.clearRect(0, 0, w, h);
+      for(const p of particles){
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > w) p.vx *= -1;
+        if(p.y < 0 || p.y > h) p.vy *= -1;
+      }
+      for(let i = 0; i < particles.length; i++){
+        for(let j = i + 1; j < particles.length; j++){
+          const a = particles[i], b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if(dist < 160){
+            ctx.strokeStyle = 'rgba(168,130,255,' + (0.14 * (1 - dist/160)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      for(const p of particles){
+        ctx.fillStyle = 'rgba(196,166,255,0.55)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(step);
+    }
+    resize();
+    init();
+    requestAnimationFrame(step);
+    window.addEventListener('resize', () => { resize(); });
+  })();
+
+  // ---------- scroll-to-top ----------
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 500);
+  });
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
   // ---------- language toggle ----------
   const langToggle = document.getElementById('langToggle');
   let currentLang = 'en';
@@ -841,7 +922,7 @@
   }, { threshold: 0.12 });
   revealEls.forEach(el => io.observe(el));
 
-  // ---------- ledger tally count-up ----------
+  // ---------- stat count-up ----------
   const counters = document.querySelectorAll('.counter');
   let counted = false;
   function runCounters(){
@@ -860,18 +941,18 @@
       tick();
     });
   }
-  const tallyEl = document.querySelector('.tally');
-  if(tallyEl){
+  const statsEl = document.querySelector('.stats-grid');
+  if(statsEl){
     const tio = new IntersectionObserver((entries) => {
       entries.forEach(entry => { if(entry.isIntersecting) runCounters(); });
     }, { threshold: 0.4 });
-    tio.observe(tallyEl);
+    tio.observe(statsEl);
   }
 
   // ---------- typewriter hero role ----------
   const roles = {
-    en: ["Chief Accountant", "CMA-Certified", "Accounts Manager", "Financial Reporting Lead"],
-    ar: ["محاسب أول", "حاصل على CMA", "مدير حسابات", "مسؤول التقارير المالية"]
+    en: ["Assistant Finance Manager", "Chief Accountant", "CMA-Certified", "Financial Reporting Lead"],
+    ar: ["مساعد مدير مالي", "محاسب أول", "حاصل على CMA", "مسؤول التقارير المالية"]
   };
   const typeEl = document.getElementById('typeRole');
   let twRoleIndex = 0, twCharIndex = 0, twDeleting = false, twTimer = null;
@@ -911,39 +992,39 @@
   // ---------- modal content (bilingual) ----------
   const modalData = {
     "service-1": {
-      en: { title:"Financial Reporting &amp; IFRS", body:[
-        ["The problem","Management needs numbers it can trust and act on the same day the books close — not weeks later."],
-        ["The approach","Full-cycle GL, AP and AR management, monthly close, and financial statements prepared to IFRS standard, coordinated closely with external auditors."],
-        ["The result","Clean, audit-ready statements and a close cycle management can rely on for real decisions."]
+      en: { title:"Group Budgeting &amp; Reporting", body:[
+        ["The problem","A multi-company group needs one consistent, trustworthy set of numbers across subsidiaries, not six different versions."],
+        ["The approach","Built the group's SAR 500M annual budget and consolidated IFRS-compliant financial statements across Lafeef and its parent company."],
+        ["The result","A single reporting line management trusts, with month-end close cut from 20 days to 5."]
       ]},
-      ar: { title:"التقارير المالية ومعايير IFRS", body:[
-        ["المشكلة","الإدارة محتاجة أرقام تقدر تثق فيها وتتصرف بناءً عليها من نفس يوم الإقفال، مش بعد أسابيع."],
-        ["الأسلوب","إدارة كاملة للأستاذ العام والدائنين والمدينين، وإقفال شهري، وقوائم مالية معدة وفق معايير IFRS، بالتنسيق المستمر مع مراجعي الحسابات."],
-        ["النتيجة","قوائم مالية نظيفة وجاهزة للمراجعة، ودورة إقفال تقدر الإدارة تعتمد عليها في قراراتها."]
+      ar: { title:"موازنات وتقارير المجموعة", body:[
+        ["المشكلة","مجموعة متعددة الشركات محتاجة أرقام موحدة وموثوقة عبر الشركات التابعة، مش ست نسخ مختلفة."],
+        ["الأسلوب","إعداد موازنة المجموعة السنوية بقيمة 500 مليون ريال وقوائم مالية موحدة متوافقة مع IFRS عبر لفيف والشركة الأم."],
+        ["النتيجة","خط تقارير واحد تثق فيه الإدارة، مع تقليص الإقفال الشهري من 20 يوماً إلى 5."]
       ]}
     },
     "service-2": {
-      en: { title:"Budgeting &amp; Cost Control", body:[
-        ["The problem","Costs drift and budgets slip when there's no structured planning and forecasting cycle."],
-        ["The approach","Building and tracking budgets, rolling forecasts, and cost-management routines tied to actual spend."],
-        ["The result","A tighter link between planned and actual numbers, with variances caught early instead of at year-end."]
+      en: { title:"Cost Control &amp; Cash Flow", body:[
+        ["The problem","Costs drift and cash surprises happen without a structured forecasting and variance cycle."],
+        ["The approach","A monthly group cash-flow plan exceeding SAR 50M, tracked against actuals with monthly variance reviews."],
+        ["The result","Predictable liquidity and spend that stays accountable across the group."]
       ]},
-      ar: { title:"الموازنات وضبط التكاليف", body:[
-        ["المشكلة","التكاليف بتنحرف والموازنات بتتخطى الحدود لما ما يكونش فيه دورة تخطيط وتنبؤ منظمة."],
-        ["الأسلوب","بناء ومتابعة الموازنات، والتنبؤات الدورية، وأنظمة ضبط التكاليف المرتبطة بالإنفاق الفعلي."],
-        ["النتيجة","ربط أدق بين الأرقام المخططة والفعلية، مع اكتشاف الانحرافات بدري بدل نهاية السنة."]
+      ar: { title:"ضبط التكاليف والتدفقات النقدية", body:[
+        ["المشكلة","التكاليف بتنحرف والسيولة بتتفاجئ من غير دورة تنبؤ ومتابعة انحرافات منظمة."],
+        ["الأسلوب","خطة تدفق نقدي شهرية للمجموعة تتجاوز 50 مليون ريال، بمتابعة شهرية للانحرافات مقابل الأرقام الفعلية."],
+        ["النتيجة","سيولة يمكن توقعها وإنفاق منضبط على مستوى المجموعة."]
       ]}
     },
     "service-3": {
-      en: { title:"Cash Flow &amp; Internal Controls", body:[
-        ["The problem","Cash surprises and weak controls put both liquidity and audit outcomes at risk."],
-        ["The approach","Cash flow forecasting, daily bank reconciliation, petty cash oversight, and documented accounting controls."],
-        ["The result","Predictable liquidity and controls that hold up under external audit scrutiny."]
+      en: { title:"Compliance &amp; Audit Coordination", body:[
+        ["The problem","Weak controls and inconsistent compliance put both regulators and audit outcomes at risk."],
+        ["The approach","VAT/ZATCA compliance oversight and direct coordination with external auditors across the group."],
+        ["The result","Clean audit trails and controls that hold up under regulatory and external scrutiny."]
       ]},
-      ar: { title:"التدفقات النقدية والرقابة الداخلية", body:[
-        ["المشكلة","المفاجآت في السيولة وضعف الرقابة بتهدد السيولة ونتائج المراجعة الخارجية."],
-        ["الأسلوب","التنبؤ بالتدفقات النقدية، التسوية البنكية اليومية، الإشراف على العهدة النثرية، وضوابط محاسبية موثقة."],
-        ["النتيجة","سيولة يمكن توقعها، وضوابط تصمد أمام مراجعة الحسابات الخارجية."]
+      ar: { title:"الالتزام وتنسيق المراجعة", body:[
+        ["المشكلة","ضعف الرقابة وعدم انتظام الالتزام بيهدد العلاقة مع الجهات التنظيمية ونتائج المراجعة."],
+        ["الأسلوب","الإشراف على الالتزام بضريبة القيمة المضافة وهيئة الزكاة، والتنسيق المباشر مع مراجعي الحسابات الخارجيين عبر المجموعة."],
+        ["النتيجة","مسارات مراجعة واضحة وضوابط تصمد أمام الفحص التنظيمي والخارجي."]
       ]}
     },
     "service-4": {
@@ -968,7 +1049,7 @@
       ar: { title:"لوحة تحكم تحليل تسرب عملاء الاتصالات", body:[
         ["المشكلة","تسرب العملاء في قطاع الاتصالات كان بياكل من الإيرادات، لكن ما كانش واضح إن العروض أو العقود أو طرق الدفع هي السبب."],
         ["الحل","لوحة Power BI بتنمذج 7,043 عميل بمقاييس DAX وعروض تفصيلية حسب العرض ونوع العقد ونوع الإنترنت وطريقة الدفع."],
-        ["الأثر","إظهار 21.37 مليون دولار من الإيرادات المرتبطة بالعملاء المتسربين، وتحديد عروض المنافسين كأكبر سبب للتسرب — لتوجيه إنفاق الاحتفاظ بالعملاء."]
+        ["الأثر","إظهار 21.37 مليون دولار من الإيرادات المرتبطة بالعملاء المتسربين، وتحديد عروض المنافسين كأكبر سبب للتسرب."]
       ]}
     },
     "project-billionaires": {
@@ -1007,7 +1088,7 @@
       ar: { title:"لوحة تحكم إحصائيات بوكيمون", body:[
         ["المشكلة","مع 801 بوكيمون عبر أجيال وأنواع مختلفة، اختيار فريق متوازن فعلاً بالأرقام صعب بالعين المجردة."],
         ["الحل","لوحة Power BI استكشافية بتقارن الهجوم والدفاع والسرعة وتوزيع الأنواع عبر الأجيال."],
-        ["الأثر","فريق أحلام مبني على بيانات وبيوازن بين نقاط الحياة والهجوم والدفاع — عرض مصغر لمهارات EDA وتصميم لوحات التحكم."]
+        ["الأثر","فريق أحلام مبني على بيانات وبيوازن بين نقاط الحياة والهجوم والدفاع."]
       ]}
     }
   };
@@ -1049,12 +1130,15 @@
   overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
 
-  // keep typewriter + open modal in sync when language changes
+  const cvBtn = document.getElementById('cvDownload');
   const _applyLang = applyLang;
   applyLang = function(lang){
     _applyLang(lang);
     if(typeEl) restartTypewriter();
     if(openModalKey) renderModal(openModalKey);
+    if(cvBtn){
+      cvBtn.href = lang === 'ar' ? 'docs/CV_Mahgoub_Abdelkarim_AR.pdf' : 'docs/CV_Mahgoub_Abdelkarim_EN.pdf';
+    }
   };
 </script>
 
