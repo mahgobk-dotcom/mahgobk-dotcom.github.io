@@ -351,6 +351,56 @@
   }
   .modal-close:hover{ background:rgba(255,255,255,0.15); }
   body.modal-locked{ overflow:hidden; }
+  /* ---------- Financial analysis dashboard ---------- */
+  .fa-sub{ max-width:760px; margin:14px auto 0; color:var(--text-soft); font-size:15px; }
+  .fa-toolbar{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  .fa-seg{ display:flex; flex-wrap:wrap; gap:6px; background:var(--card); border:1px solid var(--border); border-radius:999px; padding:5px; }
+  .fa-seg button{ font:inherit; font-size:13px; font-weight:600; color:var(--text-soft); background:transparent; border:0; padding:8px 16px; border-radius:999px; cursor:pointer; transition:.2s; }
+  .fa-seg button.on{ background:var(--grad); color:#fff; box-shadow:0 4px 16px rgba(139,92,246,.4); }
+  .fa-seg button:focus-visible{ outline:2px solid var(--purple-light); outline-offset:2px; }
+  .fa-note{ font-size:13px; color:var(--text-faint); }
+  .fa-kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px; }
+  @media (max-width:900px){ .fa-kpis{ grid-template-columns:repeat(2,1fr); } }
+  .fa-kpi,.fa-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; }
+  .fa-kpi .k{ font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; }
+  html[dir="rtl"] .fa-kpi .k{ letter-spacing:0; text-transform:none; }
+  .fa-kpi .v{ font-family:var(--display); font-size:28px; font-weight:700; margin:6px 0 4px; direction:ltr; unicode-bidi:isolate; }
+  html[dir="rtl"] .fa-kpi .v{ text-align:right; }
+  .fa-kpi .d{ font-size:13px; font-weight:600; direction:ltr; unicode-bidi:isolate; }
+  .fa-kpi .p{ font-size:12px; color:var(--text-faint); margin-top:2px; direction:ltr; unicode-bidi:isolate; }
+  .up{ color:#4ADE80; } .down{ color:#F87171; }
+  .fa-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media (max-width:900px){ .fa-grid{ grid-template-columns:1fr; } }
+  .fa-card h3{ font-size:17px; margin-bottom:10px; }
+  .fa-legend{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-soft); margin-bottom:14px; }
+  .fa-legend i{ width:10px; height:10px; border-radius:3px; display:inline-block; }
+  .fa-legend span{ margin-inline-end:10px; }
+  .l25{ background:#5B4A8A; } .l26{ background:linear-gradient(90deg,var(--purple),var(--purple-light)); }
+  .fa-row{ display:grid; grid-template-columns:130px 1fr; gap:12px; align-items:center; margin-bottom:12px; font-size:13px; }
+  @media (max-width:520px){ .fa-row{ grid-template-columns:96px 1fr; font-size:12px; } }
+  .fa-row .nm{ color:var(--text-soft); }
+  .fa-bar{ display:flex; align-items:center; gap:8px; margin:3px 0; direction:ltr; }
+  .fa-bar .tr{ flex:1; height:10px; background:rgba(168,130,255,.07); border-radius:6px; position:relative; }
+  .fa-bar .f{ position:absolute; top:0; height:100%; border-radius:6px; transition:width .5s ease; }
+  .fa-bar .f.a{ background:#5B4A8A; } .fa-bar .f.b{ background:linear-gradient(90deg,var(--purple),var(--purple-light)); }
+  .fa-bar .f.neg{ background:#F87171; }
+  .fa-bar .n{ width:62px; text-align:right; font-size:12px; color:var(--text); font-variant-numeric:tabular-nums; }
+  .fa-days{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:8px; }
+  @media (max-width:760px){ .fa-days{ grid-template-columns:repeat(2,1fr); } }
+  .fa-day{ background:var(--card-soft); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .fa-day .k{ font-size:12px; color:var(--text-soft); }
+  .fa-day .v{ font-family:var(--display); font-size:24px; font-weight:700; direction:ltr; unicode-bidi:isolate; }
+  html[dir="rtl"] .fa-day .v{ text-align:right; }
+  .fa-day .s{ font-size:12px; color:var(--text-faint); direction:ltr; unicode-bidi:isolate; }
+  .fa-tablewrap{ overflow-x:auto; }
+  .fa-table{ width:100%; border-collapse:collapse; font-size:14px; min-width:520px; }
+  .fa-table th{ text-align:start; font-size:12px; color:var(--text-faint); font-weight:600; padding:8px 10px; border-bottom:1px solid var(--border-strong); }
+  .fa-table td{ padding:11px 10px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }
+  .fa-table td.n{ direction:ltr; unicode-bidi:isolate; text-align:start; }
+  .chip{ display:inline-block; font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; }
+  .chip.ok{ background:rgba(74,222,128,.12); color:#4ADE80; } .chip.bad{ background:rgba(248,113,113,.12); color:#F87171; }
+  .fa-insight ul{ margin:8px 0 0; padding-inline-start:20px; color:var(--text-soft); font-size:14.5px; }
+  .fa-insight li{ margin:7px 0; }
 </style>
 </head>
 <body>
@@ -378,6 +428,7 @@
       <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
       <li><a href="#certificates" data-en="Certificates" data-ar="الشهادات">Certificates</a></li>
       <li><a href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a></li>
+      <li><a href="#analysis" data-en="Analysis" data-ar="التحليل المالي">Analysis</a></li>
       <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
     </ul>
     <div class="navactions">
@@ -789,6 +840,59 @@
   </div>
 </section>
 
+<!-- ================= FINANCIAL ANALYSIS DASHBOARD ================= -->
+<section id="analysis">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-en="FINANCIAL ANALYSIS" data-ar="التحليل المالي">FINANCIAL ANALYSIS</span>
+      <h2 data-en="Financial Analysis <span class='accent'>Dashboard</span>" data-ar="لوحة <span class='accent'>التحليل المالي</span>">Financial Analysis <span class="accent">Dashboard</span></h2>
+      <p class="fa-sub" data-en="A working example of the analysis I deliver: trial balance → financial statements → ratios, cash flow and a 2026 forecast with Base / Best / Worst scenarios. Illustrative sample-company data (SAR)." data-ar="مثال عملي على التحليل الذي أقدّمه: من ميزان المراجعة إلى القوائم المالية والنسب والتدفقات النقدية وتوقعات 2026 بسيناريوهات أساسي / أفضل / أسوأ. بيانات شركة نموذجية (ريال سعودي).">A working example of the analysis I deliver: trial balance → financial statements → ratios, cash flow and a 2026 forecast with Base / Best / Worst scenarios. Illustrative sample-company data (SAR).</p>
+    </div>
+
+    <div class="fa-toolbar reveal">
+      <div class="fa-seg" id="faScen" role="tablist">
+        <button data-s="base" class="on" data-en="Base case" data-ar="السيناريو الأساسي">Base case</button>
+        <button data-s="best" data-en="Best case (+5% sales)" data-ar="الأفضل (+5% مبيعات)">Best case (+5% sales)</button>
+        <button data-s="worst" data-en="Worst case (−5% sales)" data-ar="الأسوأ (−5% مبيعات)">Worst case (−5% sales)</button>
+      </div>
+      <span class="fa-note" data-en="FY2026 forecast vs FY2025 actual" data-ar="توقعات 2026 مقابل الفعلي 2025">FY2026 forecast vs FY2025 actual</span>
+    </div>
+
+    <div class="fa-kpis reveal" id="faKpis"></div>
+
+    <div class="fa-grid">
+      <div class="fa-card reveal">
+        <h3 data-en="Income statement — FY2025 vs FY2026" data-ar="قائمة الدخل — 2025 مقابل 2026">Income statement</h3>
+        <div class="fa-legend"><i class="l25"></i><span>2025</span><i class="l26"></i><span>2026F</span></div>
+        <div id="faBars"></div>
+      </div>
+      <div class="fa-card reveal">
+        <h3 data-en="Cash flow (SAR m)" data-ar="التدفقات النقدية (مليون ريال)">Cash flow (SAR m)</h3>
+        <div class="fa-legend"><i class="l25"></i><span>2025</span><i class="l26"></i><span>2026F</span></div>
+        <div id="faCash"></div>
+      </div>
+    </div>
+
+    <div class="fa-card reveal" style="margin-top:22px">
+      <h3 data-en="Working capital cycle (days)" data-ar="دورة رأس المال العامل (أيام)">Working capital cycle (days)</h3>
+      <div class="fa-days" id="faDays"></div>
+    </div>
+
+    <div class="fa-card reveal" style="margin-top:22px">
+      <h3 data-en="Key ratios vs benchmark (base case)" data-ar="النسب الرئيسية مقابل المعيار (السيناريو الأساسي)">Key ratios vs benchmark</h3>
+      <div class="fa-tablewrap"><table class="fa-table"><thead><tr>
+        <th data-en="Ratio" data-ar="النسبة">Ratio</th><th>2025</th><th>2026F</th>
+        <th data-en="Benchmark" data-ar="المعيار">Benchmark</th><th data-en="2026 status" data-ar="وضع 2026">2026 status</th>
+      </tr></thead><tbody id="faRatios"></tbody></table></div>
+    </div>
+
+    <div class="fa-card fa-insight reveal" style="margin-top:22px">
+      <h3 data-en="Analyst's reading" data-ar="قراءة المحلل">Analyst's reading</h3>
+      <ul id="faInsights"></ul>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
@@ -1140,6 +1244,87 @@
       cvBtn.href = lang === 'ar' ? 'docs/CV_Mahgoub_Abdelkarim_AR.pdf' : 'docs/CV_Mahgoub_Abdelkarim_EN.pdf';
     }
   };
+  // ---------- Financial analysis dashboard ----------
+  (function(){
+    const root = document.getElementById('faKpis'); if(!root) return;
+    const L = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    const T = (en, ar) => L()==='ar' ? ar : en;
+    const m = v => (v/1e6).toFixed(2);
+    const pct = v => (v>=0?'+':'−') + Math.abs(v*100).toFixed(1) + '%';
+    // FY2025 actual (SAR) and FY2026 scenario inputs (SAR thousand) from the model workbook
+    const A25 = { rev:16670000, gp:4990000, op:1704000, np:1330000 };
+    const SC = {
+      base :{ gross:19519.5,   ret:269.3152, cos:13950.0609, sd:442.6137, ga:3597.4661, fin:256.9619, zk:281.0246 },
+      best :{ gross:20495.475, ret:282.781,  cos:13915.1857, sd:441.5072, ga:3588.4724, fin:256.3195, zk:280.322  },
+      worst:{ gross:18543.525, ret:255.8495, cos:13915.1857, sd:441.5072, ga:3588.4724, fin:256.3195, zk:280.322  }
+    };
+    function is26(s){
+      const x = SC[s], k = 1000;
+      const rev = (x.gross - x.ret)*k, gp = rev - x.cos*k;
+      const op = gp - (x.sd + x.ga)*k, np = op - x.fin*k - x.zk*k;
+      return { rev, gp, op, np };
+    }
+    const CASH = [ // SAR: 2025, 2026 base
+      ['Operating','التشغيلية',2082000,1474012], ['Investing','الاستثمارية',-905000,0],
+      ['Financing','التمويلية',-509000,22000], ['Net change in cash','صافي التغير في النقد',668000,1496012] ];
+    const DAYS = [ ['DSO — receivable days','أيام التحصيل (DSO)',58.3,51.8], ['DIO — inventory days','أيام المخزون (DIO)',35.9,30.8],
+      ['DPO — payable days','أيام السداد (DPO)',46.9,39.6], ['Cash conversion cycle','دورة تحويل النقد (CCC)',47.4,43.0] ];
+    const RAT = [ // en, ar, 2025, 2026, benchmark text, dir (1: higher better), threshold, fmt
+      ['Current ratio','نسبة التداول',1.54,1.87,'> 1.5x',1,1.5,'x'],
+      ['Quick ratio','نسبة السيولة السريعة',1.10,1.43,'> 1.0x',1,1.0,'x'],
+      ['Cash ratio','نسبة النقدية',0.48,0.81,'> 0.3x',1,0.3,'x'],
+      ['Gross margin','هامش مجمل الربح',29.9,27.5,'> 25%',1,25,'%'],
+      ['Operating margin','هامش الربح التشغيلي',10.2,6.5,'> 10%',1,10,'%'],
+      ['Net margin','هامش صافي الربح',8.0,3.8,'> 7%',1,7,'%'],
+      ['Return on equity','العائد على حقوق الملكية',29.1,13.7,'> 15%',1,15,'%'],
+      ['Return on assets','العائد على الأصول',12.4,6.3,'> 8%',1,8,'%'],
+      ['Debt to equity','الدين إلى حقوق الملكية',0.42,0.36,'< 1.0x',-1,1.0,'x'],
+      ['Equity to assets','حقوق الملكية إلى الأصول',42.6,45.8,'> 35%',1,35,'%'],
+      ['Interest coverage','تغطية الفوائد',8.15,4.90,'> 3.0x',1,3.0,'x'] ];
+    let scen = 'base';
+
+    function bars(rows, cls){ // rows: [label, v25, v26]
+      const max = Math.max(...rows.flatMap(r=>[Math.abs(r[1]),Math.abs(r[2])])) || 1;
+      return rows.map(r=>`<div class="fa-row"><div class="nm">${r[0]}</div><div>
+        ${[[r[1],'a'],[r[2],'b']].map(([v,c])=>`<div class="fa-bar"><div class="tr"><div class="f ${v<0?'neg':c}" style="width:${Math.max(Math.abs(v)/max*100,1)}%"></div></div><div class="n">${m(v)}</div></div>`).join('')}
+      </div></div>`).join('');
+    }
+
+    function render(){
+      const r = is26(scen);
+      const items = [
+        [T('Net revenue','صافي الإيرادات'),A25.rev,r.rev], [T('Gross profit','مجمل الربح'),A25.gp,r.gp],
+        [T('Operating profit','الربح التشغيلي'),A25.op,r.op], [T('Net profit','صافي الربح'),A25.np,r.np] ];
+      root.innerHTML = items.map(([k,a,b])=>{ const ch=(b-a)/Math.abs(a);
+        return `<div class="fa-kpi"><div class="k">${k}</div><div class="v">${m(b)}M</div>
+        <div class="d ${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${pct(ch)}</div><div class="p">FY2025: ${m(a)}M SAR</div></div>`; }).join('');
+      document.getElementById('faBars').innerHTML = bars(items.map(i=>[i[0],i[1],i[2]]));
+      document.getElementById('faCash').innerHTML = bars(CASH.map(c=>[T(c[0],c[1]),c[2],c[3]]));
+      document.getElementById('faDays').innerHTML = DAYS.map(d=>{ const ch=d[3]-d[2];
+        return `<div class="fa-day"><div class="k">${T(d[0],d[1])}</div><div class="v">${d[3].toFixed(1)}</div>
+        <div class="s">2025: ${d[2].toFixed(1)} · ${ch<=0?'▼':'▲'} ${Math.abs(ch).toFixed(1)} ${T('days','يوم')}</div></div>`; }).join('');
+      document.getElementById('faRatios').innerHTML = RAT.map(x=>{
+        const ok = x[5]>0 ? x[3]>=x[6] : x[3]<=x[6]; const u = x[7]==='%'?'%':'x';
+        return `<tr><td>${T(x[0],x[1])}</td><td class="n">${x[2]}${u}</td><td class="n">${x[3]}${u}</td><td class="n">${x[4]}</td>
+        <td><span class="chip ${ok?'ok':'bad'}">${ok?T('Meets benchmark','ضمن المعيار'):T('Below benchmark','أقل من المعيار')}</span></td></tr>`; }).join('');
+      const b = is26('base');
+      document.getElementById('faInsights').innerHTML = [
+        T(`Revenue grows ${pct((b.rev-A25.rev)/A25.rev).slice(1)} but operating expenses grow faster (+22.9%), so net profit falls 45.7% — margin compression, not a sales problem.`,
+          `ترتفع الإيرادات بنسبة ${pct((b.rev-A25.rev)/A25.rev).slice(1)} لكن المصروفات التشغيلية ترتفع أسرع (+22.9%)، فينخفض صافي الربح 45.7% — ضغط على الهوامش وليس مشكلة مبيعات.`),
+        T('Liquidity strengthens: current ratio 1.54x → 1.87x and cash +SAR 1.5m, helped by a shorter cash conversion cycle (47 → 43 days).',
+          'تتحسن السيولة: نسبة التداول من 1.54 إلى 1.87 والنقد يرتفع 1.5 مليون ريال، بدعم من قصر دورة تحويل النقد (47 ← 43 يومًا).'),
+        T('Operating, net margin, ROE and ROA fall below their benchmarks in 2026 — the priority for cost control is G&A (18.7% of net revenue vs 17.6%).',
+          'يقع الهامش التشغيلي وهامش صافي الربح والعائد على الملكية والأصول دون المعيار في 2026 — وأولوية الرقابة على التكاليف هي المصروفات العمومية والإدارية (18.7% من الإيرادات مقابل 17.6%).'),
+        T('Leverage stays conservative (debt-to-equity 0.36x) and interest coverage of 4.9x is still above the 3x guidance.',
+          'تبقى الرافعة المالية متحفظة (0.36) وتغطية الفوائد 4.9 مرة ما زالت فوق حد 3 مرات.')
+      ].map(t=>`<li>${t}</li>`).join('');
+    }
+    document.querySelectorAll('#faScen button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('#faScen button').forEach(x=>x.classList.toggle('on',x===b));
+      scen = b.dataset.s; render(); }));
+    new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    render();
+  })();
 </script>
 
 </body>
