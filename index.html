@@ -401,6 +401,9 @@
   .chip.ok{ background:rgba(74,222,128,.12); color:#4ADE80; } .chip.bad{ background:rgba(248,113,113,.12); color:#F87171; }
   .fa-insight ul{ margin:8px 0 0; padding-inline-start:20px; color:var(--text-soft); font-size:14.5px; }
   .fa-insight li{ margin:7px 0; }
+  .fa-platform{ background:linear-gradient(135deg,rgba(139,92,246,.18),var(--card)); border-color:var(--border-strong); }
+  .fa-platform p{ color:var(--text-soft); font-size:15px; max-width:820px; margin:8px 0 18px; }
+  .fp-actions{ display:flex; flex-wrap:wrap; gap:12px; }
 </style>
 </head>
 <body>
@@ -889,6 +892,18 @@
     <div class="fa-card fa-insight reveal" style="margin-top:22px">
       <h3 data-en="Analyst's reading" data-ar="قراءة المحلل">Analyst's reading</h3>
       <ul id="faInsights"></ul>
+    </div>
+
+    <div class="fa-card fa-platform reveal" style="margin-top:22px">
+      <div class="fp-text">
+        <span class="eyebrow" data-en="FINANCE CONTROL PLATFORM" data-ar="منصة التحكم المالي">FINANCE CONTROL PLATFORM</span>
+        <h3 data-en="Try the platform behind this analysis" data-ar="جرّب المنصة التي تقف خلف هذا التحليل">Try the platform behind this analysis</h3>
+        <p data-en="A bilingual (Arabic / English) financial control platform I built: import a trial balance from Excel, map accounts, compare budget vs actual automatically, and read financial statements with CFO, Financial Control and Board dashboards. It opens with demo data, and anything you import stays in your own browser — nothing is uploaded." data-ar="منصة تحكم مالي ثنائية اللغة (عربي / إنجليزي) من تطويري: استيراد ميزان المراجعة من إكسل وربط الحسابات ومقارنة الموازنة بالفعلي تلقائيًا، وقراءة القوائم المالية مع لوحات المدير المالي والرقابة المالية ومجلس الإدارة. تفتح ببيانات تجريبية، وأي بيانات تستوردها تبقى في متصفحك فقط ولا تُرفع إلى أي مكان.">A bilingual (Arabic / English) financial control platform I built: import a trial balance from Excel, map accounts, compare budget vs actual automatically, and read financial statements with CFO, Financial Control and Board dashboards. It opens with demo data, and anything you import stays in your own browser — nothing is uploaded.</p>
+        <div class="fp-actions">
+          <a class="btn btn-solid" href="finance-platform.html" target="_blank" rel="noopener" data-en="Open the platform" data-ar="افتح المنصة">Open the platform</a>
+          <a class="btn btn-ghost" href="finance-platform.html" download="Finance-Control-Platform.html" data-en="Download (single HTML file)" data-ar="تحميل (ملف HTML واحد)">Download (single HTML file)</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

@@ -1,0 +1,1040 @@
+<title>منصة التحكم المالي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: fixed ink sidebar + sticky top bar + scrolling workspace. Ledger feel: thin rules, mono figures, ink-blue accent. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --surface2:#F7F9FC; --line:#E1E6EF; --line2:#C9D0DE;
+  --fg:#131A2B; --fg2:#47516B; --fg3:#7A849C;
+  --accent:#1F3F9E; --accent-soft:#E7ECFA; --on-accent:#FFFFFF;
+  --side:#0E1628; --side-fg:#B9C3DB; --side-dim:#6F7B98; --side-act:#1B2745; --side-line:#1E2944;
+  --good:#12703A; --good-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FBF0D9; --bad:#B3261E; --bad-bg:#FBE6E4;
+  --s1:#2A78D6; --s2:#EB6834; --s3:#1BAF7A; --grid:#E6EAF2;
+  --f-head:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif;
+  --f-num:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A101E; --surface:#111A2E; --surface2:#0E1627; --line:#1F2B45; --line2:#2C3A5C;
+  --fg:#E8ECF5; --fg2:#B2BCD3; --fg3:#7F8BA6;
+  --accent:#7F9CF5; --accent-soft:#1A2547; --on-accent:#0A101E;
+  --side:#070C18; --side-act:#15203A; --side-line:#16203A;
+  --good:#4CC38A; --good-bg:#12291F; --warn:#E6B34D; --warn-bg:#2B2210; --bad:#F27A72; --bad-bg:#2D1514;
+  --s1:#3987E5; --s2:#D95926; --s3:#199E70; --grid:#1B2640; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A101E; --surface:#111A2E; --surface2:#0E1627; --line:#1F2B45; --line2:#2C3A5C;
+  --fg:#E8ECF5; --fg2:#B2BCD3; --fg3:#7F8BA6;
+  --accent:#7F9CF5; --accent-soft:#1A2547; --on-accent:#0A101E;
+  --side:#070C18; --side-act:#15203A; --side-line:#16203A;
+  --good:#4CC38A; --good-bg:#12291F; --warn:#E6B34D; --warn-bg:#2B2210; --bad:#F27A72; --bad-bg:#2D1514;
+  --s1:#3987E5; --s2:#D95926; --s3:#199E70; --grid:#1B2640; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;font-weight:600}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.neg{color:var(--bad)}
+#app{display:flex;min-height:100vh}
+#side{width:248px;flex:none;background:var(--side);color:var(--side-fg);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid var(--side-line);margin-bottom:10px}
+.brand .mk{width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 15px var(--f-num)}
+.brand b{display:block;font:600 14px var(--f-head);color:#fff;line-height:1.25}
+.brand small{color:var(--side-dim);font-size:11px}
+.ngrp{font:500 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--side-dim);padding:14px 10px 4px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;color:var(--side-fg);text-decoration:none;font-size:13.5px;border:0;background:none;width:100%;text-align:start;cursor:pointer}
+.nav:hover{background:var(--side-act)}
+.nav.on{background:var(--side-act);color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+[dir=rtl] .nav.on{box-shadow:inset -3px 0 0 var(--accent)}
+.nav svg{width:16px;height:16px;flex:none;opacity:.85}
+.nav .bd{margin-inline-start:auto;font:600 10.5px var(--f-num);background:var(--bad);color:#fff;border-radius:9px;padding:0 6px}
+#main{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 24px;flex-wrap:wrap}
+#top .co{font:600 15px var(--f-head);margin-inline-end:auto;min-width:0}
+#top .co small{display:block;font:400 12px var(--f-body);color:var(--fg3)}
+.tb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--surface);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.sm{padding:3px 9px;font-size:12px}
+.btn.dng{color:var(--bad)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select,input[type=text],input[type=number],input[type=month],input[type=date],textarea{border:1px solid var(--line2);background:var(--surface);border-radius:7px;padding:6px 10px;min-width:0}
+textarea{width:100%;min-height:90px;font-family:var(--f-num);font-size:12px;direction:ltr}
+#burger{display:none}
+#view{padding:22px 24px 60px;max-width:1500px;width:100%;margin-inline:auto}
+.ph{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ph h1{font-size:22px}
+.ph p{margin:2px 0 0;color:var(--fg2);font-size:13px}
+.ph .sp{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card h3{font-size:14px;margin-bottom:2px}
+.card .sub{color:var(--fg3);font-size:12px;margin-bottom:10px}
+.kpi{display:flex;flex-direction:column;gap:3px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--fg2)}
+.kpi .v{font:600 24px var(--f-head);letter-spacing:-.01em}
+.kpi .v .u{font:400 12px var(--f-body);color:var(--fg3);margin-inline-start:4px}
+.kpi .d{font-size:12px;color:var(--fg3);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.mute{background:var(--surface2);color:var(--fg2);border:1px solid var(--line)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 12px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 11.5px var(--f-body);color:var(--fg2);background:var(--surface2);position:sticky;top:0}
+td.n,th.n{text-align:end}
+td.wrap{white-space:normal;min-width:180px}
+tr.sub td{font-weight:600;background:var(--surface2)}
+tr.tot td{font-weight:700;border-top:2px solid var(--line2);background:var(--surface2)}
+tr.hd td{font:600 12px var(--f-head);color:var(--accent);background:var(--surface);padding-top:14px}
+tr.ind td:first-child{padding-inline-start:28px}
+tbody tr:last-child td{border-bottom:0}
+.note{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--fg2)}
+.note.warn{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+.note.bad{background:var(--bad-bg);border-color:transparent;color:var(--bad)}
+.note.good{background:var(--good-bg);border-color:transparent;color:var(--good)}
+.chart{position:relative;height:270px}
+.chart.tall{height:320px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:14px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--fg2)}
+.drop{display:block;border:1.5px dashed var(--line2);border-radius:10px;padding:22px;text-align:center;background:var(--surface2);cursor:pointer}
+.drop:hover,.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.alert:last-child{border-bottom:0}
+.alert .t{flex:1;min-width:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.board .lead{font-size:15px;line-height:1.9;max-width:78ch}
+.board .lead p{margin:0 0 8px}
+.hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.hero .big{font:700 20px var(--f-head)}
+.bgt input{width:104px;text-align:end;font-family:var(--f-num);font-size:12px;direction:ltr;padding:4px 6px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--fg2);flex-wrap:wrap;margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.mut{color:var(--fg3)}
+@media (max-width:900px){
+  #side{position:fixed;inset-block:0;inset-inline-start:0;z-index:50;transform:translateX(-102%);transition:transform .2s}
+  [dir=rtl] #side{transform:translateX(102%)}
+  #side.open{transform:none}
+  #burger{display:inline-flex}
+  #top,#view{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+  #top{padding-block:10px}
+  #view{padding-block:18px 50px}
+  .kpi .v{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{#side,#top,.ph .sp{display:none}body{background:#fff}}
+</style>
+<div id="app"><aside id="side"></aside><div id="main"><header id="top"></header><main id="view"></main></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+'use strict';
+const KEY='flp_state_v1';
+const MAR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const LINES={
+ CASH:{g:'A',n:'D',ar:'النقد وما في حكمه',en:'Cash & equivalents'},
+ AR:{g:'A',n:'D',ar:'الذمم المدينة',en:'Accounts receivable'},
+ INV:{g:'A',n:'D',ar:'المخزون',en:'Inventory'},
+ OCA:{g:'A',n:'D',ar:'مصروفات مدفوعة مقدماً وأصول متداولة أخرى',en:'Prepayments & other current assets'},
+ PPE:{g:'A',n:'D',ar:'الممتلكات والمعدات (بالصافي)',en:'Property & equipment (net)'},
+ INT:{g:'A',n:'D',ar:'أصول غير ملموسة وأصول أخرى',en:'Intangibles & other assets'},
+ AP:{g:'L',n:'C',ar:'الذمم الدائنة',en:'Accounts payable'},
+ ACC:{g:'L',n:'C',ar:'مستحقات والتزامات متداولة أخرى',en:'Accruals & other current liabilities'},
+ STD:{g:'L',n:'C',ar:'قروض قصيرة الأجل',en:'Short-term borrowings'},
+ LTD:{g:'L',n:'C',ar:'قروض طويلة الأجل',en:'Long-term borrowings'},
+ EOSB:{g:'L',n:'C',ar:'مكافأة نهاية الخدمة',en:'End-of-service benefits'},
+ CAP:{g:'E',n:'C',ar:'رأس المال',en:'Share capital'},
+ RES:{g:'E',n:'C',ar:'الاحتياطيات',en:'Reserves'},
+ RE:{g:'E',n:'C',ar:'الأرباح المبقاة (افتتاحي)',en:'Retained earnings (opening)'},
+ REV:{g:'P',n:'C',ar:'الإيرادات',en:'Revenue'},
+ COGS:{g:'P',n:'D',ar:'تكلفة الإيرادات',en:'Cost of revenue'},
+ SELL:{g:'P',n:'D',ar:'مصروفات البيع والتسويق',en:'Selling & marketing'},
+ GA:{g:'P',n:'D',ar:'مصروفات عمومية وإدارية',en:'General & administrative'},
+ DEP:{g:'P',n:'D',ar:'الإهلاك والإطفاء',en:'Depreciation & amortization'},
+ OI:{g:'P',n:'C',ar:'إيرادات أخرى',en:'Other income'},
+ FIN:{g:'P',n:'D',ar:'تكاليف التمويل',en:'Finance costs'},
+ TAX:{g:'P',n:'D',ar:'الزكاة وضريبة الدخل',en:'Zakat & income tax'}
+};
+const PNL=['REV','COGS','SELL','GA','DEP','OI','FIN','TAX'];
+const RULES=[['10','CASH'],['11','AR'],['12','INV'],['13','OCA'],['14','OCA'],['15','PPE'],['16','INT'],['17','INT'],
+ ['2010','AP'],['20','ACC'],['21','STD'],['22','LTD'],['23','EOSB'],['3','RE'],['3010','CAP'],['3020','RES'],['31','RES'],
+ ['4','REV'],['49','OI'],['5','COGS'],['6','GA'],['61','SELL'],['63','DEP'],['7','FIN'],['8','TAX']];
+const S0=()=>({lang:'ar',theme:'',settings:{company:'',currency:'SAR',fyStart:1,unit:1,warn:5,crit:15},periods:{},mapping:{},budget:{},sel:'',check:{},demo:false});
+let S=null, CACHE={};
+const T=(a,e)=>S.lang==='ar'?a:e;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lname=k=>LINES[k][S.lang];
+const mname=m=>(S.lang==='ar'?MAR:MEN)[m-1];
+const keys=()=>Object.keys(S.periods).sort();
+const mOf=pk=>+pk.slice(5,7), yOf=pk=>+pk.slice(0,4);
+const fyOf=pk=>mOf(pk)>=S.settings.fyStart?yOf(pk):yOf(pk)-1;
+const fmi=pk=>(mOf(pk)-S.settings.fyStart+12)%12;
+const mBetween=(a,b)=>(yOf(b)-yOf(a))*12+mOf(b)-mOf(a);
+const plabel=pk=>mname(mOf(pk))+' '+yOf(pk);
+const coName=()=>S.settings.company||T('الشركة النموذجية للتجارة والخدمات','Sample Trading & Services Co.');
+const cur=()=>S.settings.currency||'SAR';
+
+function save(){CACHE={};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){
+  try{const j=localStorage.getItem(KEY);if(j){S=Object.assign(S0(),JSON.parse(j));S.settings=Object.assign(S0().settings,S.settings)}}catch(e){}
+  if(!S){S=S0();loadDemo(true)}
+  if(!S.sel||!S.periods[S.sel])S.sel=keys().slice(-1)[0]||'';
+}
+
+/* ---------- formatting ---------- */
+function fmt(v,raw){
+  if(v==null||!isFinite(v))return '—';
+  const r=Math.round(v/S.settings.unit);
+  if(r===0)return '–';
+  const s=Math.abs(r).toLocaleString('en-US');
+  return r<0?'('+s+')':s;
+}
+const N=(v)=>{const s=fmt(v);return '<span class="num'+(v<0&&s!=='–'?' neg':'')+'">'+s+'</span>'};
+const P=(x,d=1,sign)=>{if(x==null||!isFinite(x))return '<span class="num mut">—</span>';const s=(sign&&x>0?'+':'')+(x*100).toFixed(d)+'%';return '<span class="num'+(x<0?' neg':'')+'">'+s+'</span>'};
+const R1=(x,d=2)=>x==null||!isFinite(x)?'—':x.toFixed(d);
+function compactP(v){
+  if(v==null||!isFinite(v))return ['—',''];
+  const a=Math.abs(v),s=v<0?'-':'',ar=S.lang==='ar';
+  if(a>=1e6)return [s+(a/1e6).toFixed(2),ar?'م':'M'];
+  if(a>=1e3)return [s+(a/1e3).toFixed(0),ar?'ألف':'K'];
+  return [s+Math.round(a),''];
+}
+const LR=s=>'\u2066'+s+'\u2069';
+function compact(v){const [n,u]=compactP(v);return LR(n)+(u?' '+u:'')}
+function compactL(v){const a=Math.abs(v),s=v<0?'-':'';return a>=1e6?s+(a/1e6).toFixed(1)+'M':a>=1e3?s+Math.round(a/1e3)+'K':s+Math.round(a)}
+const cmp=v=>{const [n,u]=compactP(v);return '<span class="num">'+n+'</span>'+(u?'<span style="margin-inline-start:.28em">'+u+'</span>':'')};
+const curL=()=>{const c=S.settings.currency||'SAR';return S.lang==='ar'&&c==='SAR'?'ر.س':c};
+const pcs=x=>LR((x*100).toFixed(1)+'%');
+
+/* ---------- mapping & compute ---------- */
+function autoMap(code){
+  let best=null,bl=-1;
+  for(const [p,l] of RULES){if(code.startsWith(p)&&p.length>bl){best=l;bl=p.length}}
+  return best;
+}
+function lineOf(code){const m=S.mapping[code];return (m&&LINES[m])?m:autoMap(code)}
+function plOf(X){
+  const o={REV:X.REV,COGS:-X.COGS,SELL:-X.SELL,GA:-X.GA,DEP:-X.DEP,OI:X.OI,FIN:-X.FIN,TAX:-X.TAX};
+  o.GP=o.REV+o.COGS;o.EBITDA=o.GP+o.SELL+o.GA;o.EBIT=o.EBITDA+o.DEP;o.EBT=o.EBIT+o.OI+o.FIN;o.NI=o.EBT+o.TAX;return o;
+}
+function bsOf(L,ni){
+  const b={};b.CA=L.CASH+L.AR+L.INV+L.OCA;b.NCA=L.PPE+L.INT;b.TA=b.CA+b.NCA;
+  b.CL=L.AP+L.ACC+L.STD;b.NCL=L.LTD+L.EOSB;b.TL=b.CL+b.NCL;
+  b.EQ=L.CAP+L.RES+L.RE+ni;b.TLE=b.TL+b.EQ;b.diff=b.TA-b.TLE;return b;
+}
+function compute(pk){
+  if(CACHE[pk])return CACHE[pk];
+  const Pd=S.periods[pk];if(!Pd)return null;
+  const L={};Object.keys(LINES).forEach(k=>L[k]=0);
+  let dr=0,cr=0;const unm=[];
+  Pd.rows.forEach(r=>{
+    dr+=r.dr;cr+=r.cr;const k=lineOf(r.code);
+    if(!k){unm.push(r);return}
+    const net=r.dr-r.cr;L[k]+=LINES[k].n==='D'?net:-net;
+  });
+  const pl=plOf(L),bs=bsOf(L,pl.NI);
+  return CACHE[pk]={pk,L,pl,bs,dr,cr,unm,date:Pd.asOf};
+}
+const ZL=(()=>{const z={};Object.keys(LINES).forEach(k=>z[k]=0);return z})();
+function act(pk){
+  const C=compute(pk),ks=keys(),i=ks.indexOf(pk),pv=i>0?ks[i-1]:null;
+  const same=!!pv&&fyOf(pv)===fyOf(pk);
+  const base=same?compute(pv).L:ZL,X={};
+  PNL.forEach(k=>X[k]=C.L[k]-base[k]);
+  const months=same?mBetween(pv,pk):fmi(pk)+1;
+  return {pl:plOf(X),months,prev:pv,same};
+}
+function budArr(fy,k){const b=S.budget[fy];return b&&b[k]?b[k]:null}
+function hasBud(fy){const b=S.budget[fy];return !!b&&Object.values(b).some(a=>a.some(v=>v))}
+function bud(pk){
+  const fy=fyOf(pk);if(!hasBud(fy))return null;
+  const a=act(pk),idx=fmi(pk),Y={},Pp={};
+  PNL.forEach(k=>{const ar=budArr(fy,k)||new Array(12).fill(0);
+    Y[k]=ar.slice(0,idx+1).reduce((s,v)=>s+(+v||0),0);
+    Pp[k]=ar.slice(Math.max(0,idx-a.months+1),idx+1).reduce((s,v)=>s+(+v||0),0)});
+  return {ytd:plOf(Y),per:plOf(Pp)};
+}
+function budMonth(fy,idx){const X={};PNL.forEach(k=>{const a=budArr(fy,k);X[k]=a?(+a[idx]||0):0});return plOf(X)}
+function niPeriod(pk){return act(pk).pl.NI}
+function cashflow(pk){
+  const ks=keys(),i=ks.indexOf(pk);if(i<1)return null;
+  const pv=ks[i-1],c=compute(pk),p=compute(pv),a=act(pk);
+  const X={};PNL.forEach(k=>X[k]=a.same?c.L[k]-p.L[k]:c.L[k]);
+  const ni=plOf(X).NI,dep=X.DEP,d=k=>c.L[k]-p.L[k];
+  const f={pv,ni,dep,dAR:-d('AR'),dINV:-d('INV'),dOCA:-d('OCA'),dAP:d('AP'),dACC:d('ACC'),dEOSB:d('EOSB')};
+  f.cfo=ni+dep+f.dAR+f.dINV+f.dOCA+f.dAP+f.dACC+f.dEOSB;
+  f.capex=-(d('PPE')+dep);f.intg=-d('INT');f.cfi=f.capex+f.intg;
+  f.std=d('STD');f.ltd=d('LTD');f.eqo=(c.bs.EQ-p.bs.EQ)-ni;f.cff=f.std+f.ltd+f.eqo;
+  f.net=f.cfo+f.cfi+f.cff;f.open=p.L.CASH;f.close=f.open+f.net;f.diff=f.close-c.L.CASH;
+  return f;
+}
+function daysYTD(pk){
+  const fy=fyOf(pk),st=new Date(Date.UTC(fy,S.settings.fyStart-1,1));
+  const ad=S.periods[pk].asOf?new Date(S.periods[pk].asOf+'T00:00:00Z'):new Date(Date.UTC(yOf(pk),mOf(pk),0));
+  return Math.max(1,Math.round((ad-st)/864e5)+1);
+}
+function kpis(pk){
+  const c=compute(pk),a=act(pk),y=c.pl,L=c.L,b=c.bs,days=daysYTD(pk),k={};
+  k.rev=y.REV;k.gp=y.GP;k.gm=y.REV?y.GP/y.REV:null;k.ebitda=y.EBITDA;k.em=y.REV?y.EBITDA/y.REV:null;
+  k.ni=y.NI;k.nm=y.REV?y.NI/y.REV:null;k.cash=L.CASH;
+  k.cr=b.CL?b.CA/b.CL:null;k.qr=b.CL?(L.CASH+L.AR)/b.CL:null;
+  k.de=b.EQ?b.TL/b.EQ:null;k.debt=L.STD+L.LTD;k.netDebt=k.debt-L.CASH;
+  const ea=y.EBITDA*365/days;k.lev=ea>0?k.netDebt/ea:null;
+  k.dso=y.REV?L.AR/y.REV*days:null;k.dpo=L.AP&&(-y.COGS)?L.AP/(-y.COGS)*days:null;k.dio=(-y.COGS)?L.INV/(-y.COGS)*days:null;
+  k.ccc=(k.dso!=null&&k.dpo!=null&&k.dio!=null)?k.dso+k.dio-k.dpo:null;
+  k.wc=b.CA-b.CL;k.roe=b.EQ>0?y.NI*365/days/b.EQ:null;k.days=days;
+  k.mRev=a.pl.REV;k.mNI=a.pl.NI;return k;
+}
+function varOf(act_,bud_){const v=act_-bud_;return {v,p:bud_?v/Math.abs(bud_):null}}
+function rag(p){if(p==null)return 'mute';const w=S.settings.warn/100,c=S.settings.crit/100;return p>=-w?'good':p>=-c?'warn':'bad'}
+
+/* ---------- number & file parsing ---------- */
+function toNum(v){
+  if(typeof v==='number')return isFinite(v)?v:0;
+  if(v==null)return 0;
+  let s=String(v).trim();if(!s)return 0;
+  s=s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[٬,\s]/g,'');
+  let neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1)}
+  if(/-$/.test(s)){neg=true;s=s.slice(0,-1)}
+  const n=parseFloat(s);if(!isFinite(n))return 0;return neg?-n:n;
+}
+const isNumLike=v=>typeof v==='number'||(typeof v==='string'&&v.trim()!==''&&/^[\s\-(]*[\d٠-٩][\d٠-٩,٬.٫\s]*\)?-?\s*$/.test(v));
+const HDR={
+ code:/(رقم\s*الحساب|كود|رمز|^code|acc(oun)?t\s*(no|num|code|#)|a\/c|^no\.?$|^رقم$)/i,
+ name:/(اسم|name|desc|بيان|وصف|^الحساب$|^account$)/i,
+ dr:/(debit|مدين)/i, cr:/(credit|دائن)/i, bal:/(balance|رصيد)/i, close:/(clos|end|ختام|نهاي|إقفال|الرصيد)/i
+};
+function detectLayout(aoa){
+  let hr=-1,best=0;
+  for(let i=0;i<Math.min(25,aoa.length);i++){
+    const sc=aoa[i].reduce((s,c)=>s+(typeof c==='string'&&(HDR.code.test(c)||HDR.name.test(c)||HDR.dr.test(c)||HDR.cr.test(c)||HDR.bal.test(c))?1:0),0);
+    if(sc>best&&sc>=2){best=sc;hr=i}
+  }
+  const w=Math.max(...aoa.slice(0,30).map(r=>r.length),1),cols={code:-1,name:-1,dr:-1,cr:-1,bal:-1};
+  if(hr>=0){
+    const h=aoa[hr].map(c=>String(c==null?'':c).trim());
+    const find=(re)=>h.map((t,i)=>re.test(t)?i:-1).filter(i=>i>=0);
+    const ci=find(HDR.code);cols.code=ci.length?ci[0]:-1;
+    const ni=find(HDR.name).filter(i=>i!==cols.code);cols.name=ni.length?ni[0]:-1;
+    const pick=(list)=>{if(!list.length)return -1;const cl=list.filter(i=>HDR.close.test(h[i]));return cl.length?cl[cl.length-1]:list[list.length-1]};
+    cols.dr=pick(find(HDR.dr).filter(i=>i!==cols.code&&i!==cols.name));
+    cols.cr=pick(find(HDR.cr).filter(i=>i!==cols.code&&i!==cols.name));
+    if(cols.dr<0&&cols.cr<0){const bl=find(HDR.bal).filter(i=>i!==cols.name);cols.bal=bl.length?bl[bl.length-1]:-1}
+  }
+  const data=aoa.slice(hr+1,hr+40);
+  if(cols.code<0&&cols.name<0){
+    cols.code=0;cols.name=w>1?1:-1;
+  }
+  if(cols.dr<0&&cols.cr<0&&cols.bal<0){
+    const nums=[];for(let c=0;c<w;c++){const k=data.filter(r=>isNumLike(r[c])).length;if(k>=data.length*.5&&c!==cols.code)nums.push(c)}
+    if(nums.length>=2){cols.dr=nums[nums.length-2];cols.cr=nums[nums.length-1]}else if(nums.length===1)cols.bal=nums[0];
+  }
+  return {hr,cols,w};
+}
+function buildRows(aoa,hr,cols){
+  const out=[],map=new Map();let skipped=0;
+  for(let i=hr+1;i<aoa.length;i++){
+    const r=aoa[i];if(!r||!r.length)continue;
+    let code=cols.code>=0?String(r[cols.code]==null?'':r[cols.code]).trim():'';
+    code=code.replace(/\.0+$/,'');
+    const name=cols.name>=0?String(r[cols.name]==null?'':r[cols.name]).trim():'';
+    let dr=0,cr=0;
+    if(cols.bal>=0&&cols.dr<0&&cols.cr<0){const b=toNum(r[cols.bal]);dr=b>0?b:0;cr=b<0?-b:0}
+    else{dr=cols.dr>=0?toNum(r[cols.dr]):0;cr=cols.cr>=0?toNum(r[cols.cr]):0}
+    if(!code&&!name){continue}
+    if(/^(total|grand|الإجمالي|إجمالي|المجموع|مجموع)/i.test(name)||/^(total|إجمالي|المجموع)/i.test(code)){skipped++;continue}
+    if(!dr&&!cr)continue;
+    if(!code)code='~'+name;
+    if(map.has(code)){const e=map.get(code);e.dr+=dr;e.cr+=cr}
+    else{const e={code,name,dr,cr};map.set(code,e);out.push(e)}
+  }
+  // net each account so a code never carries both sides
+  out.forEach(e=>{const n=e.dr-e.cr;e.dr=n>0?n:0;e.cr=n<0?-n:0});
+  // drop parent/summary rows: a code whose longer-coded children sum to the same balance
+  const parents=new Set();
+  const sorted=out.filter(e=>!e.code.startsWith('~')).sort((a,b)=>b.code.length-a.code.length);
+  sorted.forEach(p=>{
+    const kids=out.filter(c=>c!==p&&c.code.length>p.code.length&&c.code.startsWith(p.code));
+    if(kids.length){const ks=kids.filter(c=>!parents.has(c)).reduce((s,c)=>s+c.dr-c.cr,0);
+      if(Math.abs(ks-(p.dr-p.cr))<1)parents.add(p)}
+  });
+  return {rows:out.filter(e=>!parents.has(e)&&(e.dr||e.cr)),parents:parents.size,skipped};
+}
+
+/* ---------- demo data ---------- */
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function genDemo(){
+  const rnd=mulberry(11),seas=[.94,.96,1,1.02,1.04,.98,.95,.97,1.03,1.06,1.08,1.1],n=10;
+  const R=[],C=[],SE=[],GA=[],DP=[],FN=[],OI=[],TX=[];
+  for(let m=0;m<n;m++){
+    R[m]=Math.round(4.05e6*(1+.011*m)*seas[m]*(1+(rnd()-.5)*.03));
+    C[m]=Math.round(R[m]*(.575+.0045*m));
+    SE[m]=Math.round(R[m]*.062);
+    GA[m]=Math.round(880e3*(1+.006*m)+(m===3?150e3:0)+(rnd()-.5)*30e3);
+    DP[m]=118e3+(m>=3?7e3:0)+(m>=8?5e3:0);
+    FN[m]=Math.round(62e3-1.2e3*m);
+    OI[m]=Math.round(18e3+rnd()*14e3);
+    TX[m]=Math.round(Math.max(0,R[m]-C[m]-SE[m]-GA[m]-DP[m]-FN[m]+OI[m])*.025);
+  }
+  const cs=(a,m)=>a.slice(0,m+1).reduce((s,v)=>s+v,0);
+  const periods={};
+  for(let m=0;m<n;m++){
+    const rows=[],add=(code,ar,en,net)=>rows.push({code,name:ar,en,net});
+    const r=cs(R,m),c=cs(C,m),se=cs(SE,m),ga=cs(GA,m),dp=cs(DP,m),fn=cs(FN,m),oi=cs(OI,m),tx=cs(TX,m);
+    const ret=Math.round(r*.02),rent=Math.round(r*.62),sales=r-rent;
+    add('4010','إيرادات التأجير والخدمات','Rental & service revenue',-rent);
+    add('4020','إيرادات بيع المنتجات','Product sales',-sales);
+    add('4030','مردودات المبيعات والخصومات','Sales returns & discounts',ret);
+    add('4910','إيرادات أخرى','Other income',-oi);
+    const c1=Math.round(c*.7),c2=Math.round(c*.2);
+    add('5010','مواد وبضاعة مباعة','Materials & goods sold',c1);
+    add('5020','عمالة مباشرة','Direct labour',c2);
+    add('5030','تكاليف مباشرة أخرى','Other direct costs',c-c1-c2);
+    const s1=Math.round(se*.45);
+    add('6110','دعاية وتسويق','Advertising & marketing',s1);
+    add('6120','عمولات المبيعات','Sales commissions',se-s1);
+    const g=[.52,.17,.07,.08,.06];let gs=0;
+    [['6210','رواتب وأجور إدارية','Admin salaries'],['6220','إيجارات','Rent'],['6230','كهرباء واتصالات','Utilities & telecom'],['6240','أتعاب مهنية','Professional fees'],['6250','تأمين','Insurance']].forEach((x,i)=>{const v=Math.round(ga*g[i]);gs+=v;add(x[0],x[1],x[2],v)});
+    add('6260','مصروفات إدارية أخرى','Other admin expenses',ga-gs);
+    add('6310','مصروف الإهلاك','Depreciation expense',dp);
+    add('7010','فوائد ومصاريف بنكية','Interest & bank charges',fn);
+    add('8010','مصروف الزكاة','Zakat expense',tx);
+    const eq=9.0e6+(m>=2?420e3:0)+(m>=7?260e3:0);
+    add('1510','معدات وتجهيزات (تكلفة)','Equipment & fixtures (cost)',eq);
+    add('1520','سيارات (تكلفة)','Vehicles (cost)',2.4e6);
+    add('1590','مجمع الإهلاك','Accumulated depreciation',-(3.2e6+dp));
+    add('1610','برامج وأصول غير ملموسة','Software & intangibles',380e3);
+    const ar=Math.round(R[m]*(58+2.2*m)/30);
+    add('1110','عملاء (ذمم مدينة)','Trade receivables',ar);
+    add('1120','مخصص ديون مشكوك فيها','Allowance for doubtful debts',-Math.round(ar*.025));
+    add('1210','المخزون','Inventory',Math.round(C[m]*1.35));
+    add('1310','مصروفات مدفوعة مقدماً','Prepaid expenses',260e3+(m%3)*40e3);
+    add('1320','ضريبة القيمة المضافة (مدخلات)','VAT input recoverable',190e3+m*3e3);
+    add('2010','موردون (ذمم دائنة)','Trade payables',-Math.round(C[m]*1.15));
+    add('2020','مصروفات مستحقة','Accrued expenses',-Math.round((GA[m]+SE[m])*.55));
+    add('2030','ضريبة القيمة المضافة (مخرجات)','VAT payable',-Math.round(R[m]*.06));
+    add('2040','رواتب مستحقة','Accrued salaries',-(310e3+m*4e3));
+    add('2050','مخصص الزكاة','Zakat provision',-(180e3+tx));
+    add('2110','قرض بنكي قصير الأجل','Short-term bank loan',-(1.2e6-60e3*m));
+    add('2210','قرض بنكي طويل الأجل','Long-term bank loan',-(4.0e6-50e3*m));
+    add('2310','مكافأة نهاية الخدمة','End-of-service provision',-(1.35e6+28e3*m));
+    add('3010','رأس المال','Share capital',-8e6);
+    add('3020','احتياطي نظامي','Statutory reserve',-1.15e6);
+    add('3030','أرباح مبقاة','Retained earnings',-2.4e6);
+    const s=rows.reduce((a,x)=>a+x.net,0),cash=-s,b1=Math.round(cash*.58);
+    add('1010','صندوق','Cash on hand',38e3);
+    add('1020','بنك الراجحي','Al Rajhi Bank',b1-38e3);
+    add('1030','البنك الأهلي','SNB',cash-b1);
+    const pk='2026-'+String(m+1).padStart(2,'0'),last=new Date(Date.UTC(2026,m+1,0)).getUTCDate();
+    periods[pk]={asOf:pk+'-'+last,src:'demo',rows:rows.sort((a,b)=>a.code<b.code?-1:1).map(x=>({code:x.code,name:x.name,en:x.en,dr:x.net>0?x.net:0,cr:x.net<0?-x.net:0}))};
+  }
+  const budget={};const bs=[];
+  const B={REV:[],COGS:[],SELL:[],GA:[],DEP:[],OI:[],FIN:[],TAX:[]};
+  for(let m=0;m<12;m++){
+    const rv=Math.round(4.1e6*(1+.013*m)*seas[m]/1e3)*1e3;
+    B.REV.push(rv);B.COGS.push(Math.round(rv*.597/1e3)*1e3);B.SELL.push(Math.round(rv*.064/1e3)*1e3);
+    B.GA.push(Math.round(930e3*(1+.004*m)/1e3)*1e3);B.DEP.push(120e3);B.OI.push(20e3);B.FIN.push(Math.round((62e3-1e3*m)/1e3)*1e3);
+    B.TAX.push(Math.round(Math.max(0,B.REV[m]-B.COGS[m]-B.SELL[m]-B.GA[m]-120e3-B.FIN[m]+20e3)*.025/1e3)*1e3);
+  }
+  budget['2026']=B;
+  return {periods,budget};
+}
+function loadDemo(silent){
+  const d=genDemo();S.periods=d.periods;S.budget=d.budget;S.mapping={};S.demo=true;S.check={};
+  S.sel=keys().slice(-1)[0];S.settings.fyStart=1;save();
+}
+/* ---------- UI helpers ---------- */
+const ICO={
+ cfo:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',control:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ board:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 13l3-3 3 2 4-4"/>',
+ is:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>',bs:'<path d="M12 4v16M4 8h16M6 8l-2 6h4zM18 8l-2 6h4z"/>',
+ cf:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',eq:'<circle cx="12" cy="12" r="8"/><path d="M12 12V4M12 12l6 5"/>',
+ data:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',map:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M8 6h4a4 4 0 014 4M8 18h4a4 4 0 004-4"/>',
+ budget:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',setup:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'
+};
+const ic=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>';
+const NAV=()=>[
+ [T('لوحات المعلومات','Dashboards'),[['cfo','لوحة المدير المالي','CFO dashboard'],['control','الرقابة المالية','Financial control'],['board','مجلس الإدارة','Board']]],
+ [T('القوائم المالية','Financial statements'),[['is','قائمة الدخل','Income statement'],['bs','المركز المالي','Balance sheet'],['cf','التدفقات النقدية','Cash flows'],['eq','حقوق الملكية','Changes in equity']]],
+ [T('البيانات','Data'),[['data','استيراد ميزان المراجعة','Import trial balance'],['mapping','ربط الحسابات','Account mapping'],['budget','الموازنة','Budget']]],
+ [T('النظام','System'),[['setup','الإعدادات','Settings']]]
+];
+let ROUTE='cfo',MF='all',MQ='',D=null,BFY=null;
+const CH={};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function killCharts(){Object.keys(CH).forEach(k=>{try{CH[k].destroy()}catch(e){}delete CH[k]})}
+function mk(id,cfg){const el=document.getElementById(id);if(!el||!window.Chart)return;CH[id]=new Chart(el,cfg)}
+function copts(o){
+  const fg=css('--fg2'),gr=css('--grid'),rtl=S.lang==='ar';
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return Object.assign({responsive:true,maintainAspectRatio:false,animation:reduce?false:{duration:250},
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{rtl,textDirection:rtl?'rtl':'ltr',labels:{color:fg,usePointStyle:true,pointStyle:'rectRounded',boxWidth:8,boxHeight:8,font:{family:css('--f-body'),size:12}}},
+      tooltip:{rtl,textDirection:rtl?'rtl':'ltr',bodyFont:{family:css('--f-num')},titleFont:{family:css('--f-body')},callbacks:{label:c=>' '+(c.dataset.label||'')+': '+(c.dataset.unit==='%'?(+c.raw).toFixed(1)+'%':Math.round(+c.raw).toLocaleString('en-US'))}}},
+    scales:{x:{grid:{display:false},ticks:{color:fg,font:{family:css('--f-body')}},border:{color:css('--line2')}},
+            y:{grid:{color:gr},border:{display:false},ticks:{color:fg,font:{family:css('--f-num'),size:11},callback:v=>compactL(v)}}}},o||{});
+}
+function toast(msg,cls){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99;padding:10px 18px;border-radius:9px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw';document.body.appendChild(t)}
+  t.style.background=cls==='bad'?'var(--bad)':'var(--fg)';t.style.color='var(--bg)';t.textContent=msg;t.style.display='block';
+  clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3600);
+}
+const head=(t,sub,right)=>'<div class="ph"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+(right?'<div class="sp">'+right+'</div>':'')+'</div>';
+const ctxLine=pk=>plabel(pk)+' · '+T('حتى','as of')+' <span class="num">'+(S.periods[pk].asOf||'')+'</span> · '+curL()+(S.settings.unit>1?' · '+T('بال'+(S.settings.unit===1000?'آلاف':'ملايين'),'in '+(S.settings.unit===1000?'thousands':'millions')):'');
+const kpiCard=(l,v,d)=>'<div class="card kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d">'+(d||'')+'</div></div>';
+const pill=(cls,txt)=>'<span class="pill '+cls+'">'+txt+'</span>';
+function vsBud(a,b){if(!b)return '';const v=varOf(a,b);return pill(rag(v.p),T('مقابل الموازنة ','vs budget ')+'<span class="num">'+(v.p==null?'—':(v.p>=0?'+':'')+(v.p*100).toFixed(1)+'%')+'</span>')}
+function vsPrev(c,p,up,ratio){
+  if(p==null||c==null)return '';
+  const d=ratio?c-p:(p?(c-p)/Math.abs(p):null);if(d==null)return '';
+  const good=up==='up'?d>=0:d<=0,s=ratio?(d>=0?'+':'')+d.toFixed(1):(d>=0?'+':'')+(d*100).toFixed(1)+'%';
+  return pill(Math.abs(d)<(ratio?.05:.0005)?'mute':good?'good':'bad',(d>=0?'▲ ':'▼ ')+'<span class="num">'+s.replace('-','')+'</span> '+T('عن السابقة','vs prev'))+'';
+}
+const noData=()=>'<div class="card" style="text-align:center;padding:40px"><h3>'+T('لا توجد بيانات بعد','No data yet')+'</h3><p class="mut">'+T('استورد ميزان المراجعة من ملف Excel لتظهر القوائم واللوحات.','Import a trial balance from Excel to see statements and dashboards.')+'</p><a class="btn pri" href="#data">'+T('استيراد ميزان المراجعة','Import trial balance')+'</a></div>';
+const PN={GP:{ar:'مجمل الربح',en:'Gross profit'},EBITDA:{ar:'الربح قبل الفوائد والضرائب والإهلاك (EBITDA)',en:'EBITDA'},EBIT:{ar:'ربح التشغيل (EBIT)',en:'Operating profit (EBIT)'},EBT:{ar:'الربح قبل الزكاة والضريبة',en:'Profit before zakat & tax'},NI:{ar:'صافي الربح',en:'Net income'}};
+const pname=k=>PN[k]?PN[k][S.lang]:lname(k);
+const prevKey=pk=>{const ks=keys(),i=ks.indexOf(pk);return i>0?ks[i-1]:null};
+const accName=r=>S.lang==='en'&&r.en?r.en:r.name;
+
+/* ---------- insights ---------- */
+function alerts(pk){
+  const out=[],c=compute(pk),k=kpis(pk),b=bud(pk),pv=prevKey(pk),kp=pv?kpis(pv):null,w=S.settings.warn/100,cr=S.settings.crit/100;
+  const add=(sev,a,e)=>out.push({sev,msg:T(a,e)});
+  const pc=x=>LR(Math.abs(x*100).toFixed(1)+'%');
+  if(b){
+    const rv=varOf(c.pl.REV,b.ytd.REV).p,nv=varOf(c.pl.NI,b.ytd.NI).p;
+    if(rv!=null&&rv<-cr)add('bad','الإيرادات التراكمية أقل من الموازنة بنسبة '+pc(rv),'YTD revenue is '+pc(rv)+' below budget');
+    else if(rv!=null&&rv<-w)add('warn','الإيرادات التراكمية أقل من الموازنة بنسبة '+pc(rv),'YTD revenue is '+pc(rv)+' below budget');
+    if(nv!=null&&nv<-cr)add('bad','صافي الربح أقل من الموازنة بنسبة '+pc(nv),'Net income is '+pc(nv)+' below budget');
+    else if(nv!=null&&nv<-w)add('warn','صافي الربح أقل من الموازنة بنسبة '+pc(nv),'Net income is '+pc(nv)+' below budget');
+    [['COGS'],['SELL'],['GA']].forEach(([x])=>{const v=varOf(c.pl[x],b.ytd[x]).p;
+      if(v!=null&&v<-cr)add('bad',lname(x)+' تجاوزت الموازنة بنسبة '+pc(v),lname(x)+' is '+pc(v)+' over budget');
+      else if(v!=null&&v<-w)add('warn',lname(x)+' تجاوزت الموازنة بنسبة '+pc(v),lname(x)+' is '+pc(v)+' over budget')});
+  }else add('warn','لم تُدخل موازنة لهذه السنة المالية، فلا تظهر مقارنات الموازنة.','No budget entered for this fiscal year, so budget comparisons are unavailable.');
+  if(k.ni<0)add('bad','الشركة تحقق خسارة تراكمية','The company shows a cumulative loss');
+  if(k.cr!=null){if(k.cr<1)add('bad','نسبة التداول أقل من 1 ('+R1(k.cr)+')','Current ratio is below 1 ('+R1(k.cr)+')');else if(k.cr<1.2)add('warn','نسبة التداول منخفضة ('+R1(k.cr)+')','Current ratio is low ('+R1(k.cr)+')')}
+  if(k.lev!=null){if(k.lev>3)add('bad','صافي الدين يتجاوز 3 أضعاف EBITDA السنوي','Net debt exceeds 3× annualised EBITDA');else if(k.lev>2)add('warn','صافي الدين يتجاوز ضعفي EBITDA السنوي','Net debt exceeds 2× annualised EBITDA')}
+  if(kp){
+    if(k.dso!=null&&kp.dso!=null&&k.dso-kp.dso>=3)add('warn','فترة تحصيل الذمم ارتفعت إلى '+Math.round(k.dso)+' يوماً ('+LR('+'+Math.round(k.dso-kp.dso))+')','Collection period rose to '+Math.round(k.dso)+' days ('+LR('+'+Math.round(k.dso-kp.dso))+')');
+    if(kp.cash>0&&(k.cash-kp.cash)/kp.cash<-.2)add('warn','رصيد النقد انخفض '+pc((k.cash-kp.cash)/kp.cash)+' عن الفترة السابقة','Cash fell '+pc((k.cash-kp.cash)/kp.cash)+' versus the previous period');
+    if(k.gm!=null&&kp.gm!=null&&k.gm-kp.gm<-.004)add('warn','هامش مجمل الربح انخفض '+((kp.gm-k.gm)*100).toFixed(1)+' نقطة','Gross margin fell '+((kp.gm-k.gm)*100).toFixed(1)+' pts');
+  }
+  if(Math.abs(c.bs.diff)>1)add('bad','الميزانية غير متوازنة بفارق '+Math.round(c.bs.diff).toLocaleString('en-US'),'Balance sheet is out of balance by '+Math.round(c.bs.diff).toLocaleString('en-US'));
+  if(c.unm.length)add('warn',c.unm.length+' حساب غير مربوط بالقوائم','Unmapped accounts: '+c.unm.length);
+  if(!out.length)add('good','لا توجد تنبيهات. المؤشرات ضمن الحدود المقبولة.','No alerts. Indicators are within tolerance.');
+  const ord={bad:0,warn:1,good:2};return out.sort((a,b)=>ord[a.sev]-ord[b.sev]);
+}
+const alertList=a=>a.map(x=>'<div class="alert"><span class="dot '+x.sev+'"></span><div class="t">'+esc(x.msg)+'</div></div>').join('');
+function trend(pk){
+  const fy=fyOf(pk),end=fmi(pk),o={lab:[],rev:[],ni:[],brev:[],cash:[],gm:[]},ks=keys();
+  for(let i=0;i<=end;i++){
+    const mo=((S.settings.fyStart-1+i)%12)+1,yr=fy+Math.floor((S.settings.fyStart-1+i)/12),key=yr+'-'+String(mo).padStart(2,'0');
+    o.lab.push(mname(mo));const has=!!S.periods[key];let a=null;
+    if(has){const j=ks.indexOf(key),pv=j>0?ks[j-1]:null;if(i===0||(pv&&mBetween(pv,key)===1&&fyOf(pv)===fy))a=act(key).pl}
+    o.rev.push(a?a.REV:null);o.ni.push(a?a.NI:null);o.cash.push(has?compute(key).L.CASH:null);
+    o.brev.push(hasBud(fy)?budMonth(fy,i).REV:null);o.gm.push(a&&a.REV?a.GP/a.REV*100:null);
+  }
+  return o;
+}
+function chartTrend(id,pk){
+  const t=trend(pk),hb=t.brev.some(v=>v!=null);
+  mk(id,{data:{labels:t.lab,datasets:[
+    {type:'bar',label:T('الإيرادات الفعلية','Actual revenue'),data:t.rev,backgroundColor:css('--s1'),borderRadius:{topLeft:4,topRight:4},maxBarThickness:34,order:2},
+    ...(hb?[{type:'line',label:T('إيرادات الموازنة','Budget revenue'),data:t.brev,borderColor:css('--fg3'),borderDash:[5,4],borderWidth:2,pointRadius:0,order:1}]:[]),
+    {type:'line',label:T('صافي الربح','Net income'),data:t.ni,borderColor:css('--s2'),backgroundColor:css('--s2'),borderWidth:2,pointRadius:3,pointBackgroundColor:css('--surface'),pointBorderWidth:2,order:0}
+  ]},options:copts()});
+}
+function chartCash(id,pk){
+  const t=trend(pk);
+  mk(id,{type:'line',data:{labels:t.lab,datasets:[{label:T('رصيد النقد','Cash balance'),data:t.cash,borderColor:css('--s3'),backgroundColor:css('--s3')+'22',fill:true,tension:.25,borderWidth:2,pointRadius:3,pointBackgroundColor:css('--surface'),pointBorderWidth:2}]},options:copts({plugins:{legend:{display:false},tooltip:copts().plugins.tooltip}})});
+}
+function chartBridge(id,pk){
+  const c=compute(pk),b=bud(pk);if(!b)return;
+  const d=k=>c.pl[k]-b.ytd[k];
+  const st=[[T('موازنة صافي الربح','Budget net income'),null],[T('الإيرادات','Revenue'),d('REV')],[T('تكلفة الإيرادات','Cost of revenue'),d('COGS')],[T('البيع والإدارة','Selling & G&A'),d('SELL')+d('GA')],[T('الإهلاك','D&A'),d('DEP')],[T('أخرى والتمويل','Other & finance'),d('OI')+d('FIN')],[T('الزكاة','Zakat'),d('TAX')],[T('الفعلي','Actual'),null]];
+  let run=b.ytd.NI;const data=[],col=[];
+  st.forEach((s,i)=>{
+    if(i===0){data.push([0,run]);col.push(css('--fg3'))}
+    else if(i===st.length-1){data.push([0,c.pl.NI]);col.push(css('--accent'))}
+    else{const n=run+s[1];data.push([Math.min(run,n),Math.max(run,n)]);col.push(s[1]>=0?css('--good'):css('--bad'));run=n}
+  });
+  mk(id,{type:'bar',data:{labels:st.map(s=>s[0]),datasets:[{label:T('الأثر على صافي الربح','Effect on net income'),data,backgroundColor:col,borderRadius:3,maxBarThickness:40}]},
+    options:copts({plugins:{legend:{display:false},tooltip:{rtl:S.lang==='ar',callbacks:{label:ctx=>{const s=st[ctx.dataIndex];const v=s[1]!=null?s[1]:(ctx.dataIndex===0?b.ytd.NI:c.pl.NI);return ' '+Math.round(v).toLocaleString('en-US')}}}}})});
+}
+function chartBva(id,pk){
+  const c=compute(pk),b=bud(pk);if(!b)return;
+  const ks=['REV','COGS','SELL','GA','DEP'],lb=ks.map(k=>lname(k));
+  mk(id,{type:'bar',data:{labels:lb,datasets:[
+    {label:T('الفعلي','Actual'),data:ks.map(k=>Math.abs(c.pl[k])),backgroundColor:css('--s1'),borderRadius:3,maxBarThickness:22},
+    {label:T('الموازنة','Budget'),data:ks.map(k=>Math.abs(b.ytd[k])),backgroundColor:css('--s2'),borderRadius:3,maxBarThickness:22}]},
+    options:copts({indexAxis:'y',scales:{x:{grid:{color:css('--grid')},ticks:{color:css('--fg2'),callback:v=>compactL(v),font:{family:css('--f-num'),size:11}}},y:{grid:{display:false},ticks:{color:css('--fg2'),font:{family:css('--f-body'),size:12}}}}})});
+}
+function chartMargins(id,pk){
+  const t=trend(pk);
+  mk(id,{type:'line',data:{labels:t.lab,datasets:[{label:T('هامش مجمل الربح %','Gross margin %'),unit:'%',data:t.gm,borderColor:css('--s1'),borderWidth:2,pointRadius:3,tension:.2,pointBackgroundColor:css('--surface'),pointBorderWidth:2}]},
+    options:copts({plugins:{legend:{display:false},tooltip:copts().plugins.tooltip},scales:{x:{grid:{display:false},ticks:{color:css('--fg2')}},y:{grid:{color:css('--grid')},border:{display:false},ticks:{color:css('--fg2'),callback:v=>v+'%',font:{family:css('--f-num'),size:11}}}}})});
+}
+
+/* ---------- CFO dashboard ---------- */
+function vCFO(){
+  const pk=S.sel;if(!pk)return noData();
+  const c=compute(pk),k=kpis(pk),b=bud(pk),pv=prevKey(pk),kp=pv?kpis(pv):null,a=alerts(pk);
+  const kc=[
+    kpiCard(T('الإيرادات (تراكمي)','Revenue (YTD)'),cmp(k.rev)+'<span class="u">'+curL()+'</span>',b?vsBud(c.pl.REV,b.ytd.REV):''),
+    kpiCard(T('هامش مجمل الربح','Gross margin'),P(k.gm),kp?vsPrev(k.gm*100,kp.gm*100,'up',true).replace(/%/g,''):''),
+    kpiCard('EBITDA',cmp(k.ebitda)+'<span class="u">'+curL()+'</span>',T('هامش ','margin ')+P(k.em)),
+    kpiCard(T('صافي الربح (تراكمي)','Net income (YTD)'),cmp(k.ni)+'<span class="u">'+curL()+'</span>',b?vsBud(c.pl.NI,b.ytd.NI):T('هامش ','margin ')+P(k.nm)),
+    kpiCard(T('النقد','Cash'),cmp(k.cash)+'<span class="u">'+curL()+'</span>',kp?vsPrev(k.cash,kp.cash,'up'):''),
+    kpiCard(T('نسبة التداول','Current ratio'),'<span class="num">'+R1(k.cr)+'×</span>',T('السيولة السريعة ','Quick ')+'<span class="num">'+R1(k.qr)+'×</span>'),
+    kpiCard(T('فترة التحصيل DSO','DSO'),'<span class="num">'+Math.round(k.dso||0)+'</span><span class="u">'+T('يوم','days')+'</span>',kp&&kp.dso!=null?vsPrev(k.dso,kp.dso,'down',true).replace(/\.\d/,''):''),
+    kpiCard(T('صافي الدين','Net debt'),cmp(k.netDebt)+'<span class="u">'+curL()+'</span>',k.lev!=null?'<span class="num">'+R1(k.lev)+'×</span> EBITDA':T('لا دين صافٍ مرتبط بالربح','n/a'))
+  ].join('');
+  const wc=[['DSO',T('فترة تحصيل الذمم','Receivable days'),k.dso,kp&&kp.dso,'down'],['DIO',T('فترة بقاء المخزون','Inventory days'),k.dio,kp&&kp.dio,'down'],['DPO',T('فترة سداد الموردين','Payable days'),k.dpo,kp&&kp.dpo,'up'],['CCC',T('دورة التحويل النقدي','Cash conversion cycle'),k.ccc,kp&&kp.ccc,'down']]
+   .map(r=>'<tr><td>'+r[1]+' <span class="mut">'+r[0]+'</span></td><td class="n"><span class="num">'+(r[2]==null?'—':Math.round(r[2]))+'</span></td><td class="n">'+(r[3]!=null&&r[2]!=null?vsPrev(r[2],r[3],r[4],true).replace(/\.\d/,''):'')+'</td></tr>').join('');
+  const rt=[[T('رأس المال العامل','Working capital'),cmp(k.wc)],[T('الدين إلى حقوق الملكية','Liabilities / equity'),'<span class="num">'+R1(k.de)+'×</span>'],[T('العائد على حقوق الملكية (سنوي)','Return on equity (annualised)'),P(k.roe)],[T('هامش صافي الربح','Net margin'),P(k.nm)]]
+   .map(r=>'<tr><td>'+r[0]+'</td><td class="n" colspan="2">'+r[1]+'</td></tr>').join('');
+  return head(T('لوحة المدير المالي','CFO dashboard'),ctxLine(pk))+
+  (S.demo?'<div class="note" style="margin-bottom:14px">'+T('البيانات المعروضة تجريبية. استورد ميزان مراجعة حقيقياً من صفحة «استيراد ميزان المراجعة» لاستبدالها.','Demo data is shown. Import a real trial balance from the Import page to replace it.')+'</div>':'')+
+  '<div class="grid g4" style="margin-bottom:14px">'+kc+'</div>'+
+  '<div class="grid g2" style="margin-bottom:14px"><div class="card"><h3>'+T('الإيرادات الشهرية مقابل الموازنة','Monthly revenue vs budget')+'</h3><div class="sub">'+T('الأعمدة: الفعلي، الخط المتقطع: الموازنة، الخط الملون: صافي الربح','Bars: actual, dashed: budget, line: net income')+'</div><div class="chart"><canvas id="c1"></canvas></div></div>'+
+  '<div class="card"><h3>'+T('رصيد النقد','Cash balance')+'</h3><div class="sub">'+T('نهاية كل فترة مستوردة','End of each imported period')+'</div><div class="chart"><canvas id="c2"></canvas></div></div></div>'+
+  '<div class="grid g2" style="margin-bottom:14px"><div class="card"><h3>'+T('جسر الربح: من الموازنة إلى الفعلي','Profit bridge: budget to actual')+'</h3><div class="sub">'+T('أثر كل بند على صافي الربح التراكمي','Effect of each line on YTD net income')+'</div>'+(b?'<div class="chart"><canvas id="c3"></canvas></div>':'<p class="mut">'+T('أدخل الموازنة لعرض الجسر.','Enter a budget to see the bridge.')+'</p>')+'</div>'+
+  '<div class="card"><h3>'+T('تنبيهات','Alerts')+'</h3><div class="sub">'+T('تُحسب تلقائياً من البيانات والحدود في الإعدادات','Calculated from the data and thresholds in Settings')+'</div>'+alertList(a)+'</div></div>'+
+  '<div class="grid g2"><div class="card"><h3>'+T('رأس المال العامل','Working capital')+'</h3><div class="sub">'+T('الأيام محسوبة على أيام السنة المالية المنقضية ('+k.days+' يوماً)','Days use elapsed fiscal-year days ('+k.days+')')+'</div><div class="tw" style="border:0"><table><tbody>'+wc+rt+'</tbody></table></div></div>'+
+  '<div class="card"><h3>'+T('الفعلي مقابل الموازنة (تراكمي)','Actual vs budget (YTD)')+'</h3><div class="sub">'+T('قيم مطلقة','Absolute values')+'</div>'+(b?'<div class="chart"><canvas id="c4"></canvas></div>':'<p class="mut">'+T('لا توجد موازنة.','No budget.')+'</p>')+'</div></div>';
+}
+function iCFO(){const pk=S.sel;if(!pk)return;chartTrend('c1',pk);chartCash('c2',pk);chartBridge('c3',pk);chartBva('c4',pk)}
+
+/* ---------- Financial control ---------- */
+function abnormal(pk){
+  const P=S.periods[pk],out=[];
+  P.rows.forEach(r=>{
+    const k=lineOf(r.code);if(!k)return;const L=LINES[k],net=r.dr-r.cr,nm=(r.name||'')+' '+(r.en||'');
+    const contra=/(accum|allowance|provision|reserve|return|discount|إهلاك|مجمع|مخصص|مردود|خصم|سحب|drawing)/i.test(nm);
+    let bad=false,why='';
+    if(L.g==='A'&&L.n==='D'&&net<0&&!contra){bad=true;why=T('رصيد دائن في حساب أصل','Credit balance on an asset')}
+    else if((k==='AP'||k==='ACC'||k==='STD'||k==='LTD'||k==='EOSB')&&net>0&&!contra){bad=true;why=T('رصيد مدين في حساب التزام','Debit balance on a liability')}
+    else if(k==='REV'&&net>0&&!contra){bad=true;why=T('رصيد مدين في حساب إيراد','Debit balance on a revenue account')}
+    else if((k==='COGS'||k==='SELL'||k==='GA'||k==='FIN')&&net<0&&!contra){bad=true;why=T('رصيد دائن في حساب مصروف','Credit balance on an expense')}
+    if(bad)out.push({r,k,why,net});
+  });
+  return out;
+}
+function movers(pk){
+  const pv=prevKey(pk);if(!pv)return [];
+  const a=act(pk),Pc=S.periods[pk].rows,Pp=S.periods[pv].rows,pm=new Map(Pp.map(r=>[r.code,r.dr-r.cr])),out=[];
+  const seen=new Set();
+  const tryRow=(r,net)=>{
+    const k=lineOf(r.code);if(!k)return;const L=LINES[k],sg=L.n==='D'?1:-1;let cv,bv;
+    if(L.g==='P'){
+      const pn=a.same?(pm.get(r.code)||0):0;cv=(net-pn)/a.months;
+      bv=a.same&&pv?(pm.get(r.code)||0)/(fmi(pv)+1):null;if(!a.same)return;
+    }else{cv=net;bv=pm.get(r.code)||0}
+    cv*=sg;bv=bv==null?null:bv*sg;if(bv==null)return;
+    out.push({r,k,cv,bv,ch:cv-bv,p:bv?(cv-bv)/Math.abs(bv):null,pl:L.g==='P'});
+  };
+  Pc.forEach(r=>{seen.add(r.code);tryRow(r,r.dr-r.cr)});
+  Pp.forEach(r=>{if(!seen.has(r.code)){tryRow({code:r.code,name:r.name,en:r.en,dr:0,cr:0},0)}});
+  return out.sort((x,y)=>Math.abs(y.ch)-Math.abs(x.ch)).slice(0,12);
+}
+const CLOSE=[['bank','مطابقة الحسابات البنكية','Bank reconciliations'],['ar','مطابقة الذمم المدينة مع الأستاذ المساعد','AR sub-ledger reconciliation'],['ap','مطابقة الذمم الدائنة مع الأستاذ المساعد','AP sub-ledger reconciliation'],['pay','قيد الرواتب والمستحقات','Payroll and accrual entries'],['dep','احتساب الإهلاك','Depreciation posted'],['inv','جرد المخزون وتسوياته','Inventory count and adjustments'],['vat','مطابقة ضريبة القيمة المضافة','VAT reconciliation'],['zk','مخصص الزكاة وضريبة الدخل','Zakat / income tax provision'],['eos','مخصص نهاية الخدمة','End-of-service provision'],['rev','مراجعة القوائم والانحرافات','Review of statements and variances'],['lock','إقفال الفترة','Period locked']];
+function checks(pk){
+  const c=compute(pk),out=[],add=(s,n,d)=>out.push({s,n,d});
+  const f=x=>Math.round(x).toLocaleString('en-US');
+  const td=c.dr-c.cr;
+  add(Math.abs(td)<1?'good':'bad',T('توازن ميزان المراجعة','Trial balance is balanced'),Math.abs(td)<1?T('المدين = الدائن','Debits equal credits'):T('الفرق ','Difference ')+f(td));
+  add(c.unm.length?'warn':'good',T('ربط جميع الحسابات','All accounts mapped'),c.unm.length?c.unm.length+T(' حساب غير مربوط',' unmapped'):T('كل الحسابات مربوطة','Every account is mapped'));
+  add(Math.abs(c.bs.diff)<1?'good':'bad',T('توازن قائمة المركز المالي','Balance sheet balances'),Math.abs(c.bs.diff)<1?T('الأصول = الالتزامات + الملكية','Assets = liabilities + equity'):T('الفرق ','Difference ')+f(c.bs.diff));
+  const cf=cashflow(pk);
+  add(!cf?'warn':Math.abs(cf.diff)<1?'good':'bad',T('تطابق التدفقات النقدية مع الميزانية','Cash flow ties to balance sheet'),!cf?T('يلزم فترة سابقة','Needs a previous period'):Math.abs(cf.diff)<1?T('الرصيد الختامي مطابق','Closing cash agrees'):T('الفرق ','Difference ')+f(cf.diff));
+  const ab=abnormal(pk);add(ab.length?'warn':'good',T('أرصدة بعكس طبيعتها','Balances against their nature'),ab.length?ab.length+T(' حساب',' accounts'):T('لا توجد','None'));
+  const ad=S.periods[pk].asOf?new Date(S.periods[pk].asOf):null,age=ad?Math.floor((Date.now()-ad)/864e5):0;
+  add(age>35?'warn':'good',T('حداثة البيانات','Data freshness'),age>35?T('آخر ميزان منذ '+age+' يوماً','Last trial balance is '+age+' days old'):T('محدّث','Up to date'));
+  const ks=keys().filter(x=>fyOf(x)===fyOf(pk));let gaps=0;for(let i=1;i<ks.length;i++)gaps+=mBetween(ks[i-1],ks[i])-1;
+  add(gaps?'warn':'good',T('اكتمال أشهر السنة المالية','Fiscal-year month coverage'),gaps?gaps+T(' شهر ناقص بين الفترات',' missing months between periods'):T('لا فجوات','No gaps'));
+  add(hasBud(fyOf(pk))?'good':'warn',T('الموازنة','Budget loaded'),hasBud(fyOf(pk))?T('موجودة','Available'):T('غير مُدخلة','Not entered'));
+  return out;
+}
+function vControl(){
+  const pk=S.sel;if(!pk)return noData();
+  const c=compute(pk),a=act(pk),b=bud(pk),ck=checks(pk),mv=movers(pk),ab=abnormal(pk),done=(S.check[pk]||{});
+  const sc={good:T('سليم','Pass'),warn:T('تنبيه','Review'),bad:T('خطأ','Fail')};
+  const nOk=ck.filter(x=>x.s==='good').length;
+  const rows=[['REV'],['COGS'],['SELL'],['GA'],['DEP'],['OI'],['FIN'],['TAX'],['EBITDA'],['NI']];
+  const vr=rows.map(([k])=>{
+    const sub=PN[k];let h='<tr'+(sub?' class="sub"':'')+'><td>'+pname(k)+'</td>';
+    if(b){const m=varOf(a.pl[k],b.per[k]),y=varOf(c.pl[k],b.ytd[k]);
+      h+='<td class="n">'+N(a.pl[k])+'</td><td class="n">'+N(b.per[k])+'</td><td class="n">'+N(m.v)+'</td><td>'+pill(rag(m.p),'<span class="num">'+(m.p==null?'—':(m.p>=0?'+':'')+(m.p*100).toFixed(1)+'%')+'</span>')+'</td>'+
+        '<td class="n">'+N(c.pl[k])+'</td><td class="n">'+N(b.ytd[k])+'</td><td class="n">'+N(y.v)+'</td><td>'+pill(rag(y.p),'<span class="num">'+(y.p==null?'—':(y.p>=0?'+':'')+(y.p*100).toFixed(1)+'%')+'</span>')+'</td>';
+    }else h+='<td class="n">'+N(a.pl[k])+'</td><td class="n">'+N(c.pl[k])+'</td>';
+    return h+'</tr>';
+  }).join('');
+  const vh=b?'<tr><th>'+T('البند','Line')+'</th><th class="n">'+T('الفترة','Period')+'</th><th class="n">'+T('موازنة','Budget')+'</th><th class="n">'+T('انحراف','Var')+'</th><th>%</th><th class="n">'+T('تراكمي','YTD')+'</th><th class="n">'+T('موازنة','Budget')+'</th><th class="n">'+T('انحراف','Var')+'</th><th>%</th></tr>':'<tr><th>'+T('البند','Line')+'</th><th class="n">'+T('الفترة','Period')+'</th><th class="n">'+T('تراكمي','YTD')+'</th></tr>';
+  const mvh=mv.map(m=>'<tr><td>'+esc(m.r.code)+' <span class="mut">'+esc(accName(m.r))+'</span></td><td>'+lname(m.k)+'</td><td>'+(m.pl?T('متوسط شهري','Monthly avg'):T('رصيد','Balance'))+'</td><td class="n">'+N(m.bv)+'</td><td class="n">'+N(m.cv)+'</td><td class="n">'+N(m.ch)+'</td><td>'+(m.p!=null&&Math.abs(m.p)>.25?pill('warn','<span class="num">'+(m.p>0?'+':'')+(m.p*100).toFixed(0)+'%</span>'):'<span class="num mut">'+(m.p==null?'—':(m.p>0?'+':'')+(m.p*100).toFixed(0)+'%')+'</span>')+'</td></tr>').join('');
+  const abh=ab.map(x=>'<tr><td>'+esc(x.r.code)+' <span class="mut">'+esc(accName(x.r))+'</span></td><td>'+lname(x.k)+'</td><td class="n">'+N(x.net)+'</td><td>'+x.why+'</td></tr>').join('');
+  const ckl=CLOSE.map(x=>'<label class="row" style="padding:5px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-chk="'+x[0]+'" '+(done[x[0]]?'checked':'')+'> <span>'+T(x[1],x[2])+'</span></label>').join('');
+  const nd=CLOSE.filter(x=>done[x[0]]).length;
+  return head(T('الرقابة المالية','Financial control'),ctxLine(pk))+
+  '<div class="grid g2" style="margin-bottom:14px"><div class="card"><div class="row" style="justify-content:space-between"><h3>'+T('فحوصات سلامة البيانات','Data integrity checks')+'</h3>'+pill(nOk===ck.length?'good':'warn',nOk+'/'+ck.length)+'</div><div class="tw" style="border:0;margin-top:8px"><table><tbody>'+
+   ck.map(x=>'<tr><td><span class="dot '+x.s+'" style="display:inline-block;margin:0 0 0 8px"></span>'+x.n+'</td><td class="wrap mut">'+x.d+'</td><td>'+pill(x.s,sc[x.s])+'</td></tr>').join('')+'</tbody></table></div></div>'+
+  '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+T('قائمة إقفال الفترة','Period close checklist')+'</h3><span class="num">'+nd+'/'+CLOSE.length+'</span></div><div class="bar" style="margin:8px 0 6px"><i style="width:'+(nd/CLOSE.length*100)+'%"></i></div>'+ckl+'</div></div>'+
+  '<h3 style="margin:18px 0 8px">'+T('الانحرافات عن الموازنة','Budget variances')+'</h3>'+(b?'':'<div class="note warn" style="margin-bottom:8px">'+T('لا توجد موازنة لهذه السنة. أدخلها من صفحة الموازنة.','No budget for this year. Enter it on the Budget page.')+'</div>')+
+  '<div class="tw st"><table><thead>'+vh+'</thead><tbody>'+vr+'</tbody></table></div>'+
+  '<p class="mut" style="font-size:12px;margin:6px 0 0">'+T('الانحراف الموجب = أثر إيجابي على الربح. الأخضر ضمن '+S.settings.warn+'%، الأصفر حتى '+S.settings.crit+'%، الأحمر بعد ذلك.','Positive variance = favourable to profit. Green within '+S.settings.warn+'%, amber up to '+S.settings.crit+'%, red beyond.')+'</p>'+
+  '<div class="stack" style="margin-top:18px"><div><h3 style="margin-bottom:8px">'+T('أكبر حركات الحسابات','Largest account movements')+'</h3>'+(mv.length?'<div class="tw st"><table><thead><tr><th>'+T('الحساب','Account')+'</th><th>'+T('البند','Line')+'</th><th>'+T('الأساس','Basis')+'</th><th class="n">'+T('السابق','Prior')+'</th><th class="n">'+T('الحالي','Current')+'</th><th class="n">'+T('التغير','Change')+'</th><th>%</th></tr></thead><tbody>'+mvh+'</tbody></table></div>':'<div class="note">'+T('تحتاج فترتين في نفس السنة المالية.','Needs two periods in the same fiscal year.')+'</div>')+'</div>'+
+  '<div><h3 style="margin-bottom:8px">'+T('أرصدة بعكس طبيعتها','Balances against their nature')+'</h3>'+(ab.length?'<div class="tw st"><table><thead><tr><th>'+T('الحساب','Account')+'</th><th>'+T('البند','Line')+'</th><th class="n">'+T('الرصيد','Balance')+'</th><th>'+T('السبب','Reason')+'</th></tr></thead><tbody>'+abh+'</tbody></table></div>':'<div class="note good">'+T('لا توجد أرصدة شاذة.','No abnormal balances.')+'</div>')+'</div></div>';
+}
+
+/* ---------- Board ---------- */
+function narrative(pk){
+  const c=compute(pk),k=kpis(pk),b=bud(pk),pv=prevKey(pk),kp=pv?kpis(pv):null,al=alerts(pk).filter(x=>x.sev!=='good');
+  const pc=x=>LR(Math.abs(x*100).toFixed(1)+'%'),pr=T,gp=x=>LR((x*100).toFixed(1)+'%');
+  let p1=pr('بلغت الإيرادات التراكمية حتى '+S.periods[pk].asOf+' نحو '+compact(k.rev)+' '+curL(),'Cumulative revenue to '+S.periods[pk].asOf+' reached '+compact(k.rev)+' '+curL());
+  if(b){const v=varOf(c.pl.REV,b.ytd.REV).p;if(v!=null)p1+=pr('، أي '+pc(v)+(v>=0?' فوق':' دون')+' الموازنة','; '+pc(v)+(v>=0?' above':' below')+' budget')}
+  p1+=pr('. وحقق مجمل الربح هامشاً قدره '+gp(k.gm),'. Gross margin was '+gp(k.gm));
+  if(kp&&kp.gm!=null){const d=(k.gm-kp.gm)*100;p1+=pr(' ('+(d>=0?'ارتفاعاً':'انخفاضاً')+' بمقدار '+Math.abs(d).toFixed(1)+' نقطة عن الفترة السابقة)',' ('+(d>=0?'up':'down')+' '+Math.abs(d).toFixed(1)+' pts on the previous period)')}
+  p1+=pr('، وبلغ صافي الربح '+compact(k.ni)+' '+curL()+' بهامش '+gp(k.nm),', and net income was '+compact(k.ni)+' '+curL()+' at a '+gp(k.nm)+' margin');
+  if(b){const v=varOf(c.pl.NI,b.ytd.NI).p;if(v!=null)p1+=pr('، '+(v>=0?'أعلى':'أدنى')+' من الموازنة بنسبة '+pc(v),', '+pc(v)+(v>=0?' above':' below')+' budget')}
+  p1+='.';
+  let p2=pr('بلغ رصيد النقد '+compact(k.cash)+' '+curL(),'Cash stood at '+compact(k.cash)+' '+curL());
+  if(kp&&kp.cash){const d=(k.cash-kp.cash)/kp.cash;p2+=pr(' ('+(d>=0?'بزيادة ':'بانخفاض ')+pc(d)+' عن الفترة السابقة)',' ('+(d>=0?'up ':'down ')+pc(d)+' on the previous period)')}
+  p2+=pr('، ونسبة التداول '+R1(k.cr)+' مرة، وصافي الدين '+compact(k.netDebt)+' '+curL(),', the current ratio was '+R1(k.cr)+'×, and net debt was '+compact(k.netDebt)+' '+curL());
+  if(k.dso!=null)p2+=pr('. وبلغت فترة تحصيل الذمم '+Math.round(k.dso)+' يوماً','. Receivable days were '+Math.round(k.dso));
+  if(kp&&kp.dso!=null)p2+=pr(' ('+LR((k.dso>=kp.dso?'+':'')+Math.round(k.dso-kp.dso))+' عن الفترة السابقة)',' ('+LR((k.dso>=kp.dso?'+':'')+Math.round(k.dso-kp.dso))+' on the previous period)');
+  p2+='.';
+  const p3=al.length?pr('بنود تستدعي انتباه المجلس: ','Items for the board’s attention: ')+al.slice(0,4).map(x=>x.msg).join(pr('؛ ','; '))+'.':pr('لا توجد بنود تستدعي تصعيداً إلى المجلس في هذه الفترة.','No items need escalation to the board this period.');
+  return [p1,p2,p3];
+}
+function vBoard(){
+  const pk=S.sel;if(!pk)return noData();
+  const c=compute(pk),k=kpis(pk),b=bud(pk),pv=prevKey(pk),kp=pv?kpis(pv):null,al=alerts(pk),nb=al.filter(x=>x.sev==='bad').length,nw=al.filter(x=>x.sev==='warn').length;
+  const st=nb?['bad',T('يتطلب تدخلاً','Action required')]:nw?['warn',T('يتطلب متابعة','Watch')]:['good',T('وضع مستقر','Stable')];
+  const tiles=[
+    [T('الإيرادات','Revenue'),cmp(k.rev),b?vsBud(c.pl.REV,b.ytd.REV):''],
+    [T('صافي الربح','Net income'),cmp(k.ni),b?vsBud(c.pl.NI,b.ytd.NI):P(k.nm)],
+    ['EBITDA',cmp(k.ebitda),T('هامش ','margin ')+P(k.em)],
+    [T('النقد','Cash'),cmp(k.cash),kp?vsPrev(k.cash,kp.cash,'up'):''],
+    [T('نسبة التداول','Current ratio'),'<span class="num">'+R1(k.cr)+'×</span>',''],
+    [T('صافي الدين','Net debt'),cmp(k.netDebt),k.lev!=null?'<span class="num">'+R1(k.lev)+'×</span> EBITDA':''],
+    ['DSO','<span class="num">'+Math.round(k.dso||0)+'</span> '+T('يوم','days'),kp&&kp.dso!=null?vsPrev(k.dso,kp.dso,'down',true).replace(/\.\d/,''):''],
+    [T('العائد على الملكية','ROE'),P(k.roe),T('سنوي','annualised')]
+  ].map(t=>kpiCard(t[0],t[1],t[2])).join('');
+  const nar=narrative(pk).map(p=>'<p>'+esc(p)+'</p>').join('');
+  return head(T('تقرير مجلس الإدارة','Board report'),ctxLine(pk))+
+  '<div class="board"><div class="hero"><div><div class="mut" style="font-size:12px">'+esc(coName())+'</div><div class="big">'+T('الأداء المالي حتى ','Financial performance to ')+plabel(pk)+'</div></div><span class="pill '+st[0]+'" style="font-size:13px;padding:3px 12px">'+st[1]+'</span></div>'+
+  '<div class="lead">'+nar+'</div></div>'+
+  '<div class="grid g4" style="margin:14px 0">'+tiles+'</div>'+
+  '<div class="grid g2"><div class="card"><h3>'+T('الإيرادات وصافي الربح الشهري','Monthly revenue and net income')+'</h3><div class="chart"><canvas id="c1"></canvas></div></div>'+
+  '<div class="card"><h3>'+T('أهم النقاط','Key points')+'</h3><div class="sub">'+T('تنبيهات مرتبة حسب الأهمية','Alerts ranked by severity')+'</div>'+alertList(al.slice(0,7))+'</div></div>';
+}
+function iBoard(){if(S.sel)chartTrend('c1',S.sel)}
+/* ---------- Statements ---------- */
+const V=v=>'<span class="vr">'+N(v)+'</span>';
+const pctRev=(v,rev)=>'<span class="num mut">'+(rev?(v/rev*100).toFixed(1)+'%':'—')+'</span>';
+function vIS(){
+  const pk=S.sel;if(!pk)return noData();
+  const c=compute(pk),a=act(pk),b=bud(pk);
+  const rows=[['REV'],['COGS'],['GP','sub'],['SELL'],['GA'],['EBITDA','sub'],['DEP'],['EBIT','sub'],['OI'],['FIN'],['EBT','sub'],['TAX'],['NI','tot']];
+  const pl=a.months>1?' <span class="mut">('+a.months+T(' أشهر',' mo.')+')</span>':'';
+  let th='<tr><th>'+T('البند','Line')+'</th><th class="n">'+T('الفترة','Period')+pl+'</th><th class="n">%</th>';
+  if(b)th+='<th class="n">'+T('موازنة الفترة','Period budget')+'</th><th class="n">'+T('انحراف','Var')+'</th>';
+  th+='<th class="n">'+T('تراكمي','YTD')+'</th><th class="n">%</th>';
+  if(b)th+='<th class="n">'+T('موازنة تراكمية','YTD budget')+'</th><th class="n">'+T('انحراف','Var')+'</th><th class="n">%</th>';
+  th+='</tr>';
+  const body=rows.map(([k,t])=>{
+    let h='<tr class="'+(t||'')+'"><td>'+pname(k)+'</td><td class="n">'+N(a.pl[k])+'</td><td class="n">'+pctRev(a.pl[k],a.pl.REV)+'</td>';
+    if(b){const m=varOf(a.pl[k],b.per[k]);h+='<td class="n">'+N(b.per[k])+'</td><td class="n">'+V(m.v)+'</td>'}
+    h+='<td class="n">'+N(c.pl[k])+'</td><td class="n">'+pctRev(c.pl[k],c.pl.REV)+'</td>';
+    if(b){const y=varOf(c.pl[k],b.ytd[k]);h+='<td class="n">'+N(b.ytd[k])+'</td><td class="n">'+V(y.v)+'</td><td class="n">'+P(y.p,1,true)+'</td>'}
+    return h+'</tr>';
+  }).join('');
+  return head(T('قائمة الدخل','Income statement'),ctxLine(pk))+
+   '<div class="tw st"><table><thead>'+th+'</thead><tbody>'+body+'</tbody></table></div>'+
+   '<p class="mut" style="font-size:12px;margin-top:8px">'+T('المصروفات بين أقواس. الانحراف الأخضر يعني أثراً إيجابياً على الربح. عمود الفترة هو الفرق بين تراكمي هذه الفترة وتراكمي الفترة السابقة المستوردة.','Costs are in brackets. Green variance means favourable to profit. The period column is this period’s YTD minus the previous imported period’s YTD.')+'</p>';
+}
+function vBS(){
+  const pk=S.sel;if(!pk)return noData();
+  const c=compute(pk),pv=prevKey(pk),p=pv?compute(pv):null;
+  const spec=[['h',T('الأصول المتداولة','Current assets')],['L','CASH'],['L','AR'],['L','INV'],['L','OCA'],['s','CA',T('إجمالي الأصول المتداولة','Total current assets')],
+   ['h',T('الأصول غير المتداولة','Non-current assets')],['L','PPE'],['L','INT'],['s','NCA',T('إجمالي الأصول غير المتداولة','Total non-current assets')],['t','TA',T('إجمالي الأصول','Total assets')],
+   ['h',T('الالتزامات المتداولة','Current liabilities')],['L','AP'],['L','ACC'],['L','STD'],['s','CL',T('إجمالي الالتزامات المتداولة','Total current liabilities')],
+   ['h',T('الالتزامات غير المتداولة','Non-current liabilities')],['L','LTD'],['L','EOSB'],['s','NCL',T('إجمالي الالتزامات غير المتداولة','Total non-current liabilities')],['t','TL',T('إجمالي الالتزامات','Total liabilities')],
+   ['h',T('حقوق الملكية','Equity')],['L','CAP'],['L','RES'],['L','RE'],['X','NI',T('أرباح السنة الحالية','Current-year profit')],['s','EQ',T('إجمالي حقوق الملكية','Total equity')],['t','TLE',T('إجمالي الالتزامات وحقوق الملكية','Total liabilities and equity')]];
+  const get=(C,r)=>r[0]==='L'?C.L[r[1]]:r[0]==='X'?C.pl.NI:C.bs[r[1]];
+  const body=spec.map(r=>{
+    if(r[0]==='h')return '<tr class="hd"><td colspan="'+(p?5:2)+'">'+r[1]+'</td></tr>';
+    const v=get(c,r),pvv=p?get(p,r):null,cls=r[0]==='s'?'sub':r[0]==='t'?'tot':'ind',nm=r[0]==='L'?lname(r[1]):r[0]==='X'?r[2]:r[2];
+    let h='<tr class="'+cls+'"><td>'+nm+'</td><td class="n">'+N(v)+'</td>';
+    if(p){const d=v-pvv;h+='<td class="n">'+N(pvv)+'</td><td class="n">'+N(d)+'</td><td class="n">'+P(pvv?d/Math.abs(pvv):null,1,true)+'</td>'}
+    return h+'</tr>';
+  }).join('');
+  const ok=Math.abs(c.bs.diff)<1;
+  return head(T('قائمة المركز المالي','Balance sheet'),ctxLine(pk))+
+   '<div class="tw st"><table><thead><tr><th>'+T('البند','Line')+'</th><th class="n">'+plabel(pk)+'</th>'+(p?'<th class="n">'+plabel(pv)+'</th><th class="n">'+T('التغير','Change')+'</th><th class="n">%</th>':'')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+   '<div class="note '+(ok?'good':'bad')+'" style="margin-top:10px">'+(ok?T('القائمة متوازنة.','The balance sheet balances.'):T('القائمة غير متوازنة بفارق ','Out of balance by ')+'<span class="num">'+Math.round(c.bs.diff).toLocaleString('en-US')+'</span>. '+T('تحقق من الحسابات غير المربوطة في صفحة ربط الحسابات.','Check unmapped accounts on the Mapping page.'))+'</div>';
+}
+function vCF(){
+  const pk=S.sel;if(!pk)return noData();
+  const f=cashflow(pk);
+  if(!f)return head(T('قائمة التدفقات النقدية','Cash flow statement'),ctxLine(pk))+'<div class="note">'+T('تحتاج فترتين مستوردتين على الأقل. استورد ميزان الفترة السابقة لتظهر القائمة.','At least two imported periods are needed. Import the previous period’s trial balance to see this statement.')+'</div>';
+  const R=(l,v,cls)=>'<tr class="'+(cls||'ind')+'"><td>'+l+'</td><td class="n">'+N(v)+'</td></tr>',H=l=>'<tr class="hd"><td colspan="2">'+l+'</td></tr>';
+  const body=H(T('الأنشطة التشغيلية','Operating activities'))+R(T('صافي الربح','Net income'),f.ni)+R(T('الإهلاك والإطفاء','Depreciation & amortization'),f.dep)+
+   R(T('التغير في الذمم المدينة','Change in receivables'),f.dAR)+R(T('التغير في المخزون','Change in inventory'),f.dINV)+R(T('التغير في الأصول المتداولة الأخرى','Change in other current assets'),f.dOCA)+
+   R(T('التغير في الذمم الدائنة','Change in payables'),f.dAP)+R(T('التغير في المستحقات','Change in accruals'),f.dACC)+R(T('التغير في مكافأة نهاية الخدمة','Change in end-of-service benefits'),f.dEOSB)+
+   R(T('صافي التدفق من الأنشطة التشغيلية','Net cash from operating activities'),f.cfo,'sub')+
+   H(T('الأنشطة الاستثمارية','Investing activities'))+R(T('شراء ممتلكات ومعدات','Purchase of property & equipment'),f.capex)+R(T('أصول غير ملموسة وأخرى','Intangibles & other'),f.intg)+
+   R(T('صافي التدفق من الأنشطة الاستثمارية','Net cash from investing activities'),f.cfi,'sub')+
+   H(T('الأنشطة التمويلية','Financing activities'))+R(T('القروض قصيرة الأجل','Short-term borrowings'),f.std)+R(T('القروض طويلة الأجل','Long-term borrowings'),f.ltd)+R(T('رأس المال وتوزيعات الأرباح وحركات الملكية','Capital, dividends & other equity'),f.eqo)+
+   R(T('صافي التدفق من الأنشطة التمويلية','Net cash from financing activities'),f.cff,'sub')+
+   R(T('صافي التغير في النقد','Net change in cash'),f.net,'tot')+R(T('النقد في بداية الفترة','Opening cash'),f.open)+R(T('النقد في نهاية الفترة','Closing cash'),f.close,'tot');
+  const ok=Math.abs(f.diff)<1;
+  return head(T('قائمة التدفقات النقدية','Cash flow statement'),T('الطريقة غير المباشرة · من ','Indirect method · from ')+plabel(f.pv)+T(' إلى ',' to ')+plabel(pk))+
+   '<div class="tw st"><table><thead><tr><th>'+T('البند','Line')+'</th><th class="n">'+T('المبلغ','Amount')+' ('+curL()+')</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
+   '<div class="note '+(ok?'good':'bad')+'" style="margin-top:10px">'+(ok?T('الرصيد الختامي يطابق النقد في قائمة المركز المالي.','Closing cash agrees with the balance sheet.'):T('فرق عن الميزانية: ','Difference to balance sheet: ')+'<span class="num">'+Math.round(f.diff).toLocaleString('en-US')+'</span>')+'</div>';
+}
+function vEQ(){
+  const pk=S.sel;if(!pk)return noData();
+  const c=compute(pk),pv=prevKey(pk);
+  if(!pv)return head(T('قائمة التغيرات في حقوق الملكية','Statement of changes in equity'),ctxLine(pk))+'<div class="note">'+T('تحتاج فترتين مستوردتين على الأقل.','At least two imported periods are needed.')+'</div>';
+  const p=compute(pv),ni=niPeriod(pk);
+  const op={CAP:p.L.CAP,RES:p.L.RES,RE:p.L.RE+p.pl.NI},cl={CAP:c.L.CAP,RES:c.L.RES,RE:c.L.RE+c.pl.NI};
+  const nR={CAP:0,RES:0,RE:ni},ot={};['CAP','RES','RE'].forEach(k=>ot[k]=cl[k]-op[k]-nR[k]);
+  const row=(l,o,cls)=>'<tr class="'+(cls||'ind')+'"><td>'+l+'</td><td class="n">'+N(o.CAP)+'</td><td class="n">'+N(o.RES)+'</td><td class="n">'+N(o.RE)+'</td><td class="n">'+N(o.CAP+o.RES+o.RE)+'</td></tr>';
+  return head(T('قائمة التغيرات في حقوق الملكية','Statement of changes in equity'),T('من ','From ')+plabel(pv)+T(' إلى ',' to ')+plabel(pk))+
+   '<div class="tw st"><table><thead><tr><th>'+T('البند','Line')+'</th><th class="n">'+lname('CAP')+'</th><th class="n">'+lname('RES')+'</th><th class="n">'+T('الأرباح المبقاة','Retained earnings')+'</th><th class="n">'+T('الإجمالي','Total')+'</th></tr></thead><tbody>'+
+   row(T('الرصيد في بداية الفترة','Opening balance'),op,'sub')+row(T('صافي ربح الفترة','Net income for the period'),nR)+row(T('توزيعات وتحويلات وحركات أخرى','Dividends, transfers & other'),ot)+row(T('الرصيد في نهاية الفترة','Closing balance'),cl,'tot')+'</tbody></table></div>';
+}
+
+/* ---------- Data import ---------- */
+const colName=(i)=>{let s='',n=i;do{s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)-1}while(n>=0);return s};
+const lastDay=pk=>pk+'-'+String(new Date(Date.UTC(yOf(pk),mOf(pk),0)).getUTCDate()).padStart(2,'0');
+function guessDate(aoa){
+  for(let i=0;i<Math.min(12,aoa.length);i++)for(const cell of aoa[i]){
+    if(typeof cell!=='string')continue;
+    let m=cell.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+    m=cell.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m&&+m[2]<=12)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  }
+  return '';
+}
+function setDraft(aoa,name){
+  const lay=detectLayout(aoa);
+  D={name,aoa,hr:lay.hr,cols:lay.cols,w:lay.w};
+  const g=guessDate(aoa),now=new Date();
+  D.asOf=g||'';D.pk=g?g.slice(0,7):now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  if(!g)D.asOf=lastDay(D.pk);
+  D.res=buildRows(aoa,D.hr,D.cols);render();
+}
+function readFileTo(file,cb){
+  if(!window.XLSX){toast(T('تعذر تحميل مكتبة Excel. تحقق من الاتصال.','Could not load the Excel library. Check your connection.'),'bad');return}
+  const rd=new FileReader();
+  rd.onload=e=>{try{
+    const wb=XLSX.read(e.target.result,{type:'array',codepage:65001});let aoa=null;
+    for(const n of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});if(a.length>2){aoa=a;break}}
+    if(!aoa)throw 0;cb(aoa,file.name);
+  }catch(err){toast(T('تعذر قراءة الملف. استخدم ملف Excel أو CSV.','Could not read the file. Use an Excel or CSV file.'),'bad')}};
+  rd.readAsArrayBuffer(file);
+}
+function parsePaste(){
+  const t=(document.getElementById('paste')||{}).value||'';if(!t.trim())return;
+  const lines=t.split(/\r?\n/).filter(l=>l.trim());const sep=t.includes('\t')?'\t':t.includes(';')?';':',';
+  setDraft(lines.map(l=>l.split(sep).map(x=>{const s=x.trim().replace(/^"|"$/g,'');return isNumLike(s)?toNum(s):s})),T('لصق من Excel','Pasted from Excel'));
+}
+function draftHTML(){
+  if(!D)return '';
+  const hdrRow=D.hr>=0?D.aoa[D.hr]:[],opt=sel=>'<option value="-1">—</option>'+Array.from({length:D.w},(_,i)=>'<option value="'+i+'"'+(sel===i?' selected':'')+'>'+colName(i)+(hdrRow[i]?' · '+esc(String(hdrRow[i]).slice(0,22)):'')+'</option>').join('');
+  const sels=[['code',T('رقم الحساب','Account code')],['name',T('اسم الحساب','Account name')],['dr',T('مدين','Debit')],['cr',T('دائن','Credit')],['bal',T('رصيد صافٍ (بديل)','Net balance (alternative)')]]
+    .map(x=>'<label class="fld">'+x[1]+'<select data-col="'+x[0]+'">'+opt(D.cols[x[0]])+'</select></label>').join('');
+  const r=D.res,td=r.rows.reduce((s,x)=>s+x.dr,0),tc=r.rows.reduce((s,x)=>s+x.cr,0),diff=td-tc,ex=S.periods[D.pk];
+  const pv=r.rows.slice(0,8).map(x=>'<tr><td><span class="num">'+esc(x.code)+'</span></td><td>'+esc(x.name)+'</td><td class="n">'+N(x.dr)+'</td><td class="n">'+N(x.cr)+'</td></tr>').join('');
+  const nUn=r.rows.filter(x=>!lineOf(x.code)).length;
+  return '<div class="card" style="margin-top:14px"><h3>'+T('معاينة الاستيراد','Import preview')+' · <span class="mut">'+esc(D.name)+'</span></h3><div class="sub">'+T('راجع الأعمدة المكتشفة وعدّلها إن لزم.','Check the detected columns and adjust if needed.')+'</div>'+
+   '<div class="grid g4" style="margin-bottom:12px">'+sels+'</div>'+
+   '<div class="row" style="margin-bottom:12px"><span class="pill mute">'+r.rows.length+T(' حساب',' accounts')+'</span><span class="pill '+(Math.abs(diff)<1?'good':'bad')+'">'+T('المدين ','Debit ')+'<span class="num">'+Math.round(td).toLocaleString('en-US')+'</span> · '+T('الدائن ','Credit ')+'<span class="num">'+Math.round(tc).toLocaleString('en-US')+'</span></span>'+
+   (r.parents?'<span class="pill mute">'+r.parents+T(' حساب رئيسي مستبعد',' parent rows excluded')+'</span>':'')+(r.skipped?'<span class="pill mute">'+r.skipped+T(' سطر إجمالي مستبعد',' total rows skipped')+'</span>':'')+(nUn?'<span class="pill warn">'+nUn+T(' غير مربوط',' unmapped')+'</span>':'')+'</div>'+
+   (Math.abs(diff)>=1?'<div class="note bad" style="margin-bottom:12px">'+T('الميزان غير متوازن. اختر عمودي المدين والدائن الصحيحين (غالباً الأرصدة الختامية).','The trial balance does not balance. Pick the right debit and credit columns (usually closing balances).')+'</div>':'')+
+   '<div class="tw" style="margin-bottom:12px"><table><thead><tr><th>'+T('الرقم','Code')+'</th><th>'+T('الاسم','Name')+'</th><th class="n">'+T('مدين','Debit')+'</th><th class="n">'+T('دائن','Credit')+'</th></tr></thead><tbody>'+pv+'</tbody></table></div>'+
+   '<div class="row"><label class="fld">'+T('الشهر','Month')+'<input type="month" id="dpk" value="'+D.pk+'"></label><label class="fld">'+T('تاريخ الميزان','As-of date')+'<input type="date" id="dasof" value="'+D.asOf+'"></label>'+
+   '<button class="btn pri" data-act="confirmImport" style="align-self:flex-end"'+(r.rows.length?'':' disabled')+'>'+(ex?T('استبدال ميزان ','Replace ')+plabel(D.pk):T('اعتماد الاستيراد','Confirm import'))+'</button><button class="btn" data-act="cancelImport" style="align-self:flex-end">'+T('إلغاء','Cancel')+'</button></div>'+
+   (S.demo?'<p class="mut" style="font-size:12px;margin:10px 0 0">'+T('سيتم حذف البيانات التجريبية والموازنة التجريبية عند أول استيراد حقيقي.','Demo data and the demo budget are removed on your first real import.')+'</p>':'')+
+   (ex&&!S.demo?'<p class="mut" style="font-size:12px;margin:10px 0 0">'+T('الاستيراد الأسبوعي لنفس الشهر يستبدل الميزان السابق لذلك الشهر، فيبقى آخر ميزان هو المعتمد.','Re-importing the same month replaces its earlier trial balance, so the latest import wins.')+'</p>':'')+'</div>';
+}
+function vData(){
+  const ks=keys();
+  const rows=ks.slice().reverse().map(pk=>{const c=compute(pk),ok=Math.abs(c.dr-c.cr)<1;
+    return '<tr><td>'+plabel(pk)+'</td><td><span class="num">'+(S.periods[pk].asOf||'')+'</span></td><td class="n"><span class="num">'+S.periods[pk].rows.length+'</span></td><td class="n">'+N(c.dr)+'</td><td>'+pill(ok?'good':'bad',ok?T('متوازن','Balanced'):T('غير متوازن','Unbalanced'))+'</td><td>'+(S.periods[pk].src==='demo'?pill('mute',T('تجريبي','Demo')):esc(S.periods[pk].file||T('مستورد','Imported')))+'</td><td><button class="btn sm dng" data-act="delPeriod" data-pk="'+pk+'">'+T('حذف','Delete')+'</button></td></tr>'}).join('');
+  return head(T('استيراد ميزان المراجعة','Import trial balance'),T('ارفع ملف Excel المسحوب من البرنامج المحاسبي. تُحسب القوائم واللوحات كلها منه.','Upload the Excel file exported from your accounting system. Every statement and dashboard is calculated from it.'))+
+  '<div class="grid g2"><div class="card"><h3>'+T('رفع ملف','Upload a file')+'</h3><div class="sub">'+T('xlsx أو xls أو csv. تُكتشف الأعمدة تلقائياً.','xlsx, xls or csv. Columns are detected automatically.')+'</div>'+
+  '<label class="drop" id="drop"><input type="file" id="file" accept=".xlsx,.xls,.csv" hidden><div style="font:600 14px var(--f-head)">'+T('اسحب الملف هنا أو اضغط للاختيار','Drop the file here or click to choose')+'</div><div class="mut" style="font-size:12px;margin-top:4px">'+T('ميزان مراجعة بأرصدة ختامية تراكمية من بداية السنة المالية','Trial balance with closing, year-to-date balances')+'</div></label></div>'+
+  '<div class="card"><h3>'+T('أو الصق من Excel','Or paste from Excel')+'</h3><div class="sub">'+T('انسخ الأعمدة مع صف العناوين والصقها هنا.','Copy the columns with the header row and paste here.')+'</div><textarea id="paste" placeholder="Code&#9;Name&#9;Debit&#9;Credit"></textarea><button class="btn" data-act="parsePaste" style="margin-top:8px">'+T('معاينة','Preview')+'</button></div></div>'+
+  draftHTML()+
+  '<div class="card" style="margin-top:14px"><h3>'+T('الصيغة المتوقعة','Expected layout')+'</h3><div class="tw" style="margin:8px 0"><table><thead><tr><th>'+T('رقم الحساب','Account code')+'</th><th>'+T('اسم الحساب','Account name')+'</th><th class="n">'+T('مدين','Debit')+'</th><th class="n">'+T('دائن','Credit')+'</th></tr></thead><tbody><tr><td><span class="num">1020</span></td><td>'+T('بنك الراجحي','Al Rajhi Bank')+'</td><td class="n"><span class="num">1,250,000</span></td><td class="n"><span class="num">0</span></td></tr></tbody></table></div>'+
+  '<p class="mut" style="margin:0;font-size:12.5px">'+T('يُقبل أيضاً عمود رصيد واحد بإشارة موجبة للمدين وسالبة للدائن. تُستبعد صفوف الإجمالي والحسابات الرئيسية التي يساوي مجموع فروعها رصيدها. أرصدة قوائم الدخل تراكمية من بداية السنة المالية، وتُشتق أرقام الشهر من الفرق بين ميزانين.','A single balance column also works (debit positive, credit negative). Total rows and parent accounts whose children sum to their balance are excluded. Income accounts are year-to-date; monthly figures come from the difference between two trial balances.')+'</p></div>'+
+  '<h3 style="margin:18px 0 8px">'+T('الفترات المستوردة','Imported periods')+'</h3>'+
+  (ks.length?'<div class="tw"><table><thead><tr><th>'+T('الفترة','Period')+'</th><th>'+T('التاريخ','As of')+'</th><th class="n">'+T('الحسابات','Accounts')+'</th><th class="n">'+T('إجمالي المدين','Total debit')+'</th><th>'+T('الحالة','Status')+'</th><th>'+T('المصدر','Source')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="note">'+T('لا توجد فترات.','No periods.')+'</div>')+
+  '<div class="row" style="margin-top:10px"><button class="btn" data-act="loadDemo">'+T('تحميل البيانات التجريبية','Load demo data')+'</button></div>';
+}
+function confirmImport(){
+  const pk=(document.getElementById('dpk')||{}).value||D.pk,asOf=(document.getElementById('dasof')||{}).value||lastDay(pk);
+  if(!/^\d{4}-\d{2}$/.test(pk)){toast(T('اختر الشهر','Choose the month'),'bad');return}
+  if(S.demo){S.periods={};S.budget={};S.mapping={};S.check={};S.demo=false}
+  S.periods[pk]={asOf,src:'import',file:D.name,rows:D.res.rows,at:Date.now()};
+  S.sel=pk;const nu=D.res.rows.filter(x=>!lineOf(x.code)).length;D=null;save();render();
+  toast(T('تم استيراد ','Imported ')+plabel(pk)+(nu?T('. يوجد '+nu+' حساب غير مربوط.','. '+nu+' accounts are unmapped.'):'.'),nu?'bad':'');
+}
+
+/* ---------- Mapping ---------- */
+function accounts(){const m=new Map();keys().forEach(pk=>S.periods[pk].rows.forEach(r=>m.set(r.code,{code:r.code,name:r.name,en:r.en,net:r.dr-r.cr})));return [...m.values()].sort((a,b)=>a.code<b.code?-1:1)}
+function mapRows(){
+  const q=MQ.trim().toLowerCase();
+  const opts=l=>'<option value="">'+T('— غير مربوط —','— Unmapped —')+'</option>'+['A','L','E','P'].map(g=>'<optgroup label="'+({A:T('الأصول','Assets'),L:T('الالتزامات','Liabilities'),E:T('الملكية','Equity'),P:T('الدخل','Income statement')})[g]+'">'+Object.keys(LINES).filter(k=>LINES[k].g===g).map(k=>'<option value="'+k+'"'+(k===l?' selected':'')+'>'+lname(k)+'</option>').join('')+'</optgroup>').join('');
+  return accounts().filter(a=>(MF==='all'||!lineOf(a.code))&&(!q||(a.code+' '+a.name+' '+(a.en||'')).toLowerCase().includes(q)))
+   .map(a=>{const l=lineOf(a.code)||'',ov=S.mapping[a.code]&&LINES[S.mapping[a.code]];
+     return '<tr><td><span class="num">'+esc(a.code)+'</span></td><td>'+esc(accName(a))+'</td><td class="n">'+N(a.net)+'</td><td><select data-map="'+esc(a.code)+'" style="min-width:240px">'+opts(l)+'</select></td><td>'+(!l?pill('warn',T('غير مربوط','Unmapped')):ov?pill('mute',T('يدوي','Manual')):pill('mute',T('تلقائي','Auto')))+'</td></tr>'}).join('')||'<tr><td colspan="5" class="mut">'+T('لا نتائج','No results')+'</td></tr>';
+}
+function vMapping(){
+  if(!keys().length)return noData();
+  const all=accounts(),un=all.filter(a=>!lineOf(a.code)).length;
+  return head(T('ربط الحسابات بالقوائم','Account mapping'),T('كل حساب يُربط ببند في القوائم المالية. الربط التلقائي يعتمد على بداية رقم الحساب، وما تعدله يدوياً يبقى محفوظاً للاستيرادات القادمة.','Each account maps to a statement line. Auto-mapping uses the account-code prefix; manual changes are kept for future imports.'),
+   '<button class="btn '+(MF==='all'?'pri':'')+'" data-act="mf" data-v="all">'+T('الكل','All')+' <span class="num">'+all.length+'</span></button><button class="btn '+(MF==='unm'?'pri':'')+'" data-act="mf" data-v="unm">'+T('غير المربوط','Unmapped')+' <span class="num">'+un+'</span></button><button class="btn" data-act="resetMap">'+T('إعادة الربط التلقائي','Reset to auto')+'</button>')+
+  (un?'<div class="note warn" style="margin-bottom:12px">'+un+T(' حساب غير مربوط، ولن تتوازن القوائم حتى يُربط.',' accounts are unmapped, so the statements will not balance until they are mapped.')+'</div>':'')+
+  '<div class="row" style="margin-bottom:10px"><input type="text" id="mq" placeholder="'+T('بحث بالرقم أو الاسم','Search by code or name')+'" value="'+esc(MQ)+'" style="min-width:240px"></div>'+
+  '<div class="tw"><table><thead><tr><th>'+T('الرقم','Code')+'</th><th>'+T('الاسم','Name')+'</th><th class="n">'+T('الرصيد','Balance')+'</th><th>'+T('البند في القوائم','Statement line')+'</th><th>'+T('النوع','Type')+'</th></tr></thead><tbody id="mtb">'+mapRows()+'</tbody></table></div>';
+}
+
+/* ---------- Budget ---------- */
+function bfy(){if(BFY==null)BFY=S.sel?fyOf(S.sel):new Date().getFullYear();return BFY}
+function budSum(){
+  const fy=bfy(),B=S.budget[fy]||{};let h='';
+  ['GP','EBITDA','NI'].forEach(k=>{
+    let tot=0,cells='';
+    for(let i=0;i<12;i++){const X={};PNL.forEach(l=>X[l]=B[l]?(+B[l][i]||0):0);const v=plOf(X)[k];tot+=v;cells+='<td class="n">'+N(v)+'</td>'}
+    h+='<tr class="sub"><td>'+pname(k)+'</td>'+cells+'<td class="n">'+N(tot)+'</td><td></td></tr>';
+  });
+  return h;
+}
+function vBudget(){
+  const fy=bfy(),B=S.budget[fy]||{},ys=new Set([fy-1,fy,fy+1]);keys().forEach(k=>ys.add(fyOf(k)));
+  const mh=Array.from({length:12},(_,i)=>'<th class="n">'+mname(((S.settings.fyStart-1+i)%12)+1)+'</th>').join('');
+  const body=PNL.map(k=>{
+    const arr=B[k]||[];let tot=0;
+    const cells=Array.from({length:12},(_,i)=>{const v=+arr[i]||0;tot+=v;return '<td class="bgt"><input type="text" inputmode="numeric" data-bud="'+k+'|'+i+'" value="'+(v||'')+'" aria-label="'+lname(k)+' '+(i+1)+'"></td>'}).join('');
+    return '<tr><td>'+lname(k)+'</td>'+cells+'<td class="n" id="bt-'+k+'">'+N(tot)+'</td><td class="bgt"><input type="text" inputmode="numeric" data-bt="'+k+'" placeholder="'+T('سنوي','Annual')+'" aria-label="'+T('الإجمالي السنوي','Annual total')+'"></td></tr>';
+  }).join('');
+  return head(T('الموازنة','Budget'),T('أدخلها مرة واحدة للسنة المالية، وتُقارن بها كل الفترات تلقائياً. أدخل الأرقام موجبة لكل البنود.','Enter it once per fiscal year; every period is compared against it automatically. Enter all lines as positive numbers.'),
+   '<select id="bfy" aria-label="FY">'+[...ys].sort().map(y=>'<option value="'+y+'"'+(y===fy?' selected':'')+'>'+T('السنة المالية ','FY ')+y+'</option>').join('')+'</select><label class="btn" style="cursor:pointer"><input type="file" id="bfile" accept=".xlsx,.xls,.csv" hidden>'+T('استيراد موازنة من Excel','Import budget from Excel')+'</label><button class="btn dng" data-act="budClear">'+T('مسح موازنة السنة','Clear this year')+'</button>')+
+  '<div class="tw"><table><thead><tr><th>'+T('البند','Line')+'</th>'+mh+'<th class="n">'+T('الإجمالي','Total')+'</th><th>'+T('توزيع متساوٍ','Spread evenly')+'</th></tr></thead><tbody>'+body+'</tbody><tfoot id="bsum">'+budSum()+'</tfoot></table></div>'+
+  '<div class="note" style="margin-top:12px">'+T('ملف Excel المقبول: كل صف يبدأ برقم الحساب أو اسم البند (مثل REV أو الإيرادات)، يليه 12 رقماً للأشهر من أول شهر في السنة المالية. صفوف الحسابات التي تنتمي لنفس البند تُجمع.','Accepted Excel layout: each row starts with an account code or line name (e.g. REV or Revenue), followed by 12 monthly numbers from the first month of the fiscal year. Rows that map to the same line are summed.')+'</div>';
+}
+function budFromAOA(aoa,name){
+  const fy=bfy(),nb={};PNL.forEach(k=>nb[k]=new Array(12).fill(0));let m=0;const sk=[];
+  const byName=t=>{t=String(t).trim().toLowerCase();return PNL.find(k=>k.toLowerCase()===t||LINES[k].ar===t||LINES[k].en.toLowerCase()===t)};
+  aoa.forEach(r=>{
+    const nums=[],lab=[];r.forEach((c,i)=>{if(isNumLike(c)&&i>0)nums.push(Math.abs(toNum(c)));else if(i<3&&String(c).trim())lab.push(String(c).trim())});
+    if(nums.length<12||!lab.length)return;
+    let k=null;for(const l of lab){k=byName(l);if(k)break}
+    if(!k)for(const l of lab){const x=lineOf(l);if(x&&LINES[x].g==='P'){k=x;break}}
+    if(!k){sk.push(lab[0]);return}
+    for(let i=0;i<12;i++)nb[k][i]+=nums[i];m++;
+  });
+  if(!m){toast(T('لم يُعثر على صفوف مطابقة.','No matching rows found.'),'bad');return}
+  S.budget[fy]=nb;save();render();toast(T('تم استيراد '+m+' صف'+(sk.length?'، وتجاهل '+sk.length:''),'Imported '+m+' rows'+(sk.length?', skipped '+sk.length:'')));
+}
+
+/* ---------- Settings ---------- */
+function vSetup(){
+  const s=S.settings;
+  return head(T('الإعدادات','Settings'))+
+  '<div class="grid g2"><div class="card stack"><h3>'+T('بيانات الشركة والعرض','Company and display')+'</h3>'+
+  '<label class="fld">'+T('اسم الشركة','Company name')+'<input type="text" data-set="company" value="'+esc(s.company)+'" placeholder="'+esc(coName())+'"></label>'+
+  '<label class="fld">'+T('العملة','Currency')+'<input type="text" data-set="currency" value="'+esc(s.currency)+'"></label>'+
+  '<label class="fld">'+T('بداية السنة المالية','Fiscal year starts in')+'<select data-set="fyStart">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(s.fyStart===i+1?' selected':'')+'>'+mname(i+1)+'</option>').join('')+'</select></label>'+
+  '<label class="fld">'+T('وحدة العرض في القوائم','Statement units')+'<select data-set="unit"><option value="1"'+(s.unit===1?' selected':'')+'>'+T('ريال كامل','Full amounts')+'</option><option value="1000"'+(s.unit===1000?' selected':'')+'>'+T('بالآلاف','Thousands')+'</option><option value="1000000"'+(s.unit===1000000?' selected':'')+'>'+T('بالملايين','Millions')+'</option></select></label></div>'+
+  '<div class="card stack"><h3>'+T('حدود الانحراف','Variance thresholds')+'</h3><p class="mut" style="margin:0;font-size:12.5px">'+T('تحدد ألوان الانحراف عن الموازنة في اللوحات والتنبيهات.','Set the colours of budget variances in dashboards and alerts.')+'</p>'+
+  '<label class="fld">'+T('تنبيه أصفر بعد (%)','Amber after (%)')+'<input type="number" data-set="warn" min="0" max="100" value="'+s.warn+'"></label>'+
+  '<label class="fld">'+T('تنبيه أحمر بعد (%)','Red after (%)')+'<input type="number" data-set="crit" min="0" max="100" value="'+s.crit+'"></label>'+
+  '<h3 style="margin-top:8px">'+T('البيانات','Data')+'</h3><p class="mut" style="margin:0;font-size:12.5px">'+T('تُحفظ البيانات في هذا المتصفح فقط ولا تُرسل لأي جهة.','Data is stored in this browser only and is not sent anywhere.')+'</p>'+
+  '<div class="row"><button class="btn" data-act="loadDemo">'+T('تحميل البيانات التجريبية','Load demo data')+'</button><button class="btn dng" data-act="resetAll">'+T('حذف كل البيانات','Delete all data')+'</button></div></div></div>';
+}
+
+/* ---------- Shell & routing ---------- */
+const ROUTES={cfo:[vCFO,iCFO],control:[vControl],board:[vBoard,iBoard],is:[vIS],bs:[vBS],cf:[vCF],eq:[vEQ],data:[vData],mapping:[vMapping],budget:[vBudget],setup:[vSetup]};
+function renderShell(){
+  const un=S.sel?compute(S.sel).unm.length:0;
+  document.getElementById('side').innerHTML='<div class="brand"><div class="mk">FC</div><div><b>'+T('منصة التحكم المالي','Finance Control')+'</b><small>'+T('Finance Control Platform','منصة التحكم المالي')+'</small></div></div>'+
+   NAV().map(g=>'<div class="ngrp">'+g[0]+'</div>'+g[1].map(n=>'<a class="nav'+(ROUTE===n[0]?' on':'')+'" href="#'+n[0]+'">'+ic(({cfo:'cfo',control:'control',board:'board',is:'is',bs:'bs',cf:'cf',eq:'eq',data:'data',mapping:'map',budget:'budget',setup:'setup'})[n[0]])+'<span>'+T(n[1],n[2])+'</span>'+(n[0]==='mapping'&&un?'<span class="bd">'+un+'</span>':'')+'</a>').join('')).join('');
+  const ks=keys();
+  document.getElementById('top').innerHTML='<button class="btn" id="burger" data-act="burger" aria-label="menu">☰</button><div class="co">'+esc(coName())+'<small>'+(S.sel?T('الفترة المعروضة','Viewing period')+' · '+plabel(S.sel):T('لا توجد بيانات','No data'))+(S.demo?' · '+T('بيانات تجريبية','demo data'):'')+'</small></div>'+
+   '<div class="tb">'+(ks.length?'<select id="psel" aria-label="'+T('الفترة','Period')+'">'+ks.slice().reverse().map(k=>'<option value="'+k+'"'+(k===S.sel?' selected':'')+'>'+plabel(k)+'</option>').join('')+'</select>':'')+
+   '<button class="btn" data-act="lang">'+(S.lang==='ar'?'English':'عربي')+'</button><button class="btn" data-act="theme" aria-label="theme"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>';
+}
+function render(){
+  const R=ROUTES[ROUTE]||ROUTES.cfo;
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+  if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);else document.documentElement.removeAttribute('data-theme');
+  killCharts();
+  if(window.Chart){Chart.defaults.font.family=css('--f-body');Chart.defaults.color=css('--fg2')}
+  renderShell();
+  document.getElementById('view').innerHTML=R[0]();
+  if(R[1])R[1]();
+  document.getElementById('side').classList.remove('open');
+}
+function route(){const h=location.hash.slice(1);ROUTE=ROUTES[h]?h:'cfo';D=ROUTE==='data'?D:null;render();window.scrollTo(0,0)}
+const armed=(el,txt)=>{if(el.dataset.arm==='1')return true;el.dataset.arm='1';const o=el.textContent;el.textContent=txt;setTimeout(()=>{el.dataset.arm='';el.textContent=o},3200);return false};
+const ACT={
+  lang:()=>{S.lang=S.lang==='ar'?'en':'ar';save();render()},
+  theme:()=>{const dk=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=dk?'light':'dark';save();render()},
+  burger:()=>document.getElementById('side').classList.toggle('open'),
+  loadDemo:(el)=>{if(!S.demo&&keys().length&&!armed(el,T('سيحل محل بياناتك. اضغط للتأكيد','Replaces your data. Click to confirm')))return;loadDemo();D=null;render();toast(T('تم تحميل البيانات التجريبية','Demo data loaded'))},
+  resetAll:(el)=>{if(!armed(el,T('اضغط مرة أخرى للتأكيد','Click again to confirm')))return;const l=S.lang;S=S0();S.lang=l;save();D=null;render()},
+  delPeriod:(el)=>{if(!armed(el,T('تأكيد؟','Sure?')))return;delete S.periods[el.dataset.pk];if(!S.periods[S.sel])S.sel=keys().slice(-1)[0]||'';save();render()},
+  parsePaste,confirmImport,cancelImport:()=>{D=null;render()},
+  mf:(el)=>{MF=el.dataset.v;render()},
+  resetMap:(el)=>{if(!armed(el,T('تأكيد؟','Sure?')))return;S.mapping={};save();render()},
+  budClear:(el)=>{if(!armed(el,T('تأكيد؟','Sure?')))return;delete S.budget[bfy()];save();render()}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&ACT[el.dataset.act]){e.preventDefault();ACT[el.dataset.act](el,e)}
+  if(e.target.closest('#view')&&document.getElementById('side').classList.contains('open'))document.getElementById('side').classList.remove('open')});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='psel'){S.sel=t.value;save();render()}
+  else if(t.id==='file'&&t.files[0])readFileTo(t.files[0],setDraft);
+  else if(t.id==='bfile'&&t.files[0])readFileTo(t.files[0],budFromAOA);
+  else if(t.dataset.col!=null){D.cols[t.dataset.col]=+t.value;D.res=buildRows(D.aoa,D.hr,D.cols);render()}
+  else if(t.id==='dpk'){D.pk=t.value;D.asOf=lastDay(t.value);const f=document.getElementById('dasof');if(f)f.value=D.asOf}
+  else if(t.dataset.map){const c=t.dataset.map;if(t.value&&t.value!==autoMap(c))S.mapping[c]=t.value;else delete S.mapping[c];if(!t.value)S.mapping[c]='';save();render()}
+  else if(t.dataset.set){const k=t.dataset.set;S.settings[k]=(k==='company'||k==='currency')?t.value.trim():+t.value;save();render()}
+  else if(t.dataset.chk){const pk=S.sel;S.check[pk]=S.check[pk]||{};S.check[pk][t.dataset.chk]=t.checked;save();render()}
+  else if(t.id==='bfy'){BFY=+t.value;render()}
+  else if(t.dataset.bud!=null||t.dataset.bt!=null)save();
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='mq'){MQ=t.value;document.getElementById('mtb').innerHTML=mapRows()}
+  else if(t.dataset.bud){const [k,i]=t.dataset.bud.split('|'),fy=bfy();S.budget[fy]=S.budget[fy]||{};S.budget[fy][k]=S.budget[fy][k]||new Array(12).fill(0);S.budget[fy][k][+i]=toNum(t.value);
+    document.getElementById('bt-'+k).innerHTML=N(S.budget[fy][k].reduce((s,v)=>s+v,0));document.getElementById('bsum').innerHTML=budSum()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(t.dataset.bt){const k=t.dataset.bt,fy=bfy(),tot=toNum(t.value);if(!tot)return;S.budget[fy]=S.budget[fy]||{};S.budget[fy][k]=new Array(12).fill(Math.round(tot/12));save();render()}
+});
+['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{
+  const d=e.target.closest&&e.target.closest('#drop');if(!d)return;e.preventDefault();
+  d.classList.toggle('on',ev==='dragover');
+  if(ev==='drop'&&e.dataTransfer.files[0])readFileTo(e.dataTransfer.files[0],setDraft);
+}));
+window.addEventListener('hashchange',route);
+load();route();
+</script>
