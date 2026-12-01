@@ -259,6 +259,8 @@
   }
 
   /* ---------- projects ---------- */
+  #fcp-card{ grid-column:1/-1; }
+  @media (min-width:821px){ #fcp-card{ display:grid; grid-template-columns:minmax(260px,38%) 1fr; } #fcp-card .project-thumb{ height:100%; min-height:220px; } #fcp-card .project-thumb img{ height:100%; object-fit:cover; object-position:top left; } }
   .projects-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
   @media (max-width:820px){ .projects-grid{ grid-template-columns:1fr; } }
   .project-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
@@ -615,6 +617,20 @@
     </div>
 
     <div class="projects-grid reveal">
+      <div class="project-card" id="fcp-card">
+        <div class="project-thumb"><img src="assets/project-finance-platform.jpeg" alt="Finance Control Platform"></div>
+        <div class="project-body">
+          <h3 data-en="Finance Control Platform" data-ar="منصة التحكم المالي">Finance Control Platform</h3>
+          <p data-en="A single-file tool: import your trial balance from Excel and get financial statements, CFO and board dashboards, and budget-vs-actual automatically. Runs in the browser with no installation, in Arabic and English. Your data stays in your browser." data-ar="أداة في ملف واحد: استورد ميزان المراجعة من Excel لتحصل تلقائياً على القوائم المالية ولوحات المدير المالي ومجلس الإدارة والموازنة مقابل الفعلي. تعمل في المتصفح دون تثبيت، بالعربية والإنجليزية، وتبقى بياناتك في متصفحك.">A single-file tool: import your trial balance from Excel and get financial statements, CFO and board dashboards, and budget-vs-actual automatically. Runs in the browser with no installation, in Arabic and English. Your data stays in your browser.</p>
+          <div class="project-tags">
+            <span class="tag">Excel Import</span><span class="tag">Dashboards</span><span class="tag">Budget vs Actual</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <a class="btn btn-solid" id="fcp-download" href="finance-platform.html" download="Finance-Control-Platform.html" data-en="Download the platform" data-ar="حمّل المنصة">Download the platform</a>
+            <a class="btn btn-ghost" href="finance-platform.html" target="_blank" rel="noopener" data-en="Open online" data-ar="جرّبها مباشرة">Open online</a>
+          </div>
+        </div>
+      </div>
       <div class="project-card" data-modal="project-churn">
         <div class="project-thumb"><img src="assets/project-churn.jpeg" alt="Telecom churn dashboard"></div>
         <div class="project-body">
